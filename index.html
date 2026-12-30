@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ôn tập cuối HK1 – Tin học 12 (Kết nối tri thức)</title>
+  <title>Ôn tập cuối HK1 – Tin học 12 (Kết nối tri thức, Bài 1–16)</title>
+  <!-- Tải Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font chữ Inter sạch sẽ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Thiết lập font và màu nền dịu mắt */
+    /* Thiết lập font và nền sáng dịu mắt */
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f8fafc;
       color: #1e293b;
     }
 
-    /* Ẩn thanh cuộn ngang trên mobile cho menu tab */
+    /* Ẩn thanh cuộn ngang cho menu tab trên điện thoại */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -36,7 +38,7 @@
       transition: transform 0.2s ease;
     }
 
-    /* Định dạng nút Đúng / Sai */
+    /* Kiểu dáng nút Đúng / Sai */
     .tf-btn {
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
@@ -59,9 +61,19 @@
 </head>
 <body class="min-h-screen antialiased">
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
 
-    <!-- Header tổng quan & Tiến độ -->
+    <!-- Banner lưu ý tham khảo bắt buộc ngay đầu trang -->
+    <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 mb-5 flex items-start gap-3 shadow-sm">
+      <svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+      </svg>
+      <p class="text-xs sm:text-sm leading-relaxed">
+        <strong>Lưu ý:</strong> Các câu hỏi trên web chỉ mang tính chất tham khảo ôn tập theo mạch kiến thức Tin học 12 (Kết nối tri thức, Bài 1–16), không chắc chắn ra nguyên văn trong đề thi chính thức.
+      </p>
+    </div>
+
+    <!-- Header tổng quan & Tiến độ tổng thể -->
     <header class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-sm">
       <div>
         <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-800 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full mb-2">
@@ -71,49 +83,49 @@
           Ôn tập cuối HK1 – Tin học 12
         </h1>
         <p class="text-sm text-slate-500 mt-1">
-          Đầy đủ 5 chuyên đề trọng tâm: AI, Mạng máy tính, Đạo đức – pháp luật số, HTML & CSS.
+          5 chủ đề trọng tâm: AI, Mạng máy tính, Đạo đức &amp; pháp luật số, HTML và CSS (không bao gồm CSDL/SQL).
         </p>
       </div>
 
       <!-- Khối theo dõi tiến độ tổng thể -->
-      <div class="md:text-right min-w-[240px] bg-slate-50 border border-slate-200 rounded-xl p-4">
-        <div class="flex items-center justify-between md:justify-end gap-3 text-sm mb-2">
-          <span class="text-slate-600 font-medium">Tiến độ đã chấm:</span>
-          <span id="overall-progress-text" class="font-bold text-blue-900">0 / 5 chủ đề</span>
+      <div class="md:text-right min-w-[260px] bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <div class="flex items-center justify-between md:justify-end gap-3 text-sm mb-1.5">
+          <span class="text-slate-600 font-medium">Số câu đã làm:</span>
+          <span id="overall-done-text" class="font-bold text-blue-900">0 / 95 ý</span>
         </div>
-        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mb-2">
           <div id="overall-progress-bar" class="bg-blue-800 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
-        <div id="overall-score-text" class="text-xs text-slate-500 mt-2">
-          Chưa có chủ đề nào được chấm điểm
+        <div id="overall-score-text" class="text-xs text-slate-600">
+          Ý Đúng/Sai đúng: <strong class="text-emerald-700">0 / 60</strong> · Chủ đề đã chấm: <strong>0 / 5</strong>
         </div>
       </div>
     </header>
 
-    <!-- Bố cục 2 cột trên màn hình lớn -->
+    <!-- Bố cục 2 cột trên máy tính, 1 cột trên điện thoại -->
     <div class="flex flex-col lg:flex-row gap-6">
 
-      <!-- Sidebar điều hướng 5 chủ đề -->
+      <!-- Thanh điều hướng 5 chủ đề -->
       <nav aria-label="Điều hướng chủ đề" class="lg:w-72 flex-shrink-0">
         <div class="bg-white border border-slate-200 rounded-2xl p-3 lg:sticky lg:top-6 shadow-sm">
           <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 px-3 py-2 hidden lg:block">
             5 chuyên đề ôn tập
           </div>
           <div id="topic-nav" class="flex lg:flex-col gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
-            <!-- Render tự động bằng JavaScript -->
+            <!-- Render tự động bằng JS -->
           </div>
         </div>
       </nav>
 
       <!-- Khu vực hiển thị nội dung chủ đề đang chọn -->
       <main id="topic-content" class="flex-1 min-w-0">
-        <!-- Render tự động bằng JavaScript -->
+        <!-- Render tự động bằng JS -->
       </main>
 
     </div>
 
     <footer class="mt-10 pt-6 border-t border-slate-200 text-center text-xs text-slate-400">
-      Ứng dụng ôn tập Tin học 12 (Kết nối tri thức – Bài 1 đến Bài 16) · Không bao gồm CSDL/SQL.
+      Ôn tập Tin học 12 (Kết nối tri thức, Bài 1–16) · Không bao gồm CSDL/SQL · Chúc bạn ôn thi thật tốt!
     </footer>
   </div>
 
@@ -124,39 +136,35 @@
 
   <script>
     /**
-     * Dữ liệu 5 chủ đề Tin học 12 - Kết nối tri thức (Bài 1 - Bài 16)
-     * 1. Trí tuệ nhân tạo (AI) (Bài 1-2)
-     * 2. Mạng máy tính & Internet (Bài 3-5)
-     * 3. Đạo đức, pháp luật & văn hóa số (Bài 6)
-     * 4. HTML - Tạo trang web (Bài 7-12)
-     * 5. CSS - Định dạng trang web (Bài 13-16)
-     *
+     * Dữ liệu 5 chủ đề Tin học 12 (Kết nối tri thức, Bài 1–16)
+     * Tuyệt đối không có CSDL/SQL.
      * Mỗi chủ đề gồm:
-     * - theory: danh sách thẻ lý thuyết thu gọn/mở rộng
-     * - mcq: 5 câu trắc nghiệm 4 lựa chọn (A, B, C, D)
-     * - tf: 2 câu hỏi Đúng/Sai theo định dạng mới (mỗi câu 4 ý a, b, c, d)
+     * - theory: tóm tắt lý thuyết trọng tâm có nút thu gọn/mở rộng
+     * - mcq: 7 câu hỏi trắc nghiệm (A, B, C, D) kèm đáp án & giải thích chi tiết
+     * - tf: 3 câu hỏi Đúng/Sai (mỗi câu 4 ý a, b, c, d) kèm đáp án & giải thích chi tiết
      */
     const TOPICS = [
+      // ===================== CHỦ ĐỀ 1: AI =====================
       {
         id: 'topic-ai',
         shortTitle: '1. Trí tuệ nhân tạo',
-        title: 'Trí tuệ nhân tạo (AI)',
+        title: 'Chủ đề 1: Trí tuệ nhân tạo (AI)',
         lessons: 'Bài 1 – Bài 2',
-        description: 'Khái niệm AI, học máy (Machine Learning), xử lý ngôn ngữ tự nhiên (NLP), thị giác máy tính, phân biệt AI hẹp vs AI tổng quát, lợi ích và rủi ro.',
+        description: 'Khái niệm AI, học máy (Machine Learning), xử lý ngôn ngữ tự nhiên (NLP), thị giác máy tính (Computer Vision), AI hẹp (ANI) vs AI tổng quát (AGI), ứng dụng, lợi ích và rủi ro.',
         theory: [
           {
             heading: 'Khái niệm & các lĩnh vực cốt lõi của AI',
             points: [
               'AI là khả năng của máy tính thực hiện các tác vụ gắn với trí tuệ con người như học tập, suy luận, nhận thức, giải quyết vấn đề và ra quyết định.',
-              'Học máy (Machine Learning): máy tính tự học từ dữ liệu để cải thiện hiệu quả mà không cần lập trình cứng mọi quy tắc.',
-              'Xử lý ngôn ngữ tự nhiên (NLP): giúp máy hiểu, phân tích và sinh ngôn ngữ con người (dịch máy, trợ lý ảo).',
-              'Thị giác máy tính (Computer Vision): giúp máy nhận diện và phân tích hình ảnh, video (nhận diện khuôn mặt, biển số xe).'
+              'Học máy (Machine Learning): máy tính tự học quy luật từ dữ liệu để cải thiện hiệu quả mà không cần lập trình cứng mọi quy tắc.',
+              'Xử lý ngôn ngữ tự nhiên (NLP): giúp máy hiểu, phân tích, dịch và sinh ngôn ngữ con người.',
+              'Thị giác máy tính (Computer Vision): giúp máy nhận diện và phân tích hình ảnh, video (nhận diện khuôn mặt, đọc ảnh X-quang, biển số xe).'
             ]
           },
           {
             heading: 'Phân loại: AI hẹp (ANI) và AI tổng quát (AGI)',
             points: [
-              'AI hẹp (ANI – Artificial Narrow Intelligence): chuyên biệt cho một hoặc một nhóm nhỏ nhiệm vụ cụ thể (hầu hết ứng dụng AI hiện nay).',
+              'AI hẹp (ANI – Artificial Narrow Intelligence): chuyên biệt cho một hoặc một nhóm nhỏ nhiệm vụ cụ thể (phổ biến nhất hiện nay).',
               'AI tổng quát (AGI – Artificial General Intelligence): mục tiêu nghiên cứu về hệ thống có khả năng tư duy, học hỏi linh hoạt trên nhiều lĩnh vực giống con người.'
             ]
           },
@@ -164,17 +172,28 @@
             heading: 'Lợi ích và rủi ro cần lưu ý',
             points: [
               'Lợi ích: hỗ trợ chẩn đoán y tế, cá nhân hóa học tập, tự động hóa sản xuất, nâng cao năng suất lao động.',
-              'Rủi ro: thiên lệch dữ liệu (bias), xâm phạm quyền riêng tư, lan truyền tin giả (deepfake), vấn đề bản quyền và trách nhiệm pháp lý.'
+              'Rủi ro: thiên lệch dữ liệu (bias), xâm phạm quyền riêng tư, lan truyền tin giả (deepfake), ảo giác thông tin và vấn đề bản quyền.'
             ]
           }
         ],
         mcq: [
           {
+            question: 'Một ứng dụng đọc X-quang phổi để hỗ trợ bác sĩ phát hiện sớm tổn thương thuộc nhóm ứng dụng nào của AI?',
+            options: [
+              'Xử lý ngôn ngữ tự nhiên (NLP)',
+              'Thị giác máy tính (Computer Vision)',
+              'Giao thức định tuyến',
+              'Hệ điều hành nhúng'
+            ],
+            answer: 1,
+            explanation: 'Phân tích ảnh y khoa, nhận diện tổn thương trên ảnh X-quang là bài toán điển hình của Thị giác máy tính (Computer Vision).'
+          },
+          {
             question: 'Khả năng nào sau đây phản ánh đúng bản chất của Trí tuệ nhân tạo (AI)?',
             options: [
               'Chỉ thực hiện các phép tính số học cố định theo công thức lập sẵn.',
               'Thực hiện các tác vụ đòi hỏi trí tuệ như học tập, suy luận, nhận thức và ra quyết định.',
-              'Lưu trữ dữ liệu dung lượng lớn hơn bộ nhớ của con người.',
+              'Lưu trữ dữ liệu dung lượng lớn hơn bộ nhớ con người.',
               'Tự động sửa chữa phần cứng máy tính khi bị hỏng.'
             ],
             answer: 1,
@@ -192,7 +211,7 @@
             explanation: 'Hệ thống chuyên biệt cho một nhiệm vụ cụ thể được gọi là AI hẹp (Artificial Narrow Intelligence – ANI).'
           },
           {
-            question: 'Lĩnh vực nào của AI giúp máy tính hiểu và tạo ra văn bản bằng tiếng Việt?',
+            question: 'Lĩnh vực nào của AI giúp máy tính hiểu, dịch và tạo ra văn bản bằng tiếng Việt?',
             options: [
               'Thị giác máy tính (Computer Vision)',
               'Xử lý ngôn ngữ tự nhiên (NLP)',
@@ -203,15 +222,15 @@
             explanation: 'Xử lý ngôn ngữ tự nhiên (NLP) chuyên về phân tích, hiểu và sinh văn bản ngôn ngữ con người.'
           },
           {
-            question: 'Công nghệ nào giúp hệ thống camera nhận diện được khuôn mặt hoặc phát hiện vật cản cho xe tự lái?',
+            question: 'Kỹ thuật nào cho phép máy tính tự học quy luật từ dữ liệu để dự đoán kết quả mà không cần lập trình cứng từng bước?',
             options: [
-              'Thị giác máy tính (Computer Vision)',
-              'Giao thức DNS',
-              'Bảng định tuyến IP',
-              'Thẻ tiêu đề HTML'
+              'Học máy (Machine Learning)',
+              'Phân giải tên miền (DNS)',
+              'Đóng gói giao thức TCP',
+              'Tạo siêu liên kết HTML'
             ],
             answer: 0,
-            explanation: 'Thị giác máy tính cho phép máy tính trích xuất và nhận diện thông tin từ hình ảnh hoặc video.'
+            explanation: 'Học máy (Machine Learning) là phương pháp cốt lõi giúp AI cải thiện hiệu suất dựa trên dữ liệu huấn luyện.'
           },
           {
             question: 'Đâu là một rủi ro quan trọng cần lưu ý khi triển khai các hệ thống AI trong thực tế?',
@@ -223,6 +242,17 @@
             ],
             answer: 2,
             explanation: 'Nếu dữ liệu huấn luyện thiếu đa dạng hoặc có định kiến, mô hình AI có thể đưa ra kết quả thiên lệch.'
+          },
+          {
+            question: 'Trong giáo dục, cách sử dụng trợ lý AI nào sau đây là hợp lý nhất?',
+            options: [
+              'Nhờ AI làm hộ toàn bộ bài kiểm tra và nộp luôn không cần đọc lại.',
+              'Dùng AI để gợi ý ý tưởng, giải thích khái niệm khó và tự kiểm chứng lại kiến thức.',
+              'Tin tưởng tuyệt đối mọi số liệu lịch sử do AI đưa ra mà không cần đối chiếu.',
+              'Nhập mật khẩu tài khoản học tập cá nhân cho AI lưu giữ.'
+            ],
+            answer: 1,
+            explanation: 'AI phát huy hiệu quả nhất khi đóng vai trò công cụ hỗ trợ học tập và luôn có sự kiểm chứng của người học.'
           }
         ],
         tf: [
@@ -283,21 +313,52 @@
                 explanation: 'Sai. Dữ liệu y tế là dữ liệu nhạy cảm, cần được ẩn danh và bảo mật nghiêm ngặt.'
               }
             ]
+          },
+          {
+            context: 'Một doanh nghiệp sản xuất ứng dụng camera thông minh tích hợp AI trên dây chuyền đóng gói để tự động loại bỏ sản phẩm lỗi.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Camera thông minh nhận diện sản phẩm lỗi là một ứng dụng của AI hẹp (ANI).',
+                answer: true,
+                explanation: 'Đúng. Hệ thống được tối ưu cho một tác vụ chuyên biệt là kiểm tra lỗi sản phẩm.'
+              },
+              {
+                label: 'b)',
+                text: 'Việc ứng dụng AI giúp tăng tốc độ kiểm tra và giảm sai sót do mệt mỏi của con người.',
+                answer: true,
+                explanation: 'Đúng. Tự động hóa bằng AI giúp vận hành liên tục, ổn định với năng suất cao.'
+              },
+              {
+                label: 'c)',
+                text: 'Mô hình AI đã huấn luyện xong sẽ luôn đạt độ chính xác 100% dù doanh nghiệp thay đổi mẫu mã sản phẩm mới.',
+                answer: false,
+                explanation: 'Sai. Khi mẫu mã thay đổi, cần bổ sung dữ liệu và huấn luyện lại mô hình.'
+              },
+              {
+                label: 'd)',
+                text: 'Khi ứng dụng AI trong công nghiệp, con người không cần thiết kế quy trình giám sát an toàn nữa.',
+                answer: false,
+                explanation: 'Sai. Vẫn cần con người giám sát, bảo trì và xử lý các tình huống ngoại lệ.'
+              }
+            ]
           }
         ]
       },
+
+      // ===================== CHỦ ĐỀ 2: MẠNG & INTERNET =====================
       {
         id: 'topic-network',
         shortTitle: '2. Mạng & Internet',
-        title: 'Mạng máy tính & Internet',
+        title: 'Chủ đề 2: Mạng máy tính & Internet',
         lessons: 'Bài 3 – Bài 5',
-        description: 'Mạng LAN/WAN, các thiết bị mạng (NIC, Switch, Router, Access Point, Modem), giao thức TCP/IP, địa chỉ IP, DNS, HTTP/HTTPS và chia sẻ tài nguyên an toàn.',
+        description: 'Mạng LAN/WAN, thiết bị mạng (NIC, Switch, Router, Access Point, Modem), giao thức TCP/IP, địa chỉ IP, DNS, HTTP/HTTPS và chia sẻ tài nguyên an toàn.',
         theory: [
           {
             heading: 'Phân loại mạng & thiết bị mạng cơ bản',
             points: [
-              'LAN (mạng cục bộ): phạm vi nhỏ như phòng máy, gia đình, trường học. WAN (mạng diện rộng): kết nối các mạng ở phạm vi địa lý lớn (Internet là mạng diện rộng toàn cầu).',
-              'NIC (Card mạng): giúp máy tính kết nối vật lý với mạng.',
+              'LAN (mạng cục bộ): phạm vi nhỏ như phòng máy, gia đình, trường học. WAN (mạng diện rộng): phạm vi địa lý lớn; Internet là liên mạng toàn cầu.',
+              'NIC (Card mạng): giúp thiết bị kết nối vật lý với mạng.',
               'Switch (Bộ chuyển mạch): kết nối các thiết bị trong cùng mạng LAN, chuyển tiếp dữ liệu theo địa chỉ MAC.',
               'Router (Bộ định tuyến): kết nối các mạng khác nhau và định tuyến gói tin dựa trên địa chỉ IP.',
               'Access Point (AP): cung cấp kết nối không dây Wi-Fi. Modem: chuyển đổi tín hiệu giữa đường truyền ISP và mạng nội bộ.'
@@ -313,13 +374,19 @@
           {
             heading: 'Dịch vụ Internet & chia sẻ tài nguyên',
             points: [
-              'DNS: phân giải tên miền dễ nhớ thành địa chỉ IP tương ứng.',
+              'DNS: phân giải tên miền dễ nhớ sang địa chỉ IP tương ứng.',
               'HTTP/HTTPS: giao thức truyền tải web; HTTPS bổ sung lớp mã hóa (TLS/SSL) bảo vệ dữ liệu trên đường truyền.',
               'Chia sẻ tệp/máy in trong LAN cần phân quyền phù hợp (chỉ đọc hoặc đọc/ghi) và tắt chia sẻ công cộng khi không cần thiết.'
             ]
           }
         ],
         mcq: [
+          {
+            question: 'Giao thức nào chịu trách nhiệm chuyển đổi tên miền như thpt.edu.vn sang địa chỉ IP tương ứng?',
+            options: ['HTTP', 'TCP', 'DNS', 'SMTP'],
+            answer: 2,
+            explanation: 'DNS (Domain Name System) là hệ thống phân giải tên miền sang địa chỉ IP tương ứng.'
+          },
           {
             question: 'Thiết bị nào có chức năng chính là định tuyến gói tin giữa các mạng khác nhau dựa trên địa chỉ IP?',
             options: ['Switch', 'Router', 'Card mạng (NIC)', 'Cáp xoắn đôi'],
@@ -331,17 +398,6 @@
             options: ['Switch', 'Modem', 'Máy in mạng', 'Tên miền DNS'],
             answer: 0,
             explanation: 'Switch hoạt động trong mạng LAN và chuyển tiếp khung dữ liệu theo bảng địa chỉ MAC.'
-          },
-          {
-            question: 'Hệ thống phân giải tên miền (DNS) có vai trò gì khi người dùng truy cập một trang web?',
-            options: [
-              'Mã hóa toàn bộ nội dung trang web.',
-              'Cấp phát địa chỉ MAC cho card mạng.',
-              'Chuyển đổi tên miền sang địa chỉ IP tương ứng.',
-              'Chuyển đổi tín hiệu quang sang tín hiệu điện.'
-            ],
-            answer: 2,
-            explanation: 'DNS giúp trình duyệt tìm được địa chỉ IP của máy chủ web từ tên miền người dùng nhập vào.'
           },
           {
             question: 'Điểm khác biệt quan trọng nhất giữa giao thức HTTPS và HTTP là gì?',
@@ -363,7 +419,24 @@
               'Thiết kế giao diện trang web.'
             ],
             answer: 0,
-            explanation: 'TCP là giao thức hướng kết nối, chịu trách nhiệm kiểm soát lỗi, sắp xếp đúng thứ tự gói tin.'
+            explanation: 'TCP là giao thức hướng kết nối, chịu trách nhiệm kiểm soát lỗi và sắp xếp đúng thứ tự gói tin.'
+          },
+          {
+            question: 'Thiết bị nào chuyên làm nhiệm vụ phát sóng không dây Wi-Fi để điện thoại và laptop kết nối vào mạng LAN?',
+            options: ['Access Point (AP)', 'Modem quay số', 'Cáp quang', 'Địa chỉ MAC'],
+            answer: 0,
+            explanation: 'Access Point (AP) là điểm truy cập không dây giúp các thiết bị Wi-Fi kết nối vào mạng nội bộ.'
+          },
+          {
+            question: 'Khi chia sẻ một thư mục tài liệu chỉ để các bạn trong phòng máy xem và tải về, nên cấp quyền nào là an toàn nhất?',
+            options: [
+              'Toàn quyền chỉnh sửa và xóa (Full Control).',
+              'Quyền chỉ đọc (Read-only).',
+              'Mở chia sẻ công cộng không cần mật khẩu cho mọi mạng.',
+              'Không cần phân quyền vì mạng LAN luôn an toàn tuyệt đối.'
+            ],
+            answer: 1,
+            explanation: 'Nguyên tắc quyền tối thiểu giúp tránh việc tệp bị sửa đổi hoặc xóa nhầm.'
           }
         ],
         tf: [
@@ -392,7 +465,7 @@
                 label: 'd)',
                 text: 'Mỗi thiết bị khi chia sẻ thư mục trong phòng máy đều nên mở toàn quyền chỉnh sửa/xóa cho tất cả mọi người.',
                 answer: false,
-                explanation: 'Sai. Cần phân quyền tối thiểu (ví dụ chỉ đọc nếu chỉ cần xem tài liệu) để đảm bảo an toàn.'
+                explanation: 'Sai. Cần phân quyền tối thiểu để đảm bảo an toàn dữ liệu.'
               }
             ]
           },
@@ -424,22 +497,53 @@
                 explanation: 'Sai. IPv4 có độ dài 32 bit, còn IPv6 có độ dài 128 bit.'
               }
             ]
+          },
+          {
+            context: 'Gia đình bạn lắp đặt đường truyền cáp quang Internet và sử dụng một thiết bị Modem quang kết nối với Router Wi-Fi để dùng cho máy tính bàn, laptop và điện thoại.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Modem có vai trò chuyển đổi tín hiệu giữa đường truyền của nhà cung cấp dịch vụ (ISP) và mạng nội bộ gia đình.',
+                answer: true,
+                explanation: 'Đúng. Modem điều chế và giải điều chế tín hiệu để mạng nội bộ truy cập được Internet.'
+              },
+              {
+                label: 'b)',
+                text: 'Để máy tính bàn kết nối vào mạng bằng dây cáp mạng, máy tính đó cần có Card mạng (NIC).',
+                answer: true,
+                explanation: 'Đúng. NIC là phần cứng giao tiếp mạng cho thiết bị đầu cuối.'
+              },
+              {
+                label: 'c)',
+                text: 'Mạng LAN gia đình có phạm vi địa lý rộng lớn hơn mạng diện rộng (WAN).',
+                answer: false,
+                explanation: 'Sai. LAN có phạm vi nhỏ, còn WAN có phạm vi địa lý rộng lớn.'
+              },
+              {
+                label: 'd)',
+                text: 'Đặt mật khẩu mạnh cho Wi-Fi và dùng chuẩn bảo mật hiện đại giúp hạn chế truy cập trái phép vào mạng gia đình.',
+                answer: true,
+                explanation: 'Đúng. Bảo vệ Wi-Fi là bước quan trọng giữ an toàn cho các thiết bị trong mạng nội bộ.'
+              }
+            ]
           }
         ]
       },
+
+      // ===================== CHỦ ĐỀ 3: ĐẠO ĐỨC & PHÁP LUẬT =====================
       {
         id: 'topic-ethics',
         shortTitle: '3. Đạo đức & Pháp luật',
-        title: 'Đạo đức, pháp luật & văn hóa số',
+        title: 'Chủ đề 3: Đạo đức, pháp luật & văn hóa số',
         lessons: 'Bài 6',
-        description: 'Giao tiếp và ứng xử trong không gian mạng, tính nhân văn, quy tắc ứng xử trên mạng, bản quyền & sở hữu trí tuệ, bảo vệ dữ liệu cá nhân, phòng tránh tin giả/lừa đảo và trách nhiệm pháp lý.',
+        description: 'Giao tiếp và ứng xử nhân văn trong không gian mạng, bản quyền & sở hữu trí tuệ, bảo vệ dữ liệu cá nhân, kiểm chứng nguồn tin, phòng tránh lừa đảo và trách nhiệm pháp lý.',
         theory: [
           {
-            heading: 'Tính nhân văn & quy tắc ứng xử trong không gian mạng',
+            heading: 'Tính nhân văn & quy tắc ứng xử trên mạng',
             points: [
-              'Tôn trọng người khác trong giao tiếp trực tuyến; không xúc phạm, bôi nhọ, bắt nạt mạng (cyberbullying) hay kỳ thị.',
+              'Tôn trọng người khác trong giao tiếp trực tuyến; không xúc phạm, bôi nhọ, bắt nạt mạng hay kỳ thị.',
               'Giữ thái độ lịch sự, ngôn từ chuẩn mực, lắng nghe và phản hồi mang tính xây dựng.',
-              'Nhận thức rõ "dấu chân số": những gì đăng tải trên mạng có thể lưu lại lâu dài và ảnh hưởng tới bản thân lẫn người khác.'
+              'Nhận thức rõ "dấu chân số" (digital footprint): những gì đăng tải có thể lưu lại lâu dài và ảnh hưởng tới bản thân lẫn người khác.'
             ]
           },
           {
@@ -447,28 +551,39 @@
             points: [
               'Tôn trọng quyền tác giả đối với văn bản, hình ảnh, âm thanh, video và phần mềm; ghi rõ nguồn khi trích dẫn hợp lệ.',
               'Không sử dụng phần mềm bẻ khóa (crack), không phát tán tác phẩm có bản quyền trái phép.',
-              'Bảo vệ dữ liệu cá nhân (họ tên, số điện thoại, địa chỉ, CCCD, ảnh riêng tư) của bản thân và tuyệt đối không công khai thông tin người khác khi chưa được phép.'
+              'Bảo vệ dữ liệu cá nhân (họ tên, số điện thoại, địa chỉ, CCCD, ảnh riêng tư) và không công khai thông tin người khác khi chưa được phép.'
             ]
           },
           {
-            heading: 'Phòng tránh tin giả, lừa đảo & trách nhiệm pháp lý',
+            heading: 'Kiểm chứng thông tin, phòng tránh lừa đảo & pháp luật',
             points: [
-              'Kiểm chứng nguồn tin trước khi tin hoặc chia sẻ; cảnh giác với chiêu trò lừa đảo trực tuyến (đường link lạ, giả danh cơ quan chức năng, yêu cầu mã OTP).',
-              'Không gian mạng không phải "vùng ẩn danh vô trách nhiệm": mọi hành vi phát tán tin giả, xâm phạm đời tư hay lừa đảo đều chịu trách nhiệm trước pháp luật.'
+              'Kiểm chứng nguồn tin chính thống trước khi tin hoặc chia sẻ; cảnh giác với đường link lạ, giả danh cơ quan chức năng, yêu cầu mã OTP.',
+              'Mọi hành vi phát tán tin giả, xâm phạm đời tư hay lừa đảo trên mạng đều chịu trách nhiệm trước pháp luật.'
             ]
           }
         ],
         mcq: [
           {
+            question: 'Hành vi nào sau đây thể hiện ứng xử có trách nhiệm khi thấy một tin giật gân trên mạng xã hội?',
+            options: [
+              'Chia sẻ ngay để cảnh báo bạn bè.',
+              'Bình luận công kích người trong bài viết.',
+              'Kiểm chứng nguồn tin chính thống trước khi chia sẻ.',
+              'Tải về rồi đăng lại lên nhóm lớp không ghi nguồn.'
+            ],
+            answer: 2,
+            explanation: 'Kiểm chứng nguồn tin chính thống là nguyên tắc cơ bản để tránh phát tán tin giả.'
+          },
+          {
             question: 'Hành vi nào sau đây thể hiện tính nhân văn và văn hóa khi giao tiếp trong không gian mạng?',
             options: [
               'Dùng tài khoản ẩn danh để chê bai, công kích ngoại hình người khác.',
               'Tôn trọng quan điểm khác biệt, sử dụng ngôn từ lịch sự và góp ý mang tính xây dựng.',
-              'Chụp lén ảnh bạn học trong tình huống nhạy cảm rồi đăng lên mạng cho vui.',
+              'Chụp lén ảnh bạn học trong tình huống nhạy cảm rồi đăng lên mạng.',
               'Chia sẻ tin đồn chưa được kiểm chứng để thu hút lượt tương tác.'
             ],
             answer: 1,
-            explanation: 'Giao tiếp nhân văn trên mạng luôn tôn trọng danh dự, nhân phẩm của người khác và dùng ngôn từ văn minh.'
+            explanation: 'Giao tiếp nhân văn luôn tôn trọng danh dự, nhân phẩm của người khác và dùng ngôn từ văn minh.'
           },
           {
             question: 'Khi muốn sử dụng một hình ảnh tìm thấy trên Internet cho bài thuyết trình, cách làm nào tôn trọng bản quyền nhất?',
@@ -490,7 +605,7 @@
               'Chuyển tiếp đường link đó cho bạn bè cùng bấm thử.'
             ],
             answer: 2,
-            explanation: 'Mã OTP là thông tin bảo mật tuyệt đối không cung cấp cho bất kỳ ai để phòng tránh lừa đảo chiếm đoạt tài sản.'
+            explanation: 'Mã OTP là thông tin bảo mật tuyệt đối không cung cấp cho bất kỳ ai để phòng tránh lừa đảo.'
           },
           {
             question: 'Phát biểu nào sau đây đúng về trách nhiệm pháp lý trên không gian mạng?',
@@ -501,7 +616,7 @@
               'Chia sẻ lại tin giả của người khác thì hoàn toàn vô can.'
             ],
             answer: 2,
-            explanation: 'Cả việc tạo ra và cố ý lan truyền tin giả, thông tin xúc phạm đều có thể bị xử phạt hành chính hoặc truy cứu trách nhiệm theo pháp luật.'
+            explanation: 'Cả việc tạo ra và cố ý lan truyền tin giả, thông tin xúc phạm đều có thể bị xử lý theo pháp luật.'
           },
           {
             question: 'Khái niệm "dấu chân số" (digital footprint) nhắc nhở chúng ta điều gì?',
@@ -512,7 +627,18 @@
               'Không nên sử dụng bất kỳ thiết bị điện tử nào có kết nối mạng.'
             ],
             answer: 0,
-            explanation: 'Mọi hoạt động trực tuyến đều tạo nên dấu chân số, ảnh hưởng tới uy tín, cơ hội học tập và nghề nghiệp sau này.'
+            explanation: 'Mọi hoạt động trực tuyến đều tạo nên dấu chân số, ảnh hưởng tới uy tín và cơ hội sau này.'
+          },
+          {
+            question: 'Biện pháp nào giúp tăng cường bảo mật cho các tài khoản mạng xã hội và email cá nhân?',
+            options: [
+              'Dùng cùng một mật khẩu đơn giản như "123456" cho mọi tài khoản.',
+              'Bật xác thực hai lớp (2FA) và dùng mật khẩu mạnh, riêng biệt.',
+              'Ghi công khai mật khẩu lên trang cá nhân để khỏi quên.',
+              'Chia sẻ mật khẩu với mọi thành viên trong nhóm chat lớp.'
+            ],
+            answer: 1,
+            explanation: 'Xác thực hai lớp (2FA) kết hợp mật khẩu mạnh giúp giảm mạnh nguy cơ bị chiếm đoạt tài khoản.'
           }
         ],
         tf: [
@@ -573,15 +699,46 @@
                 explanation: 'Sai. Mỗi công dân số đều có trách nhiệm kiểm chứng thông tin mình lan truyền.'
               }
             ]
+          },
+          {
+            context: 'Lan muốn cài đặt một phần mềm chỉnh sửa ảnh chuyên nghiệp cho máy tính cá nhân nhưng phần mềm này yêu cầu mua bản quyền.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Tải và sử dụng bản bẻ khóa (crack) từ trang web không rõ nguồn gốc vừa vi phạm bản quyền vừa có nguy cơ nhiễm mã độc.',
+                answer: true,
+                explanation: 'Đúng. Phần mềm crack vi phạm sở hữu trí tuệ và thường tiềm ẩn virus/mã độc đánh cắp dữ liệu.'
+              },
+              {
+                label: 'b)',
+                text: 'Lan có thể tìm kiếm phần mềm mã nguồn mở hoặc công cụ miễn phí hợp pháp có chức năng tương tự.',
+                answer: true,
+                explanation: 'Đúng. Đây là giải pháp hợp pháp, an toàn và tiết kiệm chi phí.'
+              },
+              {
+                label: 'c)',
+                text: 'Phần mềm mã nguồn mở đồng nghĩa với việc người dùng được phép xóa tên tác giả gốc và không cần tuân theo giấy phép nào.',
+                answer: false,
+                explanation: 'Sai. Phần mềm mã nguồn mở vẫn đi kèm các điều khoản giấy phép (ví dụ MIT, GPL) cần tuân thủ.'
+              },
+              {
+                label: 'd)',
+                text: 'Nếu máy tính không kết nối Internet thì việc dùng phần mềm lậu hoàn toàn hợp pháp.',
+                answer: false,
+                explanation: 'Sai. Quyền tác giả vẫn được bảo hộ bất kể máy tính có kết nối mạng hay không.'
+              }
+            ]
           }
         ]
       },
+
+      // ===================== CHỦ ĐỀ 4: HTML =====================
       {
         id: 'topic-html',
         shortTitle: '4. HTML – Tạo web',
-        title: 'HTML – Tạo trang web',
+        title: 'Chủ đề 4: HTML – Tạo trang web',
         lessons: 'Bài 7 – Bài 12',
-        description: 'Cấu trúc cơ bản của trang HTML, các thẻ định dạng văn bản, liên kết, hình ảnh, danh sách, bảng, biểu mẫu (form) và thuộc tính thẻ.',
+        description: 'Cấu trúc cơ bản của trang HTML, các thẻ tiêu đề, đoạn văn, liên kết, hình ảnh (alt), danh sách, bảng (colspan/rowspan) và biểu mẫu (form).',
         theory: [
           {
             heading: 'Cấu trúc cơ bản của tệp HTML',
@@ -591,23 +748,29 @@
             ]
           },
           {
-            heading: 'Các thẻ văn bản, liên kết, hình ảnh & danh sách',
+            heading: 'Thẻ văn bản, liên kết, hình ảnh & danh sách',
             points: [
               'Tiêu đề: <h1> đến <h6>; đoạn văn: <p>; xuống dòng: <br>; in đậm ngữ nghĩa: <strong>; in nghiêng ngữ nghĩa: <em>.',
               'Liên kết: <a href="duong-dan">Nội dung</a>.',
-              'Hình ảnh: <img src="duong-dan" alt="mô tả"> (thẻ tự đóng, thuộc tính alt hỗ trợ khi ảnh lỗi và trình đọc màn hình).',
-              'Danh sách: <ul> (không có thứ tự), <ol> (có thứ tự), mỗi mục đặt trong thẻ <li>.'
+              'Hình ảnh: <img src="duong-dan" alt="mô tả"> (thẻ tự đóng, thuộc tính alt mô tả thay thế khi ảnh lỗi và hỗ trợ người khiếm thị).',
+              'Danh sách: <ul> (không thứ tự), <ol> (có thứ tự), mỗi mục đặt trong thẻ <li>.'
             ]
           },
           {
             heading: 'Bảng (table) & Biểu mẫu (form)',
             points: [
               'Bảng: <table>, hàng <tr>, ô tiêu đề <th>, ô dữ liệu <td>; gộp cột dùng colspan, gộp hàng dùng rowspan.',
-              'Biểu mẫu: <form> chứa các điều khiển nhập liệu như <input>, <label>, <textarea>, <select>, <button>.'
+              'Biểu mẫu: <form> chứa các điều khiển như <input>, <label>, <textarea>, <select>, <button>.'
             ]
           }
         ],
         mcq: [
+          {
+            question: 'Để mô tả nội dung thay thế khi hình ảnh bị lỗi không tải được (và hỗ trợ người khiếm thị), ta dùng thuộc tính nào trong thẻ <img>?',
+            options: ['src', 'alt', 'href', 'title'],
+            answer: 1,
+            explanation: 'Thuộc tính alt cung cấp văn bản thay thế khi ảnh không tải được và hỗ trợ trình đọc màn hình.'
+          },
           {
             question: 'Trong tài liệu HTML, phần nào chứa toàn bộ nội dung chính sẽ được hiển thị trực tiếp lên cửa sổ trình duyệt?',
             options: ['<head>...</head>', '<body>...</body>', '<title>...</title>', '<meta>'],
@@ -626,17 +789,6 @@
             explanation: 'Thẻ tạo liên kết là <a> và thuộc tính chỉ địa chỉ đích là href.'
           },
           {
-            question: 'Thuộc tính alt trong thẻ <img src="anh.jpg" alt="Sơ đồ mạng LAN"> có tác dụng gì?',
-            options: [
-              'Thay đổi kích thước chiều cao của ảnh.',
-              'Hiển thị văn bản thay thế khi ảnh không tải được và hỗ trợ người dùng dùng trình đọc màn hình.',
-              'Tạo đường viền màu đen quanh ảnh.',
-              'Tự động biến ảnh thành liên kết.'
-            ],
-            answer: 1,
-            explanation: 'Thuộc tính alt (alternative text) cung cấp văn bản mô tả thay thế khi ảnh lỗi hoặc cho công cụ hỗ trợ.'
-          },
-          {
             question: 'Cặp thẻ nào dùng để tạo một danh sách có đánh số thứ tự (1, 2, 3...)?',
             options: ['<ul> và <li>', '<ol> và <li>', '<table> và <tr>', '<dl> và <br>'],
             answer: 1,
@@ -647,6 +799,23 @@
             options: ['rowspan="2"', 'colspan="2"', 'merge="2"', 'span-row="2"'],
             answer: 1,
             explanation: 'colspan dùng để gộp theo cột (cùng hàng), còn rowspan dùng để gộp theo hàng (cùng cột).'
+          },
+          {
+            question: 'Thẻ <title>...</title> được đặt ở đâu để hiển thị tên trang trên tab của trình duyệt?',
+            options: ['Bên trong <body>', 'Bên trong <head>', 'Bên trong <table>', 'Sau thẻ đóng </html>'],
+            answer: 1,
+            explanation: 'Thẻ <title> nằm trong phần <head> của tài liệu HTML.'
+          },
+          {
+            question: 'Trong biểu mẫu <form>, loại thẻ <input> nào cho phép ẩn ký tự khi người dùng nhập mật khẩu?',
+            options: [
+              '<input type="text">',
+              '<input type="password">',
+              '<input type="checkbox">',
+              '<input type="radio">'
+            ],
+            answer: 1,
+            explanation: 'type="password" hiển thị các ký tự nhập vào dưới dạng dấu chấm/hoa thị để bảo mật.'
           }
         ],
         tf: [
@@ -707,15 +876,46 @@
                 explanation: 'Đúng. <label> tăng tính dễ dùng và khả năng truy cập cho biểu mẫu.'
               }
             ]
+          },
+          {
+            context: 'Học sinh tạo một danh sách các bước ôn tập môn Tin học:\n<ol>\n  <li>Đọc lý thuyết</li>\n  <li>Làm trắc nghiệm</li>\n</ol>',
+            items: [
+              {
+                label: 'a)',
+                text: 'Thẻ <ol> sẽ hiển thị các mục trong danh sách theo thứ tự đánh số (1, 2, ...).',
+                answer: true,
+                explanation: 'Đúng. <ol> là danh sách có thứ tự.'
+              },
+              {
+                label: 'b)',
+                text: 'Nếu đổi <ol> thành <ul>, trình duyệt sẽ hiển thị các mục dưới dạng dấu đầu dòng (bullet).',
+                answer: true,
+                explanation: 'Đúng. <ul> là danh sách không có thứ tự.'
+              },
+              {
+                label: 'c)',
+                text: 'Thẻ <li> dùng để tạo liên kết ngoài đến trang web khác.',
+                answer: false,
+                explanation: 'Sai. <li> là mục của danh sách (list item); tạo liên kết dùng thẻ <a>.'
+              },
+              {
+                label: 'd)',
+                text: 'Có thể đặt một thẻ <a> vào bên trong thẻ <li> để tạo menu điều hướng.',
+                answer: true,
+                explanation: 'Đúng. Đây là cấu trúc phổ biến để tạo danh sách liên kết/menu.'
+              }
+            ]
           }
         ]
       },
+
+      // ===================== CHỦ ĐỀ 5: CSS =====================
       {
         id: 'topic-css',
         shortTitle: '5. CSS – Định dạng',
-        title: 'CSS – Định dạng trang web',
+        title: 'Chủ đề 5: CSS – Định dạng văn bản, màu sắc & khung',
         lessons: 'Bài 13 – Bài 16',
-        description: 'Khái niệm và vai trò CSS, 3 cách nhúng CSS (inline, internal, external), bộ chọn (tag, .class, #id), định dạng văn bản, màu chữ/nền và định dạng khung (block/inline, box model).',
+        description: 'Khái niệm và vai trò CSS, 3 cách nhúng CSS, bộ chọn (tag, .class, #id) & độ ưu tiên, định dạng văn bản, màu chữ/nền và định dạng khung (block/inline, Box Model, box-sizing).',
         theory: [
           {
             heading: 'Khái niệm, cú pháp & 3 cách nhúng CSS',
@@ -731,7 +931,7 @@
               'Bộ chọn thẻ (tag): p, h1, div — áp dụng cho mọi phần tử cùng tên thẻ.',
               'Bộ chọn lớp (.class): .card — tái sử dụng cho nhiều phần tử có class="card".',
               'Bộ chọn định danh (#id): #header — áp dụng cho một phần tử duy nhất có id="header".',
-              'Độ ưu tiên tăng dần: Bộ chọn thẻ < .class < #id < inline style.'
+              'Độ ưu tiên chuẩn: Inline > #id > .class > thẻ (nếu cùng độ ưu tiên thì quy tắc viết sau đè quy tắc viết trước).'
             ]
           },
           {
@@ -739,11 +939,23 @@
             points: [
               'Văn bản & màu: color (màu chữ), background-color (màu nền), font-family, font-size, text-align, line-height, text-indent.',
               'Phần tử block (div, p, h1...) chiếm toàn bộ chiều rộng và xuống dòng; inline (span, a, strong...) chỉ chiếm vừa nội dung và nằm cùng dòng.',
-              'Box Model gồm 4 lớp từ trong ra ngoài: content (nội dung) → padding (đệm trong) → border (viền) → margin (lề ngoài).'
+              'Box Model từ trong ra ngoài: content → padding (đệm trong) → border (viền) → margin (lề ngoài).',
+              'Thuộc tính box-sizing: border-box; giúp width/height tính bao gồm cả padding và border. Màu nền (background-color) phủ content và padding, không phủ margin.'
             ]
           }
         ],
         mcq: [
+          {
+            question: 'Khi một phần tử <p class="note" id="vip"> cùng nhận quy tắc màu chữ từ cả thẻ p, .note và #vip (không có inline style hay !important), màu nào sẽ được áp dụng?',
+            options: [
+              'Màu của thẻ p',
+              'Màu của .note',
+              'Màu của #vip',
+              'Trình duyệt báo lỗi xung đột'
+            ],
+            answer: 2,
+            explanation: 'Thứ tự ưu tiên chuẩn trong CSS là Inline > #id > .class > thẻ, nên #vip thắng.'
+          },
           {
             question: 'Cách nhúng CSS nào được khuyến khích dùng nhất cho website nhiều trang để dễ quản lý và đồng bộ giao diện?',
             options: [
@@ -776,16 +988,56 @@
               'padding → content → margin → border'
             ],
             answer: 1,
-            explanation: 'Từ trong ra ngoài: content (nội dung) → padding (đệm trong) → border (đường viền) → margin (lề ngoài).'
+            explanation: 'Từ trong ra ngoài: content → padding → border → margin.'
           },
           {
             question: 'Cặp phần tử HTML nào sau đây đều là phần tử dạng khối (block) theo mặc định?',
             options: ['<span> và <a>', '<div> và <p>', '<strong> và <img>', '<em> và <span>'],
             answer: 1,
             explanation: '<div> và <p> là thẻ khối (block), mặc định bắt đầu trên dòng mới và chiếm trọn chiều ngang vùng chứa.'
+          },
+          {
+            question: 'Thuộc tính CSS nào giúp giá trị width và height tính gộp cả padding và border để tránh vỡ bố cục?',
+            options: [
+              'box-sizing: border-box;',
+              'display: inline;',
+              'text-align: center;',
+              'margin: 0;'
+            ],
+            answer: 0,
+            explanation: 'box-sizing: border-box; khiến trình duyệt tính padding và border nằm gọn bên trong width/height đã khai báo.'
           }
         ],
         tf: [
+          {
+            context: 'Một thẻ <div> có CSS: width: 200px; padding: 10px; border: 2px solid #333; margin: 15px;.',
+            items: [
+              {
+                label: 'a)',
+                text: 'padding là khoảng trống nằm giữa nội dung (content) và đường viền (border).',
+                answer: true,
+                explanation: 'Đúng. Padding là lớp đệm bên trong viền border.'
+              },
+              {
+                label: 'b)',
+                text: 'Nếu KHÔNG dùng box-sizing: border-box;, tổng chiều rộng hiển thị của hộp (tính cả viền) là 200px.',
+                answer: false,
+                explanation: 'Sai. Theo mặc định (content-box), tổng chiều rộng = 200 + 10×2 + 2×2 = 224px.'
+              },
+              {
+                label: 'c)',
+                text: 'margin dùng để tạo khoảng cách bên ngoài đường viền giữa hộp này với các phần tử xung quanh.',
+                answer: true,
+                explanation: 'Đúng. Margin nằm phía ngoài border để tách các phần tử với nhau.'
+              },
+              {
+                label: 'd)',
+                text: 'Màu nền (background-color) của phần tử sẽ tô lan ra cả vùng margin.',
+                answer: false,
+                explanation: 'Sai. Màu nền chỉ phủ content và padding, không phủ margin.'
+              }
+            ]
+          },
           {
             context: 'Cho đoạn mã CSS và HTML sau:\np { color: blue; }\n.noi-bat { color: green; }\n#tieu-de { color: red; }\n\n<p id="tieu-de" class="noi-bat">Nội dung mẫu</p>',
             items: [
@@ -816,31 +1068,31 @@
             ]
           },
           {
-            context: 'Một học sinh định dạng một khung thông báo bằng CSS: .hop { width: 300px; padding: 16px; border: 2px solid #cbd5e1; margin: 20px; }',
+            context: 'Một học sinh muốn định dạng đoạn văn bản tiêu đề phụ bằng CSS: text-align: center; line-height: 1.6; text-indent: 24px; font-family: Arial, sans-serif;',
             items: [
               {
                 label: 'a)',
-                text: 'padding: 16px; tạo khoảng trống đệm giữa nội dung bên trong và đường viền của khung.',
+                text: 'text-align: center; giúp căn giữa văn bản theo chiều ngang bên trong phần tử chứa nó.',
                 answer: true,
-                explanation: 'Đúng. Padding là khoảng đệm nằm bên trong border.'
+                explanation: 'Đúng. text-align điều chỉnh cách căn lề ngang (left, right, center, justify).'
               },
               {
                 label: 'b)',
-                text: 'margin: 20px; tạo khoảng cách bên ngoài đường viền của khung với các phần tử xung quanh.',
+                text: 'line-height: 1.6; điều chỉnh khoảng cách giữa các dòng chữ giúp văn bản thoáng và dễ đọc hơn.',
                 answer: true,
-                explanation: 'Đúng. Margin là lề ngoài nằm phía ngoài border.'
+                explanation: 'Đúng. line-height kiểm soát chiều cao dòng.'
               },
               {
                 label: 'c)',
-                text: 'border: 2px solid #cbd5e1; tạo đường viền nét đứt màu đỏ dày 2px.',
+                text: 'text-indent: 24px; dùng để đổi màu đường viền khung sang màu xanh dày 24px.',
                 answer: false,
-                explanation: 'Sai. solid là nét liền và #cbd5e1 là mã màu xám nhạt.'
+                explanation: 'Sai. text-indent dùng để thụt lề dòng đầu tiên của đoạn văn.'
               },
               {
                 label: 'd)',
-                text: 'Chuyển thuộc tính display: inline; cho khung trên sẽ giúp nó luôn xuống dòng riêng và chiếm trọn chiều ngang.',
-                answer: false,
-                explanation: 'Sai. Xuống dòng riêng và chiếm trọn chiều ngang là đặc tính của display: block;, không phải inline.'
+                text: 'Trong khai báo font-family: Arial, sans-serif;, nếu máy người dùng không có Arial thì trình duyệt sẽ chọn một phông không chân (sans-serif) dự phòng.',
+                answer: true,
+                explanation: 'Đúng. Danh sách font-family hoạt động theo cơ chế dự phòng từ trái sang phải.'
               }
             ]
           }
@@ -857,8 +1109,9 @@
       graded: {}
     };
 
-    // Khởi tạo nơi lưu đáp án và trạng thái chấm cho cả 5 chủ đề
+    // Khởi tạo dữ liệu lưu đáp án cho 5 chủ đề
     TOPICS.forEach(topic => {
+      const totalItems = topic.mcq.length + topic.tf.reduce((sum, g) => sum + g.items.length, 0);
       state.answers[topic.id] = {
         mcq: Array(topic.mcq.length).fill(null),
         tf: topic.tf.map(group => Array(group.items.length).fill(null))
@@ -866,12 +1119,13 @@
       state.graded[topic.id] = {
         isGraded: false,
         correct: 0,
-        total: topic.mcq.length + topic.tf.reduce((sum, g) => sum + g.items.length, 0)
+        tfCorrect: 0,
+        total: totalItems
       };
     });
 
     /**
-     * Thông báo ngắn (toast) không dùng alert()
+     * Hiện thông báo ngắn (toast), không dùng alert()
      */
     let toastTimer = null;
     function showToast(message) {
@@ -883,26 +1137,43 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0', 'pointer-events-none');
-      }, 2600);
+      }, 2800);
     }
 
     /**
-     * Cập nhật tiến độ tổng thể trên header
+     * Cập nhật tiến độ tổng thể trên header (số câu đã làm / tổng số, số ý Đúng/Sai đúng)
      */
     function updateOverallProgress() {
-      const gradedTopics = TOPICS.filter(t => state.graded[t.id].isGraded);
-      const count = gradedTopics.length;
-      const pct = Math.round((count / TOPICS.length) * 100);
+      let totalAllItems = 0;
+      let totalDoneItems = 0;
+      let totalTfItems = 0;
+      let totalTfCorrect = 0;
+      let gradedTopicsCount = 0;
 
-      document.getElementById('overall-progress-text').textContent = `${count} / ${TOPICS.length} chủ đề`;
+      TOPICS.forEach(topic => {
+        const ans = state.answers[topic.id];
+        totalAllItems += state.graded[topic.id].total;
+        totalDoneItems += ans.mcq.filter(v => v !== null).length;
+
+        topic.tf.forEach((group, gIdx) => {
+          group.items.forEach((item, iIdx) => {
+            totalTfItems++;
+            const userVal = ans.tf[gIdx][iIdx];
+            if (userVal !== null) {
+              totalDoneItems++;
+              if (userVal === item.answer) totalTfCorrect++;
+            }
+          });
+        });
+
+        if (state.graded[topic.id].isGraded) gradedTopicsCount++;
+      });
+
+      const pct = Math.round((totalDoneItems / totalAllItems) * 100);
+      document.getElementById('overall-done-text').textContent = `${totalDoneItems} / ${totalAllItems} ý`;
       document.getElementById('overall-progress-bar').style.width = `${pct}%`;
-
-      const totalCorrect = gradedTopics.reduce((sum, t) => sum + state.graded[t.id].correct, 0);
-      const totalItems = gradedTopics.reduce((sum, t) => sum + state.graded[t.id].total, 0);
-
-      document.getElementById('overall-score-text').textContent = count > 0
-        ? `Tổng ý đúng (đã chấm): ${totalCorrect} / ${totalItems} (${Math.round((totalCorrect / totalItems) * 100)}%)`
-        : 'Chưa có chủ đề nào được chấm điểm';
+      document.getElementById('overall-score-text').innerHTML =
+        `Ý Đúng/Sai đúng: <strong class="text-emerald-700">${totalTfCorrect} / ${totalTfItems}</strong> · Chủ đề đã chấm: <strong>${gradedTopicsCount} / ${TOPICS.length}</strong>`;
     }
 
     /**
@@ -944,23 +1215,29 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // Chọn đáp án trắc nghiệm (cập nhật ngay màu & tiến độ)
     function selectMcq(topicId, qIndex, optIndex) {
       if (state.graded[topicId].isGraded) return;
       state.answers[topicId].mcq[qIndex] = optIndex;
+      updateOverallProgress();
       renderTopicContent();
     }
 
+    // Chọn đáp án Đúng/Sai (cập nhật ngay màu & tiến độ)
     function selectTf(topicId, groupIndex, itemIndex, val) {
       if (state.graded[topicId].isGraded) return;
       state.answers[topicId].tf[groupIndex][itemIndex] = val;
+      updateOverallProgress();
       renderTopicContent();
     }
 
+    // Chấm điểm chủ đề hiện tại
     function gradeTopic(topicId) {
       const topic = TOPICS.find(t => t.id === topicId);
       const ans = state.answers[topicId];
 
       let correct = 0;
+      let tfCorrect = 0;
       let total = 0;
 
       topic.mcq.forEach((q, idx) => {
@@ -971,11 +1248,14 @@
       topic.tf.forEach((group, gIdx) => {
         group.items.forEach((item, iIdx) => {
           total++;
-          if (ans.tf[gIdx][iIdx] === item.answer) correct++;
+          if (ans.tf[gIdx][iIdx] === item.answer) {
+            correct++;
+            tfCorrect++;
+          }
         });
       });
 
-      state.graded[topicId] = { isGraded: true, correct, total };
+      state.graded[topicId] = { isGraded: true, correct, tfCorrect, total };
       updateOverallProgress();
       renderNav();
       renderTopicContent();
@@ -984,8 +1264,10 @@
       showToast(`Đã chấm điểm ${topic.shortTitle}: đúng ${correct}/${total} ý (${percent}%).`);
     }
 
+    // Làm lại chủ đề hiện tại
     function resetTopic(topicId) {
       const topic = TOPICS.find(t => t.id === topicId);
+      const total = topic.mcq.length + topic.tf.reduce((sum, g) => sum + g.items.length, 0);
       state.answers[topicId] = {
         mcq: Array(topic.mcq.length).fill(null),
         tf: topic.tf.map(group => Array(group.items.length).fill(null))
@@ -993,16 +1275,17 @@
       state.graded[topicId] = {
         isGraded: false,
         correct: 0,
-        total: topic.mcq.length + topic.tf.reduce((sum, g) => sum + g.items.length, 0)
+        tfCorrect: 0,
+        total
       };
       updateOverallProgress();
       renderNav();
       renderTopicContent();
-      showToast(`Đã đặt lại câu trả lời cho ${topic.shortTitle}.`);
+      showToast(`Đã đặt lại toàn bộ câu trả lời cho ${topic.shortTitle}.`);
     }
 
     /**
-     * Render toàn bộ nội dung của chủ đề hiện tại
+     * Render toàn bộ nội dung của chủ đề đang chọn
      */
     function renderTopicContent() {
       const topic = TOPICS.find(t => t.id === state.activeTopicId);
@@ -1011,13 +1294,13 @@
       const isGraded = gradedInfo.isGraded;
       const letters = ['A', 'B', 'C', 'D'];
 
-      // Escape HTML để hiển thị thẻ HTML trong câu hỏi/ngữ cảnh an toàn
+      // Escape ký tự HTML để hiển thị mã thẻ an toàn
       const escapeHtml = str => String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 
-      // 1. Khối lý thuyết
+      // 1. Thẻ lý thuyết thu gọn / mở rộng
       const theoryHtml = topic.theory.map((section, idx) => `
         <details ${idx === 0 ? 'open' : ''} class="border border-slate-200 rounded-xl bg-slate-50/70">
           <summary class="flex items-center justify-between cursor-pointer px-4 py-3 text-sm font-semibold text-slate-800 select-none">
@@ -1034,7 +1317,7 @@
         </details>
       `).join('');
 
-      // 2. Phần I: Trắc nghiệm A, B, C, D
+      // 2. Phần I: 7 câu trắc nghiệm A, B, C, D
       const mcqHtml = topic.mcq.map((q, qIdx) => {
         const userChoice = ans.mcq[qIdx];
         const optionsHtml = q.options.map((opt, optIdx) => {
@@ -1088,13 +1371,14 @@
         `;
       }).join('');
 
-      // 3. Phần II: Câu hỏi Đúng / Sai (a, b, c, d)
+      // 3. Phần II: 3 câu Đúng / Sai (mỗi câu 4 ý a, b, c, d)
       const tfHtml = topic.tf.map((group, gIdx) => {
         const itemsHtml = group.items.map((item, iIdx) => {
           const userVal = ans.tf[gIdx][iIdx];
           let trueBtnClass = 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
           let falseBtnClass = 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
 
+          // Phản hồi màu trực quan ngay khi chọn (trước khi chấm vẫn nổi bật xanh đậm) hoặc sau khi chấm (xanh lá / đỏ)
           if (!isGraded) {
             if (userVal === true) trueBtnClass = 'selected-val';
             if (userVal === false) falseBtnClass = 'selected-val';
@@ -1234,10 +1518,10 @@
             </div>
           </section>
 
-          <!-- Nút hành động -->
+          <!-- Nút hành động chấm điểm & làm lại -->
           <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
             <div class="text-xs sm:text-sm text-slate-500">
-              Chọn xong đáp án ở Phần I và Phần II rồi nhấn <strong class="text-slate-800">Chấm điểm</strong> để xem kết quả & giải thích.
+              Chọn xong đáp án ở Phần I và Phần II rồi nhấn <strong class="text-slate-800">Chấm điểm chủ đề này</strong>.
             </div>
             <div class="flex items-center gap-2.5 ml-auto">
               <button
@@ -1245,7 +1529,7 @@
                 onclick="resetTopic('${topic.id}')"
                 class="px-4 py-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl text-sm font-medium transition-colors"
               >
-                Làm lại
+                Làm lại chủ đề
               </button>
               <button
                 type="button"
@@ -1257,15 +1541,20 @@
                     : 'bg-blue-900 hover:bg-blue-800 text-white'
                 }"
               >
-                ${isGraded ? 'Đã chấm điểm' : 'Chấm điểm'}
+                ${isGraded ? 'Đã chấm điểm' : 'Chấm điểm chủ đề này'}
               </button>
             </div>
           </div>
+
+          <!-- Ghi chú nhắc nhẹ dưới mỗi phần -->
+          <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 text-center">
+            Lưu ý: Các câu hỏi trên web chỉ mang tính chất tham khảo ôn tập theo mạch kiến thức Tin học 12 (Kết nối tri thức, Bài 1–16), không chắc chắn ra nguyên văn trong đề thi chính thức.
+          </p>
         </article>
       `;
     }
 
-    // Khởi chạy ứng dụng khi tải xong
+    // Khởi chạy ứng dụng khi tải xong trang
     window.addEventListener('DOMContentLoaded', () => {
       updateOverallProgress();
       renderNav();
