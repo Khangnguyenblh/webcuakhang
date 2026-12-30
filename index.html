@@ -1,679 +1,1276 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn Tập Sinh Học 12 - Cuối Kì I</title>
-    <!-- Tải Tailwind CSS qua CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tải font Inter từ Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Tùy chỉnh thanh cuộn ngang cho bộ lọc bài học trên di động */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập cuối HK1 – Tin học 12 (Kết nối tri thức)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Thiết lập font và màu nền dịu mắt */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* Ẩn thanh cuộn ngang trên mobile cho menu tab */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Hiệu ứng mượt cho accordion lý thuyết */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron {
+      transform: rotate(180deg);
+    }
+    .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    /* Định dạng nút Đúng / Sai */
+    .tf-btn {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tf-btn.selected-val {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+    .tf-btn.result-correct {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+    .tf-btn.result-wrong {
+      background-color: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+  </style>
 </head>
-<body class="bg-[#f8fafc] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="min-h-screen antialiased">
 
-    <!-- Thanh tiêu đề & Thống kê cố định trên cùng -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-[#e2e8f0] sticky top-0 z-30 shadow-sm">
-        <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <!-- Tên ứng dụng -->
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Sinh Học 12 • Cuối Kì I</h1>
-                        <p class="text-xs text-slate-500">Hệ thống ôn tập trắc nghiệm trực tuyến</p>
-                    </div>
-                </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-                <!-- Các nút hành động nhanh -->
-                <div class="flex items-center gap-2">
-                    <button id="btnShuffle" onclick="shuffleCurrent()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition active:scale-[0.98]">
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
-                        </svg>
-                        Xáo trộn
-                    </button>
-                    <button id="btnReset" onclick="resetProgress()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition active:scale-[0.98]">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                        </svg>
-                        Làm lại
-                    </button>
-                </div>
-            </div>
-
-            <!-- Thanh thống kê tiến độ -->
-            <div class="grid grid-cols-3 gap-2 sm:gap-4 mt-3 pt-3 border-t border-slate-100">
-                <div class="bg-slate-50 rounded-lg px-3 py-2 border border-slate-100">
-                    <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Đã làm</div>
-                    <div class="text-sm sm:text-base font-bold text-slate-800 mt-0.5"><span id="statDone">0</span><span class="text-slate-400 font-normal text-xs sm:text-sm"> / <span id="statTotal">0</span></span></div>
-                </div>
-                <div class="bg-emerald-50/70 rounded-lg px-3 py-2 border border-emerald-100">
-                    <div class="text-[11px] font-medium text-emerald-700 uppercase tracking-wide">Trả lời đúng</div>
-                    <div class="text-sm sm:text-base font-bold text-emerald-700 mt-0.5"><span id="statCorrect">0</span><span id="statUnit" class="text-emerald-600/80 font-normal text-xs ml-1">câu</span></div>
-                </div>
-                <div class="bg-slate-50 rounded-lg px-3 py-2 border border-slate-100">
-                    <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Độ chính xác</div>
-                    <div class="text-sm sm:text-base font-bold text-slate-800 mt-0.5"><span id="statAccuracy">0</span>%</div>
-                </div>
-            </div>
+    <!-- Header tổng quan & Tiến độ -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-sm">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-800 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full mb-2">
+          Kết nối tri thức · Bài 1 – Bài 16
         </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
+          Ôn tập cuối HK1 – Tin học 12
+        </h1>
+        <p class="text-sm text-slate-500 mt-1">
+          Đầy đủ 5 chuyên đề trọng tâm: AI, Mạng máy tính, Đạo đức – pháp luật số, HTML & CSS.
+        </p>
+      </div>
+
+      <!-- Khối theo dõi tiến độ tổng thể -->
+      <div class="md:text-right min-w-[240px] bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <div class="flex items-center justify-between md:justify-end gap-3 text-sm mb-2">
+          <span class="text-slate-600 font-medium">Tiến độ đã chấm:</span>
+          <span id="overall-progress-text" class="font-bold text-blue-900">0 / 5 chủ đề</span>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+          <div id="overall-progress-bar" class="bg-blue-800 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="overall-score-text" class="text-xs text-slate-500 mt-2">
+          Chưa có chủ đề nào được chấm điểm
+        </div>
+      </div>
     </header>
 
-    <!-- Nội dung chính -->
-    <main class="max-w-4xl w-full mx-auto px-4 py-5 flex-1">
-        <!-- Chuyển đổi chế độ: Phần I / Phần II -->
-        <div class="bg-slate-200/70 p-1 rounded-xl flex mb-4">
-            <button id="tabMcq" onclick="switchMode('mcq')" class="flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 bg-white text-emerald-700 shadow-sm">
-                <span>Phần I: Trắc nghiệm A/B/C/D</span>
-                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700" id="badgeMcqCount">0</span>
-            </button>
-            <button id="tabTf" onclick="switchMode('tf')" class="flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
-                <span>Phần II: Đúng / Sai</span>
-                <span class="text-xs px-2 py-0.5 rounded-full bg-slate-300/70 text-slate-700" id="badgeTfCount">0</span>
-            </button>
-        </div>
+    <!-- Bố cục 2 cột trên màn hình lớn -->
+    <div class="flex flex-col lg:flex-row gap-6">
 
-        <!-- Bộ lọc bài học (chỉ hiển thị cho Phần I) -->
-        <div id="lessonFilterWrapper" class="mb-5">
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="lessonFilters">
-                <!-- Các nút lọc sẽ được tạo bằng JavaScript -->
-            </div>
+      <!-- Sidebar điều hướng 5 chủ đề -->
+      <nav aria-label="Điều hướng chủ đề" class="lg:w-72 flex-shrink-0">
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 lg:sticky lg:top-6 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 px-3 py-2 hidden lg:block">
+            5 chuyên đề ôn tập
+          </div>
+          <div id="topic-nav" class="flex lg:flex-col gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+            <!-- Render tự động bằng JavaScript -->
+          </div>
         </div>
+      </nav>
 
-        <!-- Danh sách câu hỏi -->
-        <div id="quizContainer" class="space-y-4">
-            <!-- Thẻ câu hỏi sẽ được render tại đây -->
-        </div>
-    </main>
+      <!-- Khu vực hiển thị nội dung chủ đề đang chọn -->
+      <main id="topic-content" class="flex-1 min-w-0">
+        <!-- Render tự động bằng JavaScript -->
+      </main>
 
-    <!-- Chân trang -->
-    <footer class="border-t border-slate-200 bg-white mt-8">
-        <div class="max-w-4xl mx-auto px-4 py-4 text-center text-xs text-slate-500">
-            Nội dung bám sát đề cương ôn tập cuối kì I Sinh học 12. Chúc bạn ôn thi thật tốt!
-        </div>
-    </footer>
-
-    <!-- Hộp thông báo nhẹ (Toast) thay thế alert() -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50">
-        Thông báo
     </div>
 
-    <script>
-        // ============================================================
-        // 1. DỮ LIỆU PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN (A, B, C, D)
-        // ============================================================
-        const initialMcqData = [
-            // Bài 1
-            { id: 'b1_1', lesson: 'Bài 1', lessonName: 'Bài 1. DNA và cơ chế tái bản DNA', q: 'Chức năng của DNA là', opts: ['Lưu giữ, bảo quản thông tin di truyền.', 'Truyền đạt thông tin di truyền.', 'Mang, bảo quản và truyền đạt thông tin di truyền.', 'Tham gia cấu trúc của NST.'], ans: 2, exp: '' },
-            { id: 'b1_2', lesson: 'Bài 1', lessonName: 'Bài 1. DNA và cơ chế tái bản DNA', q: "Trong quá trình tái bản DNA, enzyme nào sau đây có chức năng tổng hợp mạch DNA mới theo chiều 5' → 3'?", opts: ['Helicase.', 'DNA polymerase.', 'DNA ligase.', 'Restrictase.'], ans: 1, exp: '' },
-            { id: 'b1_3', lesson: 'Bài 1', lessonName: 'Bài 1. DNA và cơ chế tái bản DNA', q: 'Trong cơ chế tái bản DNA ở sinh vật nhân sơ, các đoạn Okazaki được nối lại với nhau nhờ enzyme', opts: ['DNA ligase.', 'RNA polymerase.', 'DNA polymerase.', 'Helicase.'], ans: 0, exp: '' },
-            { id: 'b1_4', lesson: 'Bài 1', lessonName: 'Bài 1. DNA và cơ chế tái bản DNA', q: 'Vì sao trên mỗi chạc tái bản, một mạch của phân tử DNA mới được tổng hợp liên tục còn mạch kia được tổng hợp gián đoạn?', opts: ["Do hai mạch khuôn của DNA chạy song song cùng chiều 5' → 3'.", "Do enzyme DNA polymerase chỉ tổng hợp mạch mới theo chiều 5' → 3' trên hai mạch khuôn ngược chiều nhau.", 'Do chỉ có một loại enzyme tham gia tổng hợp trên cả hai mạch.', 'Do quá trình tháo xoắn chỉ diễn ra ở một mạch khuôn.'], ans: 1, exp: '' },
-            { id: 'b1_5', lesson: 'Bài 1', lessonName: 'Bài 1. DNA và cơ chế tái bản DNA', q: 'Chức năng mang thông tin di truyền của DNA được thực hiện chủ yếu bởi đặc điểm nào sau đây?', opts: ['Hai mạch đơn của DNA liên kết với nhau bằng liên kết hydrogen theo nguyên tắc bổ sung: A-T, G-C.', 'Các nucleotide trên DNA có khả năng biến đổi thành nucleotide loại khác.', 'DNA có cấu trúc đa phân với đơn phân là A, T, G, C. Thành phần, số lượng và trật tự sắp xếp các đơn phân có tính đặc thù.', 'Trình tự nucleotide của DNA quyết định trình tự nucleotide của RNA và chuỗi polypeptide.'], ans: 2, exp: '' },
-            { id: 'b1_6', lesson: 'Bài 1', lessonName: 'Bài 1. DNA và cơ chế tái bản DNA', q: 'Quá trình nhân đôi DNA được thực hiện theo nguyên tắc nào sau đây?', opts: ['Hai mạch được tổng hợp theo nguyên tắc bổ sung song song liên tục.', 'Nguyên tắc bổ sung và nguyên tắc bán bảo toàn.', 'Mạch liên tục hướng vào, mạch gián đoạn hướng ra chạc ba tái bản.', 'Một mạch được tổng hợp gián đoạn, một mạch được tổng hợp liên tục.'], ans: 1, exp: '' },
-            { id: 'b1_7', lesson: 'Bài 1', lessonName: 'Bài 1. DNA và cơ chế tái bản DNA', q: 'Một phân tử DNA mạch kép có tổng số 3000 nucleotide, trong đó nucleotide loại A chiếm 20%. Số liên kết hydrogen của phân tử DNA này là', opts: ['3600.', '3900.', '4200.', '3000.'], ans: 1, exp: 'A = T = 600; G = C = 900. H = 2A + 3G = 2×600 + 3×900 = 3900.' },
-            { id: 'b1_8', lesson: 'Bài 1', lessonName: 'Bài 1. DNA và cơ chế tái bản DNA', q: 'Một phân tử DNA vùng nhân E. coli chỉ chứa N15 được chuyển sang nuôi cấy trong môi trường chỉ có N14. Sau 4 thế hệ nhân đôi liên tiếp, số phân tử DNA hoàn toàn chỉ chứa N14 là:', opts: ['16.', '14.', '2.', '8.'], ans: 1, exp: 'Tổng DNA con = 2^4 = 16. Số phân tử chỉ chứa N14 = 16 - 2 = 14.' },
-            { id: 'b1_9', lesson: 'Bài 1', lessonName: 'Bài 1. DNA và cơ chế tái bản DNA', q: 'Một gene có chiều dài 510 nm và có 3800 liên kết hydrogen. Khi gene này tái bản liên tiếp 3 lần, môi trường nội bào cần cung cấp bao nhiêu nucleotide loại G?', opts: ['5600.', '6400.', '4200.', '4800.'], ans: 0, exp: 'N = (5100/3.4)×2 = 3000. 2A+2G=3000 và 2A+3G=3800 => G = 800. G_mt = 800 × (2^3 - 1) = 5600.' },
+    <footer class="mt-10 pt-6 border-t border-slate-200 text-center text-xs text-slate-400">
+      Ứng dụng ôn tập Tin học 12 (Kết nối tri thức – Bài 1 đến Bài 16) · Không bao gồm CSDL/SQL.
+    </footer>
+  </div>
 
-            // Bài 2
-            { id: 'b2_1', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: 'Gene là một đoạn của phân tử DNA mang thông tin quy định sản phẩm là', opts: ['chuỗi polypeptide hoặc phân tử RNA.', 'phân tử lipid hoặc carbohydrate.', 'phân tử DNA hoặc ATP.', 'các loại vitamin và khoáng chất.'], ans: 0, exp: '' },
-            { id: 'b2_2', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: 'Mỗi gen mã hóa protein điển hình gồm các vùng theo trình tự là:', opts: ['Vùng điều hòa, vùng vận hành, vùng mã hóa.', 'Vùng điều hòa, vùng mã hóa, vùng kết thúc.', 'Vùng điều hòa, vùng vận hành, vùng kết thúc.', 'Vùng vận hành, vùng mã hóa, vùng kết thúc.'], ans: 1, exp: '' },
-            { id: 'b2_3', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: 'Theo chức năng, các gene được chia thành các loại là', opts: ['Gene phân mảnh và gene không phân mảnh.', 'Gene phân mảnh và gene điều hòa.', 'Gene cấu trúc và gene điều hòa.', 'Gene mã hóa và gene không mã hóa.'], ans: 2, exp: '' },
-            { id: 'b2_4', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: 'Dựa vào cấu trúc vùng mã hóa, gene được chia thành những loại nào?', opts: ['Gene cấu trúc và gene điều hòa.', 'Gene không phân mảnh và gene phân mảnh.', 'Gene trội và gene lặn.', 'Gene liên kết và gene hoán vị.'], ans: 1, exp: '' },
-            { id: 'b2_5', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: "Trong quá trình phiên mã, enzyme nào tham gia tổng hợp mạch polynucleotide theo chiều 5'→3'?", opts: ['DNA polymerase.', 'Restrictase.', 'DNA ligase.', 'RNA polymerase.'], ans: 3, exp: '' },
-            { id: 'b2_6', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: "Trình tự các nucleotide trên RNA được tổng hợp từ đoạn mạch khuôn 3'-AGCTTAGCA-5' là", opts: ["3'-AGCUUAGCA-5'.", "5'-UCGAAUCGU-3'.", "3'-AGCTTAGCA-5'.", "5'-TCGAATCGT-3'."], ans: 1, exp: '' },
-            { id: 'b2_7', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: 'Bộ ba nào sau đây trên mRNA đóng vai trò là bộ ba mở đầu quá trình dịch mã ở sinh vật nhân thực?', opts: ["5'AUG3'.", "5'UAA3'.", "5'UAG3'.", "5'UGA3'."], ans: 0, exp: '' },
-            { id: 'b2_8', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: 'Phiên mã ngược là quá trình tổng hợp', opts: ['tRNA dựa trên DNA.', 'mRNA dựa trên DNA.', 'DNA dựa trên khuôn mRNA.', 'RNA dựa trên chuỗi polypeptide.'], ans: 2, exp: '' },
-            { id: 'b2_9', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: 'Mã di truyền có tính thoái hóa, tức là', opts: ['Nhiều bộ ba khác nhau cùng mã hóa cho một loại amino acid.', 'Mã di truyền là mã bộ ba.', 'Tất cả các loài đều dùng chung một bộ mã di truyền.', 'Một bộ ba chỉ mã hóa cho một loại amino acid.'], ans: 0, exp: '' },
-            { id: 'b2_10', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: 'Phân tử mRNA trưởng thành có chiều dài 408 nm. Nếu có 5 ribosome cùng trượt qua 1 lần để dịch mã thì tổng số amino acid có trong các chuỗi polypeptide hoàn chỉnh tạo thành là', opts: ['1990.', '1995.', '2000.', '1985.'], ans: 0, exp: 'rN = 4080/3.4 = 1200 => 400 bộ ba. Mỗi chuỗi hoàn chỉnh có 400 - 2 = 398 aa. 5 chuỗi = 5 × 398 = 1990 aa.' },
-            { id: 'b2_11', lesson: 'Bài 2', lessonName: 'Bài 2. Gene, truyền đạt thông tin di truyền và hệ gene', q: 'Ở sinh vật nhân sơ, một gene có vùng mã hóa gồm 900 cặp nucleotide. Khi phiên mã 4 lần và mỗi mRNA có 6 ribosome trượt qua 1 lần thì tổng số phân tử nước được giải phóng là', opts: ['7152.', '7176.', '7200.', '7128.'], ans: 0, exp: '900/3 = 300 bộ ba. Số aa/chuỗi = 299 => Số H2O/chuỗi = 298. Tổng H2O = 4 × 6 × 298 = 7152.' },
+  <!-- Toast thông báo (thay cho alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 max-w-sm bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    <span id="toast-message"></span>
+  </div>
 
-            // Bài 3
-            { id: 'b3_1', lesson: 'Bài 3', lessonName: 'Bài 3. Điều hòa biểu hiện gene', q: 'Trong cấu trúc của operon lac ở E. coli, vùng nào là nơi protein ức chế bám vào để ngăn cản phiên mã?', opts: ['Vùng vận hành (O).', 'Vùng khởi động (P).', 'Gene điều hòa (lacI).', 'Nhóm gene cấu trúc.'], ans: 0, exp: '' },
-            { id: 'b3_2', lesson: 'Bài 3', lessonName: 'Bài 3. Điều hòa biểu hiện gene', q: 'Thành phần nào sau đây KHÔNG thuộc cấu trúc của một operon lac ở E. coli?', opts: ['Gene điều hòa lacI.', 'Vùng khởi động (P).', 'Vùng vận hành (O).', 'Các gene cấu trúc lacZ, lacY, lacA.'], ans: 0, exp: '' },
-            { id: 'b3_3', lesson: 'Bài 3', lessonName: 'Bài 3. Điều hòa biểu hiện gene', q: 'Điều hòa biểu hiện gene ở sinh vật nhân sơ chủ yếu diễn ra ở cấp độ nào?', opts: ['Dịch mã.', 'Phiên mã.', 'Sau dịch mã.', 'Tái bản DNA.'], ans: 1, exp: '' },
-            { id: 'b3_4', lesson: 'Bài 3', lessonName: 'Bài 3. Điều hòa biểu hiện gene', q: 'Một chủng E. coli bị đột biến mất chức năng gene điều hòa lacI. Khi nuôi trong môi trường không có lactose thì hiện tượng nào xảy ra?', opts: ['Các gene lacZ, lacY, lacA không phiên mã.', 'RNA polymerase không nhận biết được vùng P.', 'Vi khuẩn chết ngay lập tức.', 'Các gene lacZ, lacY, lacA vẫn phiên mã và dịch mã bình thường.'], ans: 3, exp: '' },
+  <script>
+    /**
+     * Dữ liệu 5 chủ đề Tin học 12 - Kết nối tri thức (Bài 1 - Bài 16)
+     * 1. Trí tuệ nhân tạo (AI) (Bài 1-2)
+     * 2. Mạng máy tính & Internet (Bài 3-5)
+     * 3. Đạo đức, pháp luật & văn hóa số (Bài 6)
+     * 4. HTML - Tạo trang web (Bài 7-12)
+     * 5. CSS - Định dạng trang web (Bài 13-16)
+     *
+     * Mỗi chủ đề gồm:
+     * - theory: danh sách thẻ lý thuyết thu gọn/mở rộng
+     * - mcq: 5 câu trắc nghiệm 4 lựa chọn (A, B, C, D)
+     * - tf: 2 câu hỏi Đúng/Sai theo định dạng mới (mỗi câu 4 ý a, b, c, d)
+     */
+    const TOPICS = [
+      {
+        id: 'topic-ai',
+        shortTitle: '1. Trí tuệ nhân tạo',
+        title: 'Trí tuệ nhân tạo (AI)',
+        lessons: 'Bài 1 – Bài 2',
+        description: 'Khái niệm AI, học máy (Machine Learning), xử lý ngôn ngữ tự nhiên (NLP), thị giác máy tính, phân biệt AI hẹp vs AI tổng quát, lợi ích và rủi ro.',
+        theory: [
+          {
+            heading: 'Khái niệm & các lĩnh vực cốt lõi của AI',
+            points: [
+              'AI là khả năng của máy tính thực hiện các tác vụ gắn với trí tuệ con người như học tập, suy luận, nhận thức, giải quyết vấn đề và ra quyết định.',
+              'Học máy (Machine Learning): máy tính tự học từ dữ liệu để cải thiện hiệu quả mà không cần lập trình cứng mọi quy tắc.',
+              'Xử lý ngôn ngữ tự nhiên (NLP): giúp máy hiểu, phân tích và sinh ngôn ngữ con người (dịch máy, trợ lý ảo).',
+              'Thị giác máy tính (Computer Vision): giúp máy nhận diện và phân tích hình ảnh, video (nhận diện khuôn mặt, biển số xe).'
+            ]
+          },
+          {
+            heading: 'Phân loại: AI hẹp (ANI) và AI tổng quát (AGI)',
+            points: [
+              'AI hẹp (ANI – Artificial Narrow Intelligence): chuyên biệt cho một hoặc một nhóm nhỏ nhiệm vụ cụ thể (hầu hết ứng dụng AI hiện nay).',
+              'AI tổng quát (AGI – Artificial General Intelligence): mục tiêu nghiên cứu về hệ thống có khả năng tư duy, học hỏi linh hoạt trên nhiều lĩnh vực giống con người.'
+            ]
+          },
+          {
+            heading: 'Lợi ích và rủi ro cần lưu ý',
+            points: [
+              'Lợi ích: hỗ trợ chẩn đoán y tế, cá nhân hóa học tập, tự động hóa sản xuất, nâng cao năng suất lao động.',
+              'Rủi ro: thiên lệch dữ liệu (bias), xâm phạm quyền riêng tư, lan truyền tin giả (deepfake), vấn đề bản quyền và trách nhiệm pháp lý.'
+            ]
+          }
+        ],
+        mcq: [
+          {
+            question: 'Khả năng nào sau đây phản ánh đúng bản chất của Trí tuệ nhân tạo (AI)?',
+            options: [
+              'Chỉ thực hiện các phép tính số học cố định theo công thức lập sẵn.',
+              'Thực hiện các tác vụ đòi hỏi trí tuệ như học tập, suy luận, nhận thức và ra quyết định.',
+              'Lưu trữ dữ liệu dung lượng lớn hơn bộ nhớ của con người.',
+              'Tự động sửa chữa phần cứng máy tính khi bị hỏng.'
+            ],
+            answer: 1,
+            explanation: 'AI mô phỏng các khả năng trí tuệ của con người như học từ dữ liệu, nhận thức, suy luận và hỗ trợ ra quyết định.'
+          },
+          {
+            question: 'Một hệ thống AI chỉ chuyên làm nhiệm vụ nhận diện biển số xe tại bãi đỗ xe thuộc loại nào?',
+            options: [
+              'AI tổng quát (AGI)',
+              'Siêu trí tuệ nhân tạo',
+              'AI hẹp (ANI)',
+              'Hệ điều hành mạng'
+            ],
+            answer: 2,
+            explanation: 'Hệ thống chuyên biệt cho một nhiệm vụ cụ thể được gọi là AI hẹp (Artificial Narrow Intelligence – ANI).'
+          },
+          {
+            question: 'Lĩnh vực nào của AI giúp máy tính hiểu và tạo ra văn bản bằng tiếng Việt?',
+            options: [
+              'Thị giác máy tính (Computer Vision)',
+              'Xử lý ngôn ngữ tự nhiên (NLP)',
+              'Định tuyến mạng (Routing)',
+              'Định dạng văn bản (CSS)'
+            ],
+            answer: 1,
+            explanation: 'Xử lý ngôn ngữ tự nhiên (NLP) chuyên về phân tích, hiểu và sinh văn bản ngôn ngữ con người.'
+          },
+          {
+            question: 'Công nghệ nào giúp hệ thống camera nhận diện được khuôn mặt hoặc phát hiện vật cản cho xe tự lái?',
+            options: [
+              'Thị giác máy tính (Computer Vision)',
+              'Giao thức DNS',
+              'Bảng định tuyến IP',
+              'Thẻ tiêu đề HTML'
+            ],
+            answer: 0,
+            explanation: 'Thị giác máy tính cho phép máy tính trích xuất và nhận diện thông tin từ hình ảnh hoặc video.'
+          },
+          {
+            question: 'Đâu là một rủi ro quan trọng cần lưu ý khi triển khai các hệ thống AI trong thực tế?',
+            options: [
+              'Máy tính luôn không thể kết nối Internet khi chạy AI.',
+              'AI làm giảm dung lượng bộ nhớ RAM của thiết bị.',
+              'Thiên lệch dữ liệu (bias) dẫn đến kết quả đánh giá thiếu công bằng.',
+              'AI không thể sử dụng trong lĩnh vực giáo dục.'
+            ],
+            answer: 2,
+            explanation: 'Nếu dữ liệu huấn luyện thiếu đa dạng hoặc có định kiến, mô hình AI có thể đưa ra kết quả thiên lệch.'
+          }
+        ],
+        tf: [
+          {
+            context: 'Một trường THPT triển khai trợ lý ảo AI để hỗ trợ học sinh giải đáp thắc mắc về lịch học, nội quy và gợi ý tài liệu ôn tập môn Tin học.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Trợ lý ảo có thể hiểu câu hỏi tiếng Việt của học sinh nhờ công nghệ xử lý ngôn ngữ tự nhiên (NLP).',
+                answer: true,
+                explanation: 'Đúng. NLP là công nghệ cốt lõi giúp hệ thống hiểu và phản hồi ngôn ngữ tự nhiên.'
+              },
+              {
+                label: 'b)',
+                text: 'Trợ lý ảo này là một ví dụ về AI tổng quát (AGI) vì nó trả lời được nhiều câu hỏi khác nhau.',
+                answer: false,
+                explanation: 'Sai. Nó vẫn chỉ hoạt động trong phạm vi hẹp (hỗ trợ hỏi đáp học đường), nên là AI hẹp (ANI).'
+              },
+              {
+                label: 'c)',
+                text: 'Nhà trường nên kiểm chứng định kỳ câu trả lời của AI để hạn chế thông tin sai lệch.',
+                answer: true,
+                explanation: 'Đúng. Mô hình AI vẫn có thể đưa ra thông tin chưa chính xác nên cần sự giám sát của con người.'
+              },
+              {
+                label: 'd)',
+                text: 'Có thể thu thập toàn bộ tin nhắn cá nhân của học sinh mà không cần thông báo hay xin phép.',
+                answer: false,
+                explanation: 'Sai. Việc thu thập dữ liệu cá nhân phải minh bạch và tuân thủ quy định về quyền riêng tư.'
+              }
+            ]
+          },
+          {
+            context: 'Trong lĩnh vực y tế, hệ thống học máy (Machine Learning) được dùng để phân tích ảnh X-quang phổi nhằm hỗ trợ bác sĩ phát hiện sớm dấu hiệu bất thường.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Việc phân tích hình ảnh X-quang ứng dụng lĩnh vực Thị giác máy tính (Computer Vision).',
+                answer: true,
+                explanation: 'Đúng. Computer Vision giúp máy tính nhận diện mẫu và dấu hiệu bất thường trên hình ảnh y khoa.'
+              },
+              {
+                label: 'b)',
+                text: 'Hệ thống AI có thể thay thế hoàn toàn bác sĩ trong việc đưa ra kết luận và chịu trách nhiệm pháp lý.',
+                answer: false,
+                explanation: 'Sai. AI chỉ là công cụ hỗ trợ; bác sĩ vẫn là người quyết định chuyên môn cuối cùng.'
+              },
+              {
+                label: 'c)',
+                text: 'Chất lượng và độ đa dạng của tập ảnh huấn luyện ảnh hưởng trực tiếp đến độ chính xác của mô hình.',
+                answer: true,
+                explanation: 'Đúng. Dữ liệu huấn luyện chất lượng cao giúp mô hình học chính xác và giảm thiên lệch.'
+              },
+              {
+                label: 'd)',
+                text: 'Ảnh y tế có gắn thông tin bệnh nhân không cần bảo mật khi đưa vào hệ thống AI.',
+                answer: false,
+                explanation: 'Sai. Dữ liệu y tế là dữ liệu nhạy cảm, cần được ẩn danh và bảo mật nghiêm ngặt.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'topic-network',
+        shortTitle: '2. Mạng & Internet',
+        title: 'Mạng máy tính & Internet',
+        lessons: 'Bài 3 – Bài 5',
+        description: 'Mạng LAN/WAN, các thiết bị mạng (NIC, Switch, Router, Access Point, Modem), giao thức TCP/IP, địa chỉ IP, DNS, HTTP/HTTPS và chia sẻ tài nguyên an toàn.',
+        theory: [
+          {
+            heading: 'Phân loại mạng & thiết bị mạng cơ bản',
+            points: [
+              'LAN (mạng cục bộ): phạm vi nhỏ như phòng máy, gia đình, trường học. WAN (mạng diện rộng): kết nối các mạng ở phạm vi địa lý lớn (Internet là mạng diện rộng toàn cầu).',
+              'NIC (Card mạng): giúp máy tính kết nối vật lý với mạng.',
+              'Switch (Bộ chuyển mạch): kết nối các thiết bị trong cùng mạng LAN, chuyển tiếp dữ liệu theo địa chỉ MAC.',
+              'Router (Bộ định tuyến): kết nối các mạng khác nhau và định tuyến gói tin dựa trên địa chỉ IP.',
+              'Access Point (AP): cung cấp kết nối không dây Wi-Fi. Modem: chuyển đổi tín hiệu giữa đường truyền ISP và mạng nội bộ.'
+            ]
+          },
+          {
+            heading: 'Bộ giao thức TCP/IP & địa chỉ',
+            points: [
+              'IP: định địa chỉ (IPv4 dài 32 bit, IPv6 dài 128 bit) và định tuyến gói tin tới đích.',
+              'TCP: đảm bảo truyền dữ liệu tin cậy, đúng thứ tự và có kiểm soát lỗi.'
+            ]
+          },
+          {
+            heading: 'Dịch vụ Internet & chia sẻ tài nguyên',
+            points: [
+              'DNS: phân giải tên miền dễ nhớ thành địa chỉ IP tương ứng.',
+              'HTTP/HTTPS: giao thức truyền tải web; HTTPS bổ sung lớp mã hóa (TLS/SSL) bảo vệ dữ liệu trên đường truyền.',
+              'Chia sẻ tệp/máy in trong LAN cần phân quyền phù hợp (chỉ đọc hoặc đọc/ghi) và tắt chia sẻ công cộng khi không cần thiết.'
+            ]
+          }
+        ],
+        mcq: [
+          {
+            question: 'Thiết bị nào có chức năng chính là định tuyến gói tin giữa các mạng khác nhau dựa trên địa chỉ IP?',
+            options: ['Switch', 'Router', 'Card mạng (NIC)', 'Cáp xoắn đôi'],
+            answer: 1,
+            explanation: 'Router sử dụng địa chỉ IP để định tuyến gói tin giữa các mạng khác nhau (ví dụ giữa LAN và Internet).'
+          },
+          {
+            question: 'Trong cùng một mạng LAN, thiết bị nào kết nối nhiều máy tính và chuyển tiếp khung dữ liệu dựa vào địa chỉ MAC?',
+            options: ['Switch', 'Modem', 'Máy in mạng', 'Tên miền DNS'],
+            answer: 0,
+            explanation: 'Switch hoạt động trong mạng LAN và chuyển tiếp khung dữ liệu theo bảng địa chỉ MAC.'
+          },
+          {
+            question: 'Hệ thống phân giải tên miền (DNS) có vai trò gì khi người dùng truy cập một trang web?',
+            options: [
+              'Mã hóa toàn bộ nội dung trang web.',
+              'Cấp phát địa chỉ MAC cho card mạng.',
+              'Chuyển đổi tên miền sang địa chỉ IP tương ứng.',
+              'Chuyển đổi tín hiệu quang sang tín hiệu điện.'
+            ],
+            answer: 2,
+            explanation: 'DNS giúp trình duyệt tìm được địa chỉ IP của máy chủ web từ tên miền người dùng nhập vào.'
+          },
+          {
+            question: 'Điểm khác biệt quan trọng nhất giữa giao thức HTTPS và HTTP là gì?',
+            options: [
+              'HTTPS không cần sử dụng địa chỉ IP.',
+              'HTTPS bổ sung lớp mã hóa TLS/SSL giúp bảo vệ dữ liệu khi truyền tải.',
+              'HTTPS chỉ hoạt động trong mạng LAN.',
+              'HTTP chỉ truyền được hình ảnh, không truyền được văn bản.'
+            ],
+            answer: 1,
+            explanation: 'HTTPS bảo mật thông tin trao đổi giữa trình duyệt và máy chủ bằng cách mã hóa kênh truyền.'
+          },
+          {
+            question: 'Trong bộ giao thức TCP/IP, giao thức TCP đảm nhiệm nhiệm vụ nào?',
+            options: [
+              'Đảm bảo truyền dữ liệu tin cậy, đúng thứ tự và có kiểm soát lỗi.',
+              'Cung cấp sóng Wi-Fi cho điện thoại.',
+              'Thay thế hoàn toàn vai trò của Switch.',
+              'Thiết kế giao diện trang web.'
+            ],
+            answer: 0,
+            explanation: 'TCP là giao thức hướng kết nối, chịu trách nhiệm kiểm soát lỗi, sắp xếp đúng thứ tự gói tin.'
+          }
+        ],
+        tf: [
+          {
+            context: 'Một phòng máy trường học có 30 máy tính kết nối vào mạng LAN thông qua Switch, sau đó kết nối ra Internet qua một Router tích hợp Wi-Fi.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Switch chuyển tiếp dữ liệu giữa các máy tính trong cùng phòng máy dựa vào địa chỉ MAC.',
+                answer: true,
+                explanation: 'Đúng. Switch học địa chỉ MAC của các cổng để chuyển tiếp khung dữ liệu chính xác trong LAN.'
+              },
+              {
+                label: 'b)',
+                text: 'Nếu Router bị tắt, các máy tính trong phòng máy vẫn truy cập được các trang web trên Internet bình thường.',
+                answer: false,
+                explanation: 'Sai. Không có Router làm cổng ra (gateway), mạng LAN không thể định tuyến ra Internet.'
+              },
+              {
+                label: 'c)',
+                text: 'Điện thoại thông minh có thể kết nối vào mạng nhờ sóng Wi-Fi do chức năng Access Point cung cấp.',
+                answer: true,
+                explanation: 'Đúng. Access Point cho phép thiết bị không dây kết nối vào mạng nội bộ.'
+              },
+              {
+                label: 'd)',
+                text: 'Mỗi thiết bị khi chia sẻ thư mục trong phòng máy đều nên mở toàn quyền chỉnh sửa/xóa cho tất cả mọi người.',
+                answer: false,
+                explanation: 'Sai. Cần phân quyền tối thiểu (ví dụ chỉ đọc nếu chỉ cần xem tài liệu) để đảm bảo an toàn.'
+              }
+            ]
+          },
+          {
+            context: 'Học sinh An mở trình duyệt và nhập địa chỉ https://example.edu.vn để đăng nhập cổng thông tin học tập.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Trước khi kết nối tới máy chủ web, máy tính cần nhờ DNS phân giải tên miền sang địa chỉ IP.',
+                answer: true,
+                explanation: 'Đúng. Trình duyệt cần địa chỉ IP để gửi gói tin tới đúng máy chủ.'
+              },
+              {
+                label: 'b)',
+                text: 'Tiền tố https:// cho biết dữ liệu đăng nhập được mã hóa bảo vệ trên đường truyền.',
+                answer: true,
+                explanation: 'Đúng. HTTPS sử dụng TLS/SSL để mã hóa dữ liệu trao đổi.'
+              },
+              {
+                label: 'c)',
+                text: 'Giao thức IP chịu trách nhiệm đảm bảo các gói tin đến đích đầy đủ và đúng thứ tự.',
+                answer: false,
+                explanation: 'Sai. Nhiệm vụ đảm bảo thứ tự và độ tin cậy là của giao thức TCP, không phải IP.'
+              },
+              {
+                label: 'd)',
+                text: 'Địa chỉ IPv4 có độ dài 128 bit, còn địa chỉ IPv6 có độ dài 32 bit.',
+                answer: false,
+                explanation: 'Sai. IPv4 có độ dài 32 bit, còn IPv6 có độ dài 128 bit.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'topic-ethics',
+        shortTitle: '3. Đạo đức & Pháp luật',
+        title: 'Đạo đức, pháp luật & văn hóa số',
+        lessons: 'Bài 6',
+        description: 'Giao tiếp và ứng xử trong không gian mạng, tính nhân văn, quy tắc ứng xử trên mạng, bản quyền & sở hữu trí tuệ, bảo vệ dữ liệu cá nhân, phòng tránh tin giả/lừa đảo và trách nhiệm pháp lý.',
+        theory: [
+          {
+            heading: 'Tính nhân văn & quy tắc ứng xử trong không gian mạng',
+            points: [
+              'Tôn trọng người khác trong giao tiếp trực tuyến; không xúc phạm, bôi nhọ, bắt nạt mạng (cyberbullying) hay kỳ thị.',
+              'Giữ thái độ lịch sự, ngôn từ chuẩn mực, lắng nghe và phản hồi mang tính xây dựng.',
+              'Nhận thức rõ "dấu chân số": những gì đăng tải trên mạng có thể lưu lại lâu dài và ảnh hưởng tới bản thân lẫn người khác.'
+            ]
+          },
+          {
+            heading: 'Bản quyền, sở hữu trí tuệ & dữ liệu cá nhân',
+            points: [
+              'Tôn trọng quyền tác giả đối với văn bản, hình ảnh, âm thanh, video và phần mềm; ghi rõ nguồn khi trích dẫn hợp lệ.',
+              'Không sử dụng phần mềm bẻ khóa (crack), không phát tán tác phẩm có bản quyền trái phép.',
+              'Bảo vệ dữ liệu cá nhân (họ tên, số điện thoại, địa chỉ, CCCD, ảnh riêng tư) của bản thân và tuyệt đối không công khai thông tin người khác khi chưa được phép.'
+            ]
+          },
+          {
+            heading: 'Phòng tránh tin giả, lừa đảo & trách nhiệm pháp lý',
+            points: [
+              'Kiểm chứng nguồn tin trước khi tin hoặc chia sẻ; cảnh giác với chiêu trò lừa đảo trực tuyến (đường link lạ, giả danh cơ quan chức năng, yêu cầu mã OTP).',
+              'Không gian mạng không phải "vùng ẩn danh vô trách nhiệm": mọi hành vi phát tán tin giả, xâm phạm đời tư hay lừa đảo đều chịu trách nhiệm trước pháp luật.'
+            ]
+          }
+        ],
+        mcq: [
+          {
+            question: 'Hành vi nào sau đây thể hiện tính nhân văn và văn hóa khi giao tiếp trong không gian mạng?',
+            options: [
+              'Dùng tài khoản ẩn danh để chê bai, công kích ngoại hình người khác.',
+              'Tôn trọng quan điểm khác biệt, sử dụng ngôn từ lịch sự và góp ý mang tính xây dựng.',
+              'Chụp lén ảnh bạn học trong tình huống nhạy cảm rồi đăng lên mạng cho vui.',
+              'Chia sẻ tin đồn chưa được kiểm chứng để thu hút lượt tương tác.'
+            ],
+            answer: 1,
+            explanation: 'Giao tiếp nhân văn trên mạng luôn tôn trọng danh dự, nhân phẩm của người khác và dùng ngôn từ văn minh.'
+          },
+          {
+            question: 'Khi muốn sử dụng một hình ảnh tìm thấy trên Internet cho bài thuyết trình, cách làm nào tôn trọng bản quyền nhất?',
+            options: [
+              'Xóa logo của tác giả rồi tự nhận là ảnh mình chụp.',
+              'Chọn ảnh có giấy phép cho phép sử dụng lại (như Creative Commons) và ghi rõ nguồn trích dẫn.',
+              'Dùng bất kỳ ảnh nào miễn là không bán lấy tiền.',
+              'Gửi ảnh cho nhiều nhóm chat khác nhau để khỏi phải ghi nguồn.'
+            ],
+            answer: 1,
+            explanation: 'Tuân thủ giấy phép sử dụng và ghi rõ nguồn tác giả là nguyên tắc quan trọng của sở hữu trí tuệ.'
+          },
+          {
+            question: 'Bạn nhận được tin nhắn lạ tự xưng là nhân viên ngân hàng yêu cầu cung cấp mã OTP để "khóa giao dịch giả mạo". Cách xử lý an toàn nhất là gì?',
+            options: [
+              'Gửi ngay mã OTP để được hỗ trợ kịp thời.',
+              'Bấm vào đường link lạ trong tin nhắn để nhập mật khẩu.',
+              'Tuyệt đối không cung cấp mã OTP, kiểm tra lại qua số tổng đài chính thức của ngân hàng.',
+              'Chuyển tiếp đường link đó cho bạn bè cùng bấm thử.'
+            ],
+            answer: 2,
+            explanation: 'Mã OTP là thông tin bảo mật tuyệt đối không cung cấp cho bất kỳ ai để phòng tránh lừa đảo chiếm đoạt tài sản.'
+          },
+          {
+            question: 'Phát biểu nào sau đây đúng về trách nhiệm pháp lý trên không gian mạng?',
+            options: [
+              'Đăng tin sai sự thật bằng tài khoản phụ sẽ không bị truy cứu trách nhiệm.',
+              'Chỉ có hành vi lừa đảo ngoài đời thực mới vi phạm pháp luật.',
+              'Mọi cá nhân đều phải chịu trách nhiệm pháp lý trước những thông tin mình đăng tải, chia sẻ trên mạng.',
+              'Chia sẻ lại tin giả của người khác thì hoàn toàn vô can.'
+            ],
+            answer: 2,
+            explanation: 'Cả việc tạo ra và cố ý lan truyền tin giả, thông tin xúc phạm đều có thể bị xử phạt hành chính hoặc truy cứu trách nhiệm theo pháp luật.'
+          },
+          {
+            question: 'Khái niệm "dấu chân số" (digital footprint) nhắc nhở chúng ta điều gì?',
+            options: [
+              'Nên cẩn trọng với những gì mình đăng tải, bình luận vì chúng có thể được lưu trữ lâu dài trên Internet.',
+              'Mỗi máy tính đều để lại dấu vân tay vật lý trên bàn phím.',
+              'Dữ liệu trên mạng sẽ tự động xóa sạch sau mỗi 24 giờ.',
+              'Không nên sử dụng bất kỳ thiết bị điện tử nào có kết nối mạng.'
+            ],
+            answer: 0,
+            explanation: 'Mọi hoạt động trực tuyến đều tạo nên dấu chân số, ảnh hưởng tới uy tín, cơ hội học tập và nghề nghiệp sau này.'
+          }
+        ],
+        tf: [
+          {
+            context: 'Một nhóm học sinh làm video giới thiệu hoạt động ngoại khóa của lớp để đăng lên mạng xã hội, có sử dụng nhạc nền, hình ảnh từ Internet và hình ảnh các bạn trong lớp.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Nhóm nên xin phép hoặc chọn nhạc nền miễn phí bản quyền (hoặc giấy phép phù hợp) và ghi nguồn đầy đủ.',
+                answer: true,
+                explanation: 'Đúng. Sử dụng tài nguyên có phép và ghi nhận tác giả giúp tránh vi phạm bản quyền.'
+              },
+              {
+                label: 'b)',
+                text: 'Mọi hình ảnh xuất hiện trên công cụ tìm kiếm đều tự động được phép dùng tự do mà không cần quan tâm bản quyền.',
+                answer: false,
+                explanation: 'Sai. Công cụ tìm kiếm chỉ lập chỉ mục; phần lớn ảnh vẫn thuộc bản quyền của tác giả.'
+              },
+              {
+                label: 'c)',
+                text: 'Trước khi đăng công khai thông tin cá nhân (số điện thoại, địa chỉ nhà) của thành viên trong lớp cần có sự đồng ý của bạn đó.',
+                answer: true,
+                explanation: 'Đúng. Bảo vệ dữ liệu cá nhân của người khác là yêu cầu bắt buộc cả về đạo đức lẫn pháp luật.'
+              },
+              {
+                label: 'd)',
+                text: 'Nhóm có thể đăng ảnh chế giễu một bạn học khác trong video nếu tắt chế độ bình luận.',
+                answer: false,
+                explanation: 'Sai. Hành vi chế giễu, xúc phạm danh dự người khác là vi phạm văn hóa ứng xử và có thể vi phạm pháp luật.'
+              }
+            ]
+          },
+          {
+            context: 'Minh thấy một bài đăng lan truyền nhanh trên mạng xã hội có nội dung giật gân về việc trường học sắp thay đổi đột ngột lịch thi cuối học kì 1 nhưng không ghi rõ nguồn.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Minh nên kiểm chứng thông tin qua website, thông báo chính thức của nhà trường hoặc giáo viên chủ nhiệm.',
+                answer: true,
+                explanation: 'Đúng. Kiểm chứng từ nguồn chính thống là bước quan trọng nhất để nhận diện tin giả.'
+              },
+              {
+                label: 'b)',
+                text: 'Minh nên chia sẻ ngay vào nhóm lớp để "phòng hờ", nếu sai thì xóa đi cũng không ảnh hưởng gì.',
+                answer: false,
+                explanation: 'Sai. Tin chưa kiểm chứng dễ gây hoang mang và có thể bị người khác chụp lại, tiếp tục lan truyền.'
+              },
+              {
+                label: 'c)',
+                text: 'Nếu xác định đó là tin giả gây ảnh hưởng xấu, Minh có thể báo cáo (report) bài viết cho quản trị nền tảng.',
+                answer: true,
+                explanation: 'Đúng. Báo cáo nội dung sai lệch góp phần giữ gìn không gian mạng lành mạnh.'
+              },
+              {
+                label: 'd)',
+                text: 'Người dùng mạng xã hội không có nghĩa vụ kiểm tra độ tin cậy của thông tin trước khi chia sẻ.',
+                answer: false,
+                explanation: 'Sai. Mỗi công dân số đều có trách nhiệm kiểm chứng thông tin mình lan truyền.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'topic-html',
+        shortTitle: '4. HTML – Tạo web',
+        title: 'HTML – Tạo trang web',
+        lessons: 'Bài 7 – Bài 12',
+        description: 'Cấu trúc cơ bản của trang HTML, các thẻ định dạng văn bản, liên kết, hình ảnh, danh sách, bảng, biểu mẫu (form) và thuộc tính thẻ.',
+        theory: [
+          {
+            heading: 'Cấu trúc cơ bản của tệp HTML',
+            points: [
+              'Khai báo <!DOCTYPE html> đặt ở đầu tài liệu.',
+              'Thẻ gốc <html> chứa hai phần chính: <head> (tiêu đề <title>, mã hóa <meta charset="UTF-8">, liên kết CSS) và <body> (nội dung hiển thị).'
+            ]
+          },
+          {
+            heading: 'Các thẻ văn bản, liên kết, hình ảnh & danh sách',
+            points: [
+              'Tiêu đề: <h1> đến <h6>; đoạn văn: <p>; xuống dòng: <br>; in đậm ngữ nghĩa: <strong>; in nghiêng ngữ nghĩa: <em>.',
+              'Liên kết: <a href="duong-dan">Nội dung</a>.',
+              'Hình ảnh: <img src="duong-dan" alt="mô tả"> (thẻ tự đóng, thuộc tính alt hỗ trợ khi ảnh lỗi và trình đọc màn hình).',
+              'Danh sách: <ul> (không có thứ tự), <ol> (có thứ tự), mỗi mục đặt trong thẻ <li>.'
+            ]
+          },
+          {
+            heading: 'Bảng (table) & Biểu mẫu (form)',
+            points: [
+              'Bảng: <table>, hàng <tr>, ô tiêu đề <th>, ô dữ liệu <td>; gộp cột dùng colspan, gộp hàng dùng rowspan.',
+              'Biểu mẫu: <form> chứa các điều khiển nhập liệu như <input>, <label>, <textarea>, <select>, <button>.'
+            ]
+          }
+        ],
+        mcq: [
+          {
+            question: 'Trong tài liệu HTML, phần nào chứa toàn bộ nội dung chính sẽ được hiển thị trực tiếp lên cửa sổ trình duyệt?',
+            options: ['<head>...</head>', '<body>...</body>', '<title>...</title>', '<meta>'],
+            answer: 1,
+            explanation: 'Thẻ <body> chứa tất cả nội dung hiển thị cho người dùng như văn bản, hình ảnh, liên kết, bảng và biểu mẫu.'
+          },
+          {
+            question: 'Cú pháp nào đúng để tạo một siêu liên kết mở trang tin học?',
+            options: [
+              '<a src="https://example.com">Trang Tin học</a>',
+              '<a href="https://example.com">Trang Tin học</a>',
+              '<link href="https://example.com">Trang Tin học</link>',
+              '<href="https://example.com">Trang Tin học</href>'
+            ],
+            answer: 1,
+            explanation: 'Thẻ tạo liên kết là <a> và thuộc tính chỉ địa chỉ đích là href.'
+          },
+          {
+            question: 'Thuộc tính alt trong thẻ <img src="anh.jpg" alt="Sơ đồ mạng LAN"> có tác dụng gì?',
+            options: [
+              'Thay đổi kích thước chiều cao của ảnh.',
+              'Hiển thị văn bản thay thế khi ảnh không tải được và hỗ trợ người dùng dùng trình đọc màn hình.',
+              'Tạo đường viền màu đen quanh ảnh.',
+              'Tự động biến ảnh thành liên kết.'
+            ],
+            answer: 1,
+            explanation: 'Thuộc tính alt (alternative text) cung cấp văn bản mô tả thay thế khi ảnh lỗi hoặc cho công cụ hỗ trợ.'
+          },
+          {
+            question: 'Cặp thẻ nào dùng để tạo một danh sách có đánh số thứ tự (1, 2, 3...)?',
+            options: ['<ul> và <li>', '<ol> và <li>', '<table> và <tr>', '<dl> và <br>'],
+            answer: 1,
+            explanation: '<ol> là Ordered List (danh sách có thứ tự), bên trong chứa các mục <li>.'
+          },
+          {
+            question: 'Để gộp 2 ô liên tiếp trên cùng một hàng trong bảng HTML, ta sử dụng thuộc tính nào trên thẻ <td> hoặc <th>?',
+            options: ['rowspan="2"', 'colspan="2"', 'merge="2"', 'span-row="2"'],
+            answer: 1,
+            explanation: 'colspan dùng để gộp theo cột (cùng hàng), còn rowspan dùng để gộp theo hàng (cùng cột).'
+          }
+        ],
+        tf: [
+          {
+            context: 'Cho đoạn mã HTML sau:\n<h1>Chào mừng đến với lớp 12A</h1>\n<p>Tham khảo tài liệu tại <a href="https://example.com">đây</a>.</p>\n<img src="lop12a.jpg" alt="Ảnh tập thể lớp 12A">',
+            items: [
+              {
+                label: 'a)',
+                text: 'Thẻ <h1> tạo tiêu đề có cấp độ quan trọng và cỡ chữ mặc định lớn nhất trong các thẻ tiêu đề.',
+                answer: true,
+                explanation: 'Đúng. Các thẻ tiêu đề đi từ <h1> (lớn nhất) đến <h6> (nhỏ nhất).'
+              },
+              {
+                label: 'b)',
+                text: 'Khi người dùng nhấp vào chữ "đây", trình duyệt sẽ chuyển hướng tới địa chỉ https://example.com.',
+                answer: true,
+                explanation: 'Đúng. Chữ "đây" nằm trong cặp thẻ <a href="https://example.com">...</a>.'
+              },
+              {
+                label: 'c)',
+                text: 'Thẻ <img> bắt buộc phải có thẻ đóng </img> ở cuối để HTML hợp lệ.',
+                answer: false,
+                explanation: 'Sai. <img> là thẻ rỗng (self-closing/void element), không có thẻ đóng.'
+              },
+              {
+                label: 'd)',
+                text: 'Nếu tệp lop12a.jpg bị thiếu hoặc sai đường dẫn, trình duyệt sẽ hiển thị nội dung "Ảnh tập thể lớp 12A".',
+                answer: true,
+                explanation: 'Đúng. Nội dung của thuộc tính alt được hiển thị thay thế khi không tải được ảnh.'
+              }
+            ]
+          },
+          {
+            context: 'Một học sinh thiết kế bảng thời khóa biểu bằng thẻ <table> và tạo biểu mẫu đăng ký câu lạc bộ bằng thẻ <form>.',
+            items: [
+              {
+                label: 'a)',
+                text: 'Trong thẻ <table>, mỗi hàng của bảng được khai báo bằng cặp thẻ <tr>...</tr>.',
+                answer: true,
+                explanation: 'Đúng. <tr> (table row) tạo hàng, bên trong chứa <th> hoặc <td>.'
+              },
+              {
+                label: 'b)',
+                text: 'Thẻ <th> thường được dùng cho ô tiêu đề (mặc định in đậm và căn giữa).',
+                answer: true,
+                explanation: 'Đúng. <th> là table header, giúp phân biệt ô tiêu đề với ô dữ liệu <td>.'
+              },
+              {
+                label: 'c)',
+                text: 'Để nhập mật khẩu ẩn ký tự trong biểu mẫu, ta dùng thẻ <input type="text">.',
+                answer: false,
+                explanation: 'Sai. Muốn ẩn ký tự mật khẩu phải dùng <input type="password">.'
+              },
+              {
+                label: 'd)',
+                text: 'Trong biểu mẫu, thẻ <label> giúp mô tả rõ ràng nhãn cho các ô nhập liệu.',
+                answer: true,
+                explanation: 'Đúng. <label> tăng tính dễ dùng và khả năng truy cập cho biểu mẫu.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'topic-css',
+        shortTitle: '5. CSS – Định dạng',
+        title: 'CSS – Định dạng trang web',
+        lessons: 'Bài 13 – Bài 16',
+        description: 'Khái niệm và vai trò CSS, 3 cách nhúng CSS (inline, internal, external), bộ chọn (tag, .class, #id), định dạng văn bản, màu chữ/nền và định dạng khung (block/inline, box model).',
+        theory: [
+          {
+            heading: 'Khái niệm, cú pháp & 3 cách nhúng CSS',
+            points: [
+              'CSS tách biệt phần trình bày khỏi nội dung HTML, giúp dễ bảo trì và đồng bộ giao diện.',
+              'Cú pháp chuẩn: bo_chon { thuoc_tinh: gia_tri; }',
+              '3 cách nhúng: Inline (thuộc tính style trên thẻ), Internal (thẻ <style> trong <head>), External (tệp .css riêng qua <link rel="stylesheet" href="...">).'
+            ]
+          },
+          {
+            heading: 'Bộ chọn (Selectors) & độ ưu tiên cơ bản',
+            points: [
+              'Bộ chọn thẻ (tag): p, h1, div — áp dụng cho mọi phần tử cùng tên thẻ.',
+              'Bộ chọn lớp (.class): .card — tái sử dụng cho nhiều phần tử có class="card".',
+              'Bộ chọn định danh (#id): #header — áp dụng cho một phần tử duy nhất có id="header".',
+              'Độ ưu tiên tăng dần: Bộ chọn thẻ < .class < #id < inline style.'
+            ]
+          },
+          {
+            heading: 'Văn bản, màu sắc & mô hình hộp (Box Model)',
+            points: [
+              'Văn bản & màu: color (màu chữ), background-color (màu nền), font-family, font-size, text-align, line-height, text-indent.',
+              'Phần tử block (div, p, h1...) chiếm toàn bộ chiều rộng và xuống dòng; inline (span, a, strong...) chỉ chiếm vừa nội dung và nằm cùng dòng.',
+              'Box Model gồm 4 lớp từ trong ra ngoài: content (nội dung) → padding (đệm trong) → border (viền) → margin (lề ngoài).'
+            ]
+          }
+        ],
+        mcq: [
+          {
+            question: 'Cách nhúng CSS nào được khuyến khích dùng nhất cho website nhiều trang để dễ quản lý và đồng bộ giao diện?',
+            options: [
+              'Inline CSS (viết trực tiếp trong thuộc tính style của từng thẻ).',
+              'Internal CSS (đặt trong thẻ <style> ở từng trang).',
+              'External CSS (viết trong tệp .css riêng và liên kết bằng thẻ <link>).',
+              'Viết trực tiếp vào bên trong thẻ <img>.'
+            ],
+            answer: 2,
+            explanation: 'External CSS giúp tách riêng mã định dạng, chỉ cần sửa một tệp .css là cập nhật được nhiều trang HTML.'
+          },
+          {
+            question: 'Trong CSS, ký hiệu nào đặt trước tên khi khai báo bộ chọn lớp (class)?',
+            options: ['Dấu thăng (#)', 'Dấu chấm (.)', 'Dấu sao (*)', 'Dấu đô la ($)'],
+            answer: 1,
+            explanation: 'Dấu chấm (.) dùng cho .class, còn dấu thăng (#) dùng cho #id.'
+          },
+          {
+            question: 'Thuộc tính CSS nào dùng để thay đổi màu chữ của một đoạn văn bản?',
+            options: ['background-color', 'font-color', 'color', 'text-color'],
+            answer: 2,
+            explanation: 'Thuộc tính color quy định màu chữ; background-color quy định màu nền.'
+          },
+          {
+            question: 'Thứ tự đúng của 4 lớp trong mô hình hộp (Box Model) từ trong ra ngoài là gì?',
+            options: [
+              'margin → border → padding → content',
+              'content → padding → border → margin',
+              'content → border → margin → padding',
+              'padding → content → margin → border'
+            ],
+            answer: 1,
+            explanation: 'Từ trong ra ngoài: content (nội dung) → padding (đệm trong) → border (đường viền) → margin (lề ngoài).'
+          },
+          {
+            question: 'Cặp phần tử HTML nào sau đây đều là phần tử dạng khối (block) theo mặc định?',
+            options: ['<span> và <a>', '<div> và <p>', '<strong> và <img>', '<em> và <span>'],
+            answer: 1,
+            explanation: '<div> và <p> là thẻ khối (block), mặc định bắt đầu trên dòng mới và chiếm trọn chiều ngang vùng chứa.'
+          }
+        ],
+        tf: [
+          {
+            context: 'Cho đoạn mã CSS và HTML sau:\np { color: blue; }\n.noi-bat { color: green; }\n#tieu-de { color: red; }\n\n<p id="tieu-de" class="noi-bat">Nội dung mẫu</p>',
+            items: [
+              {
+                label: 'a)',
+                text: 'Văn bản "Nội dung mẫu" sẽ hiển thị màu đỏ vì bộ chọn #id có độ ưu tiên cao hơn .class và thẻ p.',
+                answer: true,
+                explanation: 'Đúng. Thứ tự ưu tiên: thẻ (p) < lớp (.noi-bat) < định danh (#tieu-de).'
+              },
+              {
+                label: 'b)',
+                text: 'Nếu thêm style="color: orange;" trực tiếp vào thẻ <p> đó, chữ sẽ chuyển sang màu cam.',
+                answer: true,
+                explanation: 'Đúng. Inline CSS có độ ưu tiên cao hơn cả bộ chọn #id.'
+              },
+              {
+                label: 'c)',
+                text: 'Thuộc tính color: red; sẽ làm đổi màu nền phía sau dòng chữ thành màu đỏ.',
+                answer: false,
+                explanation: 'Sai. color chỉ đổi màu chữ; muốn đổi màu nền phải dùng background-color.'
+              },
+              {
+                label: 'd)',
+                text: 'Một thuộc tính class="noi-bat" chỉ được phép dùng cho duy nhất một thẻ trong toàn bộ trang HTML.',
+                answer: false,
+                explanation: 'Sai. class có thể tái sử dụng cho nhiều phần tử khác nhau.'
+              }
+            ]
+          },
+          {
+            context: 'Một học sinh định dạng một khung thông báo bằng CSS: .hop { width: 300px; padding: 16px; border: 2px solid #cbd5e1; margin: 20px; }',
+            items: [
+              {
+                label: 'a)',
+                text: 'padding: 16px; tạo khoảng trống đệm giữa nội dung bên trong và đường viền của khung.',
+                answer: true,
+                explanation: 'Đúng. Padding là khoảng đệm nằm bên trong border.'
+              },
+              {
+                label: 'b)',
+                text: 'margin: 20px; tạo khoảng cách bên ngoài đường viền của khung với các phần tử xung quanh.',
+                answer: true,
+                explanation: 'Đúng. Margin là lề ngoài nằm phía ngoài border.'
+              },
+              {
+                label: 'c)',
+                text: 'border: 2px solid #cbd5e1; tạo đường viền nét đứt màu đỏ dày 2px.',
+                answer: false,
+                explanation: 'Sai. solid là nét liền và #cbd5e1 là mã màu xám nhạt.'
+              },
+              {
+                label: 'd)',
+                text: 'Chuyển thuộc tính display: inline; cho khung trên sẽ giúp nó luôn xuống dòng riêng và chiếm trọn chiều ngang.',
+                answer: false,
+                explanation: 'Sai. Xuống dòng riêng và chiếm trọn chiều ngang là đặc tính của display: block;, không phải inline.'
+              }
+            ]
+          }
+        ]
+      }
+    ];
 
-            // Bài 4
-            { id: 'b4_1', lesson: 'Bài 4', lessonName: 'Bài 4. Đột biến gene', q: 'Ở sinh vật nhân sơ, nhiều trường hợp gene bị đột biến nhưng chuỗi polypeptide không đổi. Nguyên nhân do:', opts: ['Mã di truyền có tính thoái hóa.', 'Mã di truyền có tính đặc hiệu.', 'DNA của vi khuẩn dạng vòng.', 'Gene cấu trúc theo operon.'], ans: 0, exp: '' },
-            { id: 'b4_2', lesson: 'Bài 4', lessonName: 'Bài 4. Đột biến gene', q: 'Trong các dạng đột biến gene (không tạo bộ ba kết thúc), dạng nào thường gây biến đổi nhiều nhất trong cấu trúc protein?', opts: ['Mất hoặc thay 1 cặp Nu.', 'Thêm hoặc thay 1 cặp Nu.', 'Mất hoặc thêm 1 cặp Nu.', 'Thay thế 1 cặp Nu.'], ans: 2, exp: '' },
-            { id: 'b4_3', lesson: 'Bài 4', lessonName: 'Bài 4. Đột biến gene', q: 'Một gene bị đột biến điểm làm giảm 1 liên kết hydrogen nhưng chiều dài không đổi. Dạng đột biến là', opts: ['thay 1 cặp A-T bằng G-C.', 'mất 1 cặp A-T.', 'thêm 1 cặp G-C.', 'thay 1 cặp G-C bằng A-T.'], ans: 3, exp: '' },
-            { id: 'b4_4', lesson: 'Bài 4', lessonName: 'Bài 4. Đột biến gene', q: 'Một gene có 2400 nucleotide, sau đột biến điểm tạo allele mới có 2402 nucleotide và tăng 3 liên kết hydrogen. Dạng đột biến là:', opts: ['thêm 1 cặp G-C.', 'thêm 1 cặp A-T.', 'mất 1 cặp G-C.', 'thay 1 cặp A-T bằng G-C.'], ans: 0, exp: '' },
-            { id: 'b4_5', lesson: 'Bài 4', lessonName: 'Bài 4. Đột biến gene', q: "Một đoạn mạch mã gốc bình thường: 3'...TAC TTC AAA CCG...5'. Đột biến điểm làm chuỗi polypeptide ngắn lại chỉ còn 2 amino acid. Đột biến xảy ra ở:", opts: ['Thay cặp A-T thứ 7 bằng cặp T-A.', 'Thay cặp T-A thứ 4 bằng cặp A-T.', 'Mất cặp A-T thứ 7.', 'Thêm cặp G-C sau vị trí thứ 3.'], ans: 0, exp: 'Bộ ba thứ 3 trên mạch gốc từ AAA thành TAA => mRNA thành codon kết thúc UAA.' },
+    /**
+     * Trạng thái ứng dụng
+     */
+    const state = {
+      activeTopicId: TOPICS[0].id,
+      answers: {},
+      graded: {}
+    };
 
-            // Bài 5
-            { id: 'b5_1', lesson: 'Bài 5', lessonName: 'Bài 5. Công nghệ di truyền', q: 'Trong quy trình tạo DNA tái tổ hợp, enzyme nào dùng để cắt DNA cho và vector tại trình tự xác định?', opts: ['Enzyme cắt giới hạn (restrictase).', 'Enzyme nối (ligase).', 'DNA polymerase.', 'Helicase.'], ans: 0, exp: '' },
-            { id: 'b5_2', lesson: 'Bài 5', lessonName: 'Bài 5. Công nghệ di truyền', q: 'Thành tựu nào sau đây không phải do công nghệ gene?', opts: ['Bông kháng thuốc trừ sâu.', 'Cừu Dolly.', 'Cà chua chín chậm.', 'E. coli sản xuất insulin.'], ans: 1, exp: '' },
+    // Khởi tạo nơi lưu đáp án và trạng thái chấm cho cả 5 chủ đề
+    TOPICS.forEach(topic => {
+      state.answers[topic.id] = {
+        mcq: Array(topic.mcq.length).fill(null),
+        tf: topic.tf.map(group => Array(group.items.length).fill(null))
+      };
+      state.graded[topic.id] = {
+        isGraded: false,
+        correct: 0,
+        total: topic.mcq.length + topic.tf.reduce((sum, g) => sum + g.items.length, 0)
+      };
+    });
 
-            // Bài 7
-            { id: 'b7_1', lesson: 'Bài 7', lessonName: 'Bài 7. Cấu trúc và chức năng NST', q: 'Ở sinh vật nhân thực, NST được cấu tạo từ hai thành phần chủ yếu là', opts: ['DNA và protein loại histone.', 'RNA và protein histone.', 'DNA và lipid.', 'mRNA và carbohydrate.'], ans: 0, exp: '' },
-            { id: 'b7_2', lesson: 'Bài 7', lessonName: 'Bài 7. Cấu trúc và chức năng NST', q: 'Đơn vị cấu trúc cơ bản của NST (gồm lõi 8 phân tử histone quấn quanh bởi 146-147 cặp Nu) là', opts: ['Chromatid.', 'Nucleosome.', 'Tâm động.', 'Vùng đầu mút.'], ans: 1, exp: '' },
-            { id: 'b7_3', lesson: 'Bài 7', lessonName: 'Bài 7. Cấu trúc và chức năng NST', q: 'Các bậc cấu trúc siêu hiển vi của NST từ thấp đến cao theo đúng trình tự là', opts: ['Sợi cơ bản → nucleosome → sợi nhiễm sắc → chromatid → vùng xếp cuộn.', 'Nucleosome → sợi cơ bản (10 nm) → sợi nhiễm sắc (30 nm) → vùng xếp cuộn (300 nm) → chromatid (700 nm).', 'Nucleosome → sợi nhiễm sắc → sợi cơ bản → vùng xếp cuộn → chromatid.', 'Chromatid → vùng xếp cuộn → sợi nhiễm sắc → sợi cơ bản → nucleosome.'], ans: 1, exp: '' },
+    /**
+     * Thông báo ngắn (toast) không dùng alert()
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
 
-            // Bài 8
-            { id: 'b8_1', lesson: 'Bài 8', lessonName: 'Bài 8. Học thuyết di truyền Mendel', q: 'Phép lai nào dùng để kiểm tra kiểu gene của một cá thể mang tính trạng trội?', opts: ['Lai phân tích.', 'Lai thuận nghịch.', 'Tự thụ phấn bắt buộc.', 'Lai xa kèm đa bội hóa.'], ans: 0, exp: '' },
-            { id: 'b8_2', lesson: 'Bài 8', lessonName: 'Bài 8. Học thuyết di truyền Mendel', q: 'Phép lai AaBb × Aabb (trội hoàn toàn, phân li độc lập) cho đời con có tỉ lệ kiểu hình là', opts: ['3 : 3 : 1 : 1.', '9 : 3 : 3 : 1.', '1 : 1 : 1 : 1.', '3 : 1.'], ans: 0, exp: '' },
-            { id: 'b8_3', lesson: 'Bài 8', lessonName: 'Bài 8. Học thuyết di truyền Mendel', q: 'Cho cơ thể AaBbDd tự thụ phấn (phân li độc lập, trội hoàn toàn). Tỉ lệ cá thể mang kiểu hình trội cả 3 tính trạng là', opts: ['27/64.', '9/64.', '1/64.', '3/64.'], ans: 0, exp: '' },
+    /**
+     * Cập nhật tiến độ tổng thể trên header
+     */
+    function updateOverallProgress() {
+      const gradedTopics = TOPICS.filter(t => state.graded[t.id].isGraded);
+      const count = gradedTopics.length;
+      const pct = Math.round((count / TOPICS.length) * 100);
 
-            // Bài 10
-            { id: 'b10_1', lesson: 'Bài 10', lessonName: 'Bài 10. Di truyền giới tính và liên kết giới tính', q: 'Ở chim, bướm, một số cá và bò sát, giới tính nào là giới dị giao tử (ZW)?', opts: ['Giới cái.', 'Giới đực.', 'Cả hai giới.', 'Không có giới nào.'], ans: 0, exp: '' },
-            { id: 'b10_2', lesson: 'Bài 10', lessonName: 'Bài 10. Di truyền giới tính và liên kết giới tính', q: 'Ở ruồi giấm, A mắt đỏ trội hoàn toàn so với a mắt trắng (trên vùng không tương đồng của X). Phép lai XAXa × XaY cho tỉ lệ kiểu hình:', opts: ['1 cái đỏ : 1 cái trắng : 1 đực đỏ : 1 đực trắng.', '100% cái đỏ : 100% đực trắng.', '3 đỏ : 1 trắng.', '100% đỏ ở cả hai giới.'], ans: 0, exp: '' },
-            { id: 'b10_3', lesson: 'Bài 10', lessonName: 'Bài 10. Di truyền giới tính và liên kết giới tính', q: 'Bệnh mù màu do allele lặn m trên NST X. Cặp vợ chồng nhìn màu bình thường sinh con trai mù màu. Kiểu gene của cặp vợ chồng là', opts: ['Vợ XMXm, chồng XMY.', 'Vợ XMXM, chồng XMY.', 'Vợ XmXm, chồng XMY.', 'Vợ XMXm, chồng XmY.'], ans: 0, exp: '' },
+      document.getElementById('overall-progress-text').textContent = `${count} / ${TOPICS.length} chủ đề`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
 
-            // Bài 11
-            { id: 'b11_1', lesson: 'Bài 11', lessonName: 'Bài 11. Liên kết gene và hoán vị gene', q: 'Cơ sở tế bào học của hoán vị gene là sự trao đổi chéo giữa hai chromatid khác nguồn gốc ở', opts: ['kì đầu của giảm phân I.', 'kì giữa của nguyên phân.', 'kì sau của giảm phân II.', 'kì trung gian.'], ans: 0, exp: '' },
-            { id: 'b11_2', lesson: 'Bài 11', lessonName: 'Bài 11. Liên kết gene và hoán vị gene', q: 'Một cơ thể Ab/aB giảm phân. Khoảng cách giữa A và B là 24 cM. Tỉ lệ giao tử hoán vị AB là', opts: ['12%.', '24%.', '38%.', '6%.'], ans: 0, exp: '' },
-            { id: 'b11_3', lesson: 'Bài 11', lessonName: 'Bài 11. Liên kết gene và hoán vị gene', q: 'Cho cây AB/ab (f = 20%) lai phân tích với ab/ab. Tỉ lệ cây thân cao, hoa đỏ (A-B-) ở đời con là', opts: ['40%.', '10%.', '20%.', '80%.'], ans: 0, exp: '' },
-            { id: 'b11_4', lesson: 'Bài 11', lessonName: 'Bài 11. Liên kết gene và hoán vị gene', q: 'Xét 1000 tế bào sinh tinh AB/ab, có 400 tế bào xảy ra trao đổi chéo. Tỉ lệ loại giao tử Ab tạo ra là', opts: ['10%.', '20%.', '40%.', '25%.'], ans: 0, exp: 'f = (400/1000)/2 = 20% => Ab = f/2 = 10%.' },
-            { id: 'b11_5', lesson: 'Bài 11', lessonName: 'Bài 11. Liên kết gene và hoán vị gene', q: 'Xét 500 tế bào sinh tinh AB/ab, có 150 tế bào xảy ra trao đổi chéo. Số giao tử AB tạo ra là', opts: ['850.', '150.', '700.', '1000.'], ans: 0, exp: 'Tổng tinh trùng = 2000. f = 15% => AB = (1 - 15%)/2 = 42.5% => 2000 × 42.5% = 850.' },
+      const totalCorrect = gradedTopics.reduce((sum, t) => sum + state.graded[t.id].correct, 0);
+      const totalItems = gradedTopics.reduce((sum, t) => sum + state.graded[t.id].total, 0);
 
-            // Bài 12
-            { id: 'b12_1', lesson: 'Bài 12', lessonName: 'Bài 12. Đột biến nhiễm sắc thể', q: 'Ở người, mất một phần vai ngắn NST số 5 gây hội chứng nào?', opts: ['Tiếng mèo kêu (Cri-du-chat).', 'Down.', 'Turner.', 'Klinefelter.'], ans: 0, exp: '' },
-            { id: 'b12_2', lesson: 'Bài 12', lessonName: 'Bài 12. Đột biến nhiễm sắc thể', q: 'Một loài thực vật 2n = 24. Số lượng NST của thể một và thể tứ bội lần lượt là', opts: ['23 và 48.', '25 và 48.', '23 và 36.', '12 và 48.'], ans: 0, exp: '' },
-            { id: 'b12_3', lesson: 'Bài 12', lessonName: 'Bài 12. Đột biến nhiễm sắc thể', q: 'Sự trao đổi chéo không cân giữa hai chromatid khác nguồn gốc trong cùng cặp NST tương đồng phát sinh đồng thời 2 dạng đột biến nào?', opts: ['Đảo đoạn và chuyển đoạn.', 'Mất đoạn và lặp đoạn.', 'Mất đoạn và đảo đoạn.', 'Lặp đoạn và chuyển đoạn.'], ans: 1, exp: '' },
+      document.getElementById('overall-score-text').textContent = count > 0
+        ? `Tổng ý đúng (đã chấm): ${totalCorrect} / ${totalItems} (${Math.round((totalCorrect / totalItems) * 100)}%)`
+        : 'Chưa có chủ đề nào được chấm điểm';
+    }
 
-            // Bài 13
-            { id: 'b13_1', lesson: 'Bài 13', lessonName: 'Bài 13. Di truyền học người và y học', q: 'Cặp vợ chồng bình thường, cả hai đều có em ruột bị bạch tạng (a trên NST thường; bố mẹ hai bên bình thường). Xác suất sinh con đầu lòng bị bạch tạng là', opts: ['1/9.', '1/4.', '1/6.', '2/9.'], ans: 0, exp: 'Xác suất mỗi người mang Aa là 2/3 => (2/3) × (2/3) × (1/4) = 1/9.' },
-            { id: 'b13_2', lesson: 'Bài 13', lessonName: 'Bài 13. Di truyền học người và y học', q: 'Bố máu A, mẹ máu B, con đầu lòng máu O. Xác suất sinh con thứ hai là con trai có nhóm máu AB là', opts: ['1/8.', '1/4.', '1/16.', '1/2.'], ans: 0, exp: 'Bố IAIO × Mẹ IBIO => P(AB) = 1/4; P(trai) = 1/2 => Tổng = 1/8.' },
+    /**
+     * Render thanh điều hướng 5 chủ đề
+     */
+    function renderNav() {
+      const nav = document.getElementById('topic-nav');
+      nav.innerHTML = TOPICS.map(topic => {
+        const isActive = topic.id === state.activeTopicId;
+        const g = state.graded[topic.id];
+        const statusBadge = g.isGraded
+          ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full ${isActive ? 'bg-blue-700 text-blue-50' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${g.correct}/${g.total}</span>`
+          : `<span class="text-xs ${isActive ? 'text-blue-200' : 'text-slate-400'} hidden lg:inline">${topic.lessons}</span>`;
 
-            // Bài 15
-            { id: 'b15_1', lesson: 'Bài 15', lessonName: 'Bài 15. Di truyền gene ngoài nhân', q: 'Ở sinh vật nhân thực, các gene ngoài nhân được tìm thấy trong', opts: ['Ti thể và lục lạp.', 'Ribosome và bộ máy Golgi.', 'Lưới nội chất và lysosome.', 'Trung thể và không bào.'], ans: 0, exp: '' },
-            { id: 'b15_2', lesson: 'Bài 15', lessonName: 'Bài 15. Di truyền gene ngoài nhân', q: 'Một phụ nữ bị bệnh do đột biến gene trong ti thể lấy chồng khỏe mạnh. Nếu sinh 2 con, xác suất cả 2 con đều KHÔNG mắc bệnh là (giả sử toàn bộ ti thể mẹ mang đột biến)', opts: ['0%.', '25%.', '50%.', '100%.'], ans: 0, exp: '' },
+        return `
+          <button
+            type="button"
+            onclick="selectTopic('${topic.id}')"
+            class="flex items-center justify-between gap-2.5 text-left px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap lg:whitespace-normal transition-colors flex-shrink-0 border ${
+              isActive
+                ? 'bg-blue-900 text-white border-blue-900 shadow-sm'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }"
+          >
+            <div class="min-w-0">
+              <div class="font-semibold">${topic.shortTitle}</div>
+              <div class="text-xs truncate ${isActive ? 'text-blue-100' : 'text-slate-500'} lg:hidden">${topic.lessons}</div>
+            </div>
+            ${statusBadge}
+          </button>
+        `;
+      }).join('');
+    }
 
-            // Bài 16
-            { id: 'b16_1', lesson: 'Bài 16', lessonName: 'Bài 16. Tương tác kiểu gene - môi trường và chọn giống', q: 'Tập hợp các kiểu hình của cùng một kiểu gene tương ứng với các môi trường khác nhau được gọi là', opts: ['mức phản ứng của kiểu gene.', 'thường biến.', 'biến dị tổ hợp.', 'thể đột biến.'], ans: 0, exp: '' },
-            { id: 'b16_2', lesson: 'Bài 16', lessonName: 'Bài 16. Tương tác kiểu gene - môi trường và chọn giống', q: 'Giống lúa X năng suất từ 3 đến 8 tấn/ha, giống Y từ 4,5 đến 5,5 tấn/ha. Nhận xét đúng là:', opts: ['Giống lúa X có mức phản ứng rộng hơn giống lúa Y.', 'Giống Y có kiểu gene năng suất tối đa cao hơn X.', 'Năng suất không chịu ảnh hưởng môi trường.', 'Ở mọi điều kiện, giống X luôn cao hơn Y.'], ans: 0, exp: '' }
-        ];
+    function selectTopic(topicId) {
+      state.activeTopicId = topicId;
+      renderNav();
+      renderTopicContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-        // ============================================================
-        // 2. DỮ LIỆU PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI
-        // ============================================================
-        const initialTfData = [
-            {
-                id: 'tf_1',
-                title: 'Câu 1 (Đột biến gene - Các dạng đột biến điểm)',
-                items: [
-                    { key: 'a', text: 'Đột biến điểm là những biến đổi trong cấu trúc của gene liên quan đến một cặp nucleotide.', ans: true },
-                    { key: 'b', text: 'Đột biến điểm gồm 3 dạng cơ bản là mất, thêm và thay thế một cặp nucleotide.', ans: true },
-                    { key: 'c', text: 'Đột biến thay thế một cặp nucleotide luôn làm thay đổi tổng số nucleotide và chiều dài của gene.', ans: false },
-                    { key: 'd', text: 'Một gene có L = 510 nm, 3900 liên kết H bị đột biến điểm còn 3897 liên kết H thì dạng đột biến là mất 1 cặp G–C.', ans: true }
-                ],
-                exp: ''
-            },
-            {
-                id: 'tf_2',
-                title: 'Câu 2 (Đột biến gene - Hậu quả lên chuỗi polypeptide)',
-                items: [
-                    { key: 'a', text: 'Đột biến thay thế 1 cặp Nu có thể làm đổi 1 bộ ba nhưng không đổi amino acid.', ans: true },
-                    { key: 'b', text: 'Đột biến mất hoặc thêm 1 cặp Nu trong vùng mã hóa thường làm đổi khung đọc từ vị trí đột biến trở về sau.', ans: true },
-                    { key: 'c', text: 'So với đột biến thay thế, mất hoặc thêm 1 cặp Nu thường gây hậu quả nghiêm trọng hơn.', ans: true },
-                    { key: 'd', text: "Mạch khuôn 3'-TAC GGA CTT GAA-5'. Thay cặp thứ 7 (C–G) bằng (A–T) thì chuỗi polypeptide bị mất một số amino acid.", ans: true }
-                ],
-                exp: 'Bộ ba thứ 3 trên mRNA đổi từ GAA thành UAA là mã kết thúc.'
-            },
-            {
-                id: 'tf_3',
-                title: 'Câu 3 (Đột biến gene - Tác nhân & cơ chế)',
-                items: [
-                    { key: 'a', text: 'Hóa chất 5-BU là chất đồng đẳng của thymine, có thể bắt cặp với A hoặc G khi tái bản DNA.', ans: true },
-                    { key: 'b', text: 'Tia UV có thể làm hai thymine trên cùng một mạch liên kết tạo dimer thymine.', ans: true },
-                    { key: 'c', text: 'Tác nhân 5-BU thường gây đột biến thay thế cặp A–T bằng G–C hoặc ngược lại.', ans: true },
-                    { key: 'd', text: 'Để tạo gene đột biến hoàn chỉnh (G–C thay cho A–T) nhờ 5-BU, phân tử DNA ban đầu cần trải qua ít nhất 3 lần tái bản.', ans: true }
-                ],
-                exp: ''
-            },
-            {
-                id: 'tf_4',
-                title: 'Câu 4 (Đột biến cấu trúc NST)',
-                items: [
-                    { key: 'a', text: 'Đột biến cấu trúc NST phát sinh do tác nhân lí, hóa, sinh học hoặc rối loạn sinh lí tế bào làm đứt gãy NST.', ans: true },
-                    { key: 'b', text: 'Trao đổi chéo không cân giữa hai chromatid khác nguồn gốc cùng cặp tương đồng tạo đồng thời mất đoạn và lặp đoạn.', ans: true },
-                    { key: 'c', text: 'Mất đoạn luôn làm giảm số lượng gene, còn lặp đoạn làm tăng số bản sao của gene.', ans: true },
-                    { key: 'd', text: 'So với lặp đoạn, mất đoạn thường ít gây hại hơn và được ứng dụng tăng hoạt tính enzyme.', ans: false }
-                ],
-                exp: ''
-            },
-            {
-                id: 'tf_5',
-                title: 'Câu 5 (Đột biến đảo đoạn và chuyển đoạn)',
-                items: [
-                    { key: 'a', text: 'Đảo đoạn xảy ra khi một đoạn NST đứt ra, quay ngược 180° rồi nối lại vị trí cũ.', ans: true },
-                    { key: 'b', text: 'Chuyển đoạn chỉ xảy ra giữa hai NST thuộc cùng một cặp tương đồng.', ans: false },
-                    { key: 'c', text: 'Đảo đoạn không làm thay đổi nhóm gene liên kết, còn chuyển đoạn giữa 2 NST không tương đồng làm thay đổi nhóm gene liên kết.', ans: true },
-                    { key: 'd', text: 'Cả đảo đoạn và chuyển đoạn đều làm thay đổi trật tự sắp xếp của gene trên NST.', ans: true }
-                ],
-                exp: ''
-            },
-            {
-                id: 'tf_6',
-                title: 'Câu 6 (Đột biến lệch bội & đa bội)',
-                items: [
-                    { key: 'a', text: 'Đột biến lệch bội là sự biến đổi số lượng NST ở một hoặc một số cặp NST tương đồng.', ans: true },
-                    { key: 'b', text: 'Giao tử (n+1) thụ tinh với giao tử (n) tạo thành hợp tử thể bốn (2n+2).', ans: false },
-                    { key: 'c', text: 'Hóa chất colchicine ức chế hình thành thoi phân bào, giúp tạo thể đa bội.', ans: true },
-                    { key: 'd', text: 'Thể tam bội (3n) thường bất thụ (tạo quả không hạt), còn thể tứ bội (4n) vẫn có khả năng tạo giao tử hữu thụ.', ans: true }
-                ],
-                exp: ''
-            },
-            {
-                id: 'tf_7',
-                title: 'Câu 7 (Di truyền ngoài nhân - Hoa phấn)',
-                items: [
-                    { key: 'a', text: 'Trong phép lai thuận nghịch trên cây hoa phấn, kiểu hình đời con luôn giống cây mẹ.', ans: true },
-                    { key: 'b', text: 'Khi lấy hạt phấn cây lá xanh thụ phấn cho noãn cây lá trắng thì đời con thu được 100% cây lá xanh.', ans: false },
-                    { key: 'c', text: 'Di truyền màu sắc lá ở cây hoa phấn chứng tỏ gene nằm trên DNA lục lạp.', ans: true },
-                    { key: 'd', text: 'Nếu lấy hạt phấn cây lá đốm thụ phấn cho noãn cây lá xanh thì đời con có cả xanh, trắng và đốm.', ans: false }
-                ],
-                exp: ''
-            },
-            {
-                id: 'tf_8',
-                title: 'Câu 8 (Tương tác kiểu gene - môi trường)',
-                items: [
-                    { key: 'a', text: 'Mức phản ứng do kiểu gene quy định nên có khả năng di truyền cho thế hệ sau.', ans: true },
-                    { key: 'b', text: 'Các tính trạng số lượng thường có mức phản ứng rộng hơn tính trạng chất lượng.', ans: true },
-                    { key: 'c', text: 'Nếu đầu tư phân bón và chăm sóc thật nhiều, năng suất một giống lúa có thể vượt xa giới hạn mức phản ứng.', ans: false },
-                    { key: 'd', text: 'Biện pháp hiệu quả nhất để tạo bước đột phá về năng suất vượt giới hạn giống cũ là tạo giống mới có kiểu gene quy định mức phản ứng cao hơn.', ans: true }
-                ],
-                exp: ''
-            }
-        ];
+    function selectMcq(topicId, qIndex, optIndex) {
+      if (state.graded[topicId].isGraded) return;
+      state.answers[topicId].mcq[qIndex] = optIndex;
+      renderTopicContent();
+    }
 
-        // ============================================================
-        // 3. QUẢN LÝ TRẠNG THÁI (STATE)
-        // ============================================================
-        let currentMode = 'mcq'; // 'mcq' | 'tf'
-        let selectedLesson = 'Tất cả';
-        let mcqList = [...initialMcqData];
-        let tfList = [...initialTfData];
+    function selectTf(topicId, groupIndex, itemIndex, val) {
+      if (state.graded[topicId].isGraded) return;
+      state.answers[topicId].tf[groupIndex][itemIndex] = val;
+      renderTopicContent();
+    }
 
-        // Lưu đáp án người dùng
-        const mcqAnswers = {}; // { questionId: selectedIndex }
-        const tfSelections = {}; // { questionId: { a: true/false, b: ... } }
-        const tfChecked = {}; // { questionId: boolean }
+    function gradeTopic(topicId) {
+      const topic = TOPICS.find(t => t.id === topicId);
+      const ans = state.answers[topicId];
 
-        const uniqueLessons = ['Tất cả', ...new Set(initialMcqData.map(item => item.lesson))];
-        const optionLetters = ['A', 'B', 'C', 'D'];
+      let correct = 0;
+      let total = 0;
 
-        // ============================================================
-        // 4. HÀM TIỆN ÍCH
-        // ============================================================
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            toast.classList.add('opacity-100');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 2200);
-        }
+      topic.mcq.forEach((q, idx) => {
+        total++;
+        if (ans.mcq[idx] === q.answer) correct++;
+      });
 
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
+      topic.tf.forEach((group, gIdx) => {
+        group.items.forEach((item, iIdx) => {
+          total++;
+          if (ans.tf[gIdx][iIdx] === item.answer) correct++;
+        });
+      });
 
-        // ============================================================
-        // 5. CẬP NHẬT THỐNG KÊ TIẾN ĐỘ
-        // ============================================================
-        function updateStats() {
-            document.getElementById('badgeMcqCount').textContent = initialMcqData.length;
-            document.getElementById('badgeTfCount').textContent = initialTfData.length;
+      state.graded[topicId] = { isGraded: true, correct, total };
+      updateOverallProgress();
+      renderNav();
+      renderTopicContent();
 
-            if (currentMode === 'mcq') {
-                const filtered = getFilteredMcq();
-                const total = filtered.length;
-                let done = 0;
-                let correct = 0;
-                filtered.forEach(q => {
-                    if (mcqAnswers[q.id] !== undefined) {
-                        done++;
-                        if (mcqAnswers[q.id] === q.ans) correct++;
-                    }
-                });
-                const acc = done === 0 ? 0 : Math.round((correct / done) * 100);
-                document.getElementById('statDone').textContent = done;
-                document.getElementById('statTotal').textContent = total;
-                document.getElementById('statCorrect').textContent = correct;
-                document.getElementById('statUnit').textContent = 'câu';
-                document.getElementById('statAccuracy').textContent = acc;
+      const percent = Math.round((correct / total) * 100);
+      showToast(`Đã chấm điểm ${topic.shortTitle}: đúng ${correct}/${total} ý (${percent}%).`);
+    }
+
+    function resetTopic(topicId) {
+      const topic = TOPICS.find(t => t.id === topicId);
+      state.answers[topicId] = {
+        mcq: Array(topic.mcq.length).fill(null),
+        tf: topic.tf.map(group => Array(group.items.length).fill(null))
+      };
+      state.graded[topicId] = {
+        isGraded: false,
+        correct: 0,
+        total: topic.mcq.length + topic.tf.reduce((sum, g) => sum + g.items.length, 0)
+      };
+      updateOverallProgress();
+      renderNav();
+      renderTopicContent();
+      showToast(`Đã đặt lại câu trả lời cho ${topic.shortTitle}.`);
+    }
+
+    /**
+     * Render toàn bộ nội dung của chủ đề hiện tại
+     */
+    function renderTopicContent() {
+      const topic = TOPICS.find(t => t.id === state.activeTopicId);
+      const ans = state.answers[topic.id];
+      const gradedInfo = state.graded[topic.id];
+      const isGraded = gradedInfo.isGraded;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      // Escape HTML để hiển thị thẻ HTML trong câu hỏi/ngữ cảnh an toàn
+      const escapeHtml = str => String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      // 1. Khối lý thuyết
+      const theoryHtml = topic.theory.map((section, idx) => `
+        <details ${idx === 0 ? 'open' : ''} class="border border-slate-200 rounded-xl bg-slate-50/70">
+          <summary class="flex items-center justify-between cursor-pointer px-4 py-3 text-sm font-semibold text-slate-800 select-none">
+            <span>${escapeHtml(section.heading)}</span>
+            <svg class="chevron w-4 h-4 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="px-4 pb-3.5 pt-2 border-t border-slate-200/70">
+            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700 leading-relaxed">
+              ${section.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+            </ul>
+          </div>
+        </details>
+      `).join('');
+
+      // 2. Phần I: Trắc nghiệm A, B, C, D
+      const mcqHtml = topic.mcq.map((q, qIdx) => {
+        const userChoice = ans.mcq[qIdx];
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let styleClass = 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50';
+          if (!isGraded && userChoice === optIdx) {
+            styleClass = 'bg-blue-50 border-blue-800 text-blue-900 font-medium ring-1 ring-blue-800';
+          } else if (isGraded) {
+            if (optIdx === q.answer) {
+              styleClass = 'bg-emerald-50 border-emerald-600 text-emerald-900 font-medium';
+            } else if (userChoice === optIdx && userChoice !== q.answer) {
+              styleClass = 'bg-red-50 border-red-500 text-red-900';
             } else {
-                const totalItems = tfList.length * 4;
-                let doneItems = 0;
-                let correctItems = 0;
-                tfList.forEach(q => {
-                    if (tfChecked[q.id]) {
-                        const sel = tfSelections[q.id] || {};
-                        q.items.forEach(item => {
-                            if (sel[item.key] !== undefined) {
-                                doneItems++;
-                                if (sel[item.key] === item.ans) correctItems++;
-                            }
-                        });
-                    }
-                });
-                const acc = doneItems === 0 ? 0 : Math.round((correctItems / doneItems) * 100);
-                document.getElementById('statDone').textContent = doneItems;
-                document.getElementById('statTotal').textContent = totalItems;
-                document.getElementById('statCorrect').textContent = correctItems;
-                document.getElementById('statUnit').textContent = 'ý';
-                document.getElementById('statAccuracy').textContent = acc;
+              styleClass = 'bg-white border-slate-200 text-slate-400';
             }
-        }
+          }
 
-        // ============================================================
-        // 6. BỘ LỌC BÀI HỌC & CHUYỂN CHẾ ĐỘ
-        // ============================================================
-        function getFilteredMcq() {
-            if (selectedLesson === 'Tất cả') return mcqList;
-            return mcqList.filter(item => item.lesson === selectedLesson);
-        }
+          return `
+            <button
+              type="button"
+              ${isGraded ? 'disabled' : ''}
+              onclick="selectMcq('${topic.id}', ${qIdx}, ${optIdx})"
+              class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition-colors flex items-start gap-2.5 ${styleClass}"
+            >
+              <span class="font-semibold flex-shrink-0">${letters[optIdx]}.</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join('');
 
-        function renderLessonFilters() {
-            const container = document.getElementById('lessonFilters');
-            container.innerHTML = uniqueLessons.map(lesson => {
-                const isActive = selectedLesson === lesson;
-                return `
-                    <button
-                        onclick="selectLesson('${lesson}')"
-                        class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition ${
-                            isActive
-                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
-                        }">
-                        ${lesson}
-                    </button>
-                `;
-            }).join('');
-        }
+        const explainHtml = isGraded ? `
+          <div class="mt-3 text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border ${
+            userChoice === q.answer
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-red-50 border-red-200 text-red-800'
+          }">
+            <span class="font-semibold">${userChoice === q.answer ? 'Chính xác.' : `Chưa đúng (Đáp án: ${letters[q.answer]}).`}</span>
+            ${escapeHtml(q.explanation)}
+          </div>
+        ` : '';
 
-        function selectLesson(lesson) {
-            selectedLesson = lesson;
-            renderLessonFilters();
-            renderQuiz();
-            updateStats();
-        }
+        return `
+          <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-white shadow-sm">
+            <div class="text-sm sm:text-base font-medium text-slate-900 mb-3">
+              <span class="text-blue-900 font-semibold">Câu ${qIdx + 1}:</span> ${escapeHtml(q.question)}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optionsHtml}
+            </div>
+            ${explainHtml}
+          </div>
+        `;
+      }).join('');
 
-        function switchMode(mode) {
-            currentMode = mode;
-            const tabMcq = document.getElementById('tabMcq');
-            const tabTf = document.getElementById('tabTf');
-            const filterWrap = document.getElementById('lessonFilterWrapper');
+      // 3. Phần II: Câu hỏi Đúng / Sai (a, b, c, d)
+      const tfHtml = topic.tf.map((group, gIdx) => {
+        const itemsHtml = group.items.map((item, iIdx) => {
+          const userVal = ans.tf[gIdx][iIdx];
+          let trueBtnClass = 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+          let falseBtnClass = 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
 
-            if (mode === 'mcq') {
-                tabMcq.className = 'flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 bg-white text-emerald-700 shadow-sm';
-                tabTf.className = 'flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
-                filterWrap.classList.remove('hidden');
-            } else {
-                tabTf.className = 'flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 bg-white text-emerald-700 shadow-sm';
-                tabMcq.className = 'flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
-                filterWrap.classList.add('hidden');
+          if (!isGraded) {
+            if (userVal === true) trueBtnClass = 'selected-val';
+            if (userVal === false) falseBtnClass = 'selected-val';
+          } else {
+            if (userVal === true) {
+              trueBtnClass = item.answer === true ? 'result-correct' : 'result-wrong';
+            } else if (item.answer === true) {
+              trueBtnClass = 'border-emerald-600 text-emerald-700 bg-emerald-50 font-semibold';
             }
-
-            renderQuiz();
-            updateStats();
-        }
-
-        // ============================================================
-        // 7. HIỂN THỊ CÂU HỎI (RENDER)
-        // ============================================================
-        function renderQuiz() {
-            const container = document.getElementById('quizContainer');
-
-            if (currentMode === 'mcq') {
-                const items = getFilteredMcq();
-                container.innerHTML = items.map((q, index) => {
-                    const userChoice = mcqAnswers[q.id];
-                    const isAnswered = userChoice !== undefined;
-                    const isCorrect = userChoice === q.ans;
-
-                    const optionsHtml = q.opts.map((opt, optIdx) => {
-                        let btnClass = 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-emerald-300';
-                        let badgeClass = 'bg-slate-100 text-slate-600';
-                        let iconHtml = '';
-
-                        if (isAnswered) {
-                            if (optIdx === q.ans) {
-                                btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500/30';
-                                badgeClass = 'bg-emerald-600 text-white';
-                                iconHtml = `<svg class="w-4 h-4 text-emerald-600 shrink-0 ml-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
-                            } else if (optIdx === userChoice) {
-                                btnClass = 'border-rose-400 bg-rose-50 text-rose-900 ring-1 ring-rose-400/30';
-                                badgeClass = 'bg-rose-500 text-white';
-                                iconHtml = `<svg class="w-4 h-4 text-rose-600 shrink-0 ml-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
-                            } else {
-                                btnClass = 'border-slate-100 bg-slate-50/70 text-slate-400';
-                                badgeClass = 'bg-slate-200/70 text-slate-400';
-                            }
-                        }
-
-                        return `
-                            <button
-                                onclick="answerMcq('${q.id}', ${optIdx})"
-                                ${isAnswered ? 'disabled' : ''}
-                                class="w-full text-left flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border transition ${btnClass} ${isAnswered ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}">
-                                <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition ${badgeClass}">
-                                    ${optionLetters[optIdx]}
-                                </span>
-                                <span class="text-sm leading-relaxed">${opt}</span>
-                                ${iconHtml}
-                            </button>
-                        `;
-                    }).join('');
-
-                    const expHtml = isAnswered ? `
-                        <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${isCorrect ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}">
-                            <div class="font-semibold flex items-center gap-1.5">
-                                ${isCorrect ? 'Chính xác!' : `Chưa đúng. Đáp án đúng là ${optionLetters[q.ans]}.`}
-                            </div>
-                            ${q.exp ? `<p class="mt-1 text-slate-700 leading-relaxed"><span class="font-medium">Giải thích:</span> ${q.exp}</p>` : ''}
-                        </div>
-                    ` : '';
-
-                    return `
-                        <article class="bg-white rounded-2xl border border-[#e2e8f0] p-4 sm:p-5 shadow-sm">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
-                                    ${q.lessonName}
-                                </span>
-                                <span class="text-xs font-medium text-slate-400">Câu ${index + 1}</span>
-                            </div>
-                            <h2 class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-3.5">
-                                ${q.q}
-                            </h2>
-                            <div class="grid grid-cols-1 gap-2">
-                                ${optionsHtml}
-                            </div>
-                            ${expHtml}
-                        </article>
-                    `;
-                }).join('');
-            } else {
-                // Phần II: Trắc nghiệm Đúng / Sai
-                container.innerHTML = tfList.map((q) => {
-                    const sel = tfSelections[q.id] || {};
-                    const checked = !!tfChecked[q.id];
-
-                    const itemsHtml = q.items.map(item => {
-                        const chosen = sel[item.key];
-                        const isTrueChosen = chosen === true;
-                        const isFalseChosen = chosen === false;
-
-                        let rowBorder = 'border-slate-100 bg-slate-50/60';
-                        let statusTag = '';
-
-                        if (checked) {
-                            const isItemRight = chosen === item.ans;
-                            if (chosen === undefined) {
-                                rowBorder = 'border-amber-200 bg-amber-50/50';
-                                statusTag = `<span class="text-[11px] font-semibold text-amber-700 ml-2">(Chưa chọn • Đáp án: ${item.ans ? 'Đúng' : 'Sai'})</span>`;
-                            } else if (isItemRight) {
-                                rowBorder = 'border-emerald-200 bg-emerald-50/60';
-                                statusTag = `<span class="text-[11px] font-semibold text-emerald-700 ml-2">✓ Đúng</span>`;
-                            } else {
-                                rowBorder = 'border-rose-200 bg-rose-50/60';
-                                statusTag = `<span class="text-[11px] font-semibold text-rose-700 ml-2">✗ Sai (Đáp án: ${item.ans ? 'Đúng' : 'Sai'})</span>`;
-                            }
-                        }
-
-                        const trueBtnClass = isTrueChosen
-                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                            : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400';
-
-                        const falseBtnClass = isFalseChosen
-                            ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
-                            : 'bg-white text-slate-600 border-slate-200 hover:border-rose-400';
-
-                        return `
-                            <div class="p-3 rounded-xl border ${rowBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
-                                <div class="text-sm text-slate-800 leading-relaxed flex-1">
-                                    <span class="font-bold text-slate-900 mr-1">${item.key})</span>${item.text}
-                                    ${statusTag}
-                                </div>
-                                <div class="flex items-center gap-2 shrink-0">
-                                    <button
-                                        onclick="selectTf('${q.id}', '${item.key}', true)"
-                                        ${checked ? 'disabled' : ''}
-                                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition ${trueBtnClass} ${checked ? 'cursor-default opacity-90' : 'active:scale-95'}">
-                                        Đúng
-                                    </button>
-                                    <button
-                                        onclick="selectTf('${q.id}', '${item.key}', false)"
-                                        ${checked ? 'disabled' : ''}
-                                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition ${falseBtnClass} ${checked ? 'cursor-default opacity-90' : 'active:scale-95'}">
-                                        Sai
-                                    </button>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-
-                    const correctCount = checked
-                        ? q.items.filter(it => sel[it.key] === it.ans).length
-                        : 0;
-
-                    return `
-                        <article class="bg-white rounded-2xl border border-[#e2e8f0] p-4 sm:p-5 shadow-sm">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                <h2 class="text-sm sm:text-base font-bold text-slate-900">${q.title}</h2>
-                                ${checked ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full ${correctCount === 4 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700'}">Đúng ${correctCount}/4 ý</span>` : ''}
-                            </div>
-                            <div class="space-y-2.5">
-                                ${itemsHtml}
-                            </div>
-                            <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
-                                <button
-                                    onclick="checkTf('${q.id}')"
-                                    ${checked ? 'disabled' : ''}
-                                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
-                                        checked
-                                            ? 'bg-slate-100 text-slate-400 cursor-default'
-                                            : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-[0.98]'
-                                    }">
-                                    ${checked ? 'Đã kiểm tra' : 'Kiểm tra câu này'}
-                                </button>
-                                ${checked ? `<button onclick="resetSingleTf('${q.id}')" class="text-xs font-medium text-slate-500 hover:text-slate-800 underline underline-offset-2">Làm lại câu này</button>` : ''}
-                            </div>
-                            ${checked && q.exp ? `
-                                <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
-                                    <span class="font-semibold text-slate-900">Giải thích:</span> ${q.exp}
-                                </div>
-                            ` : ''}
-                        </article>
-                    `;
-                }).join('');
+            if (userVal === false) {
+              falseBtnClass = item.answer === false ? 'result-correct' : 'result-wrong';
+            } else if (item.answer === false) {
+              falseBtnClass = 'border-emerald-600 text-emerald-700 bg-emerald-50 font-semibold';
             }
-        }
+          }
 
-        // ============================================================
-        // 8. XỬ LÝ TƯƠNG TÁC NGƯỜI DÙNG
-        // ============================================================
-        function answerMcq(id, optIdx) {
-            if (mcqAnswers[id] !== undefined) return;
-            mcqAnswers[id] = optIdx;
-            renderQuiz();
-            updateStats();
-        }
+          const itemExplain = isGraded ? `
+            <div class="mt-2 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+              <span class="font-semibold ${userVal === item.answer ? 'text-emerald-700' : 'text-red-700'}">
+                ${userVal === item.answer ? 'Chính xác' : `Chưa đúng (Đáp án: ${item.answer ? 'Đúng' : 'Sai'})`}:
+              </span>
+              ${escapeHtml(item.explanation)}
+            </div>
+          ` : '';
 
-        function selectTf(id, key, val) {
-            if (tfChecked[id]) return;
-            if (!tfSelections[id]) tfSelections[id] = {};
-            tfSelections[id][key] = val;
-            renderQuiz();
-        }
+          return `
+            <div class="py-3 border-t border-slate-100 first:border-t-0">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-sm text-slate-800 leading-relaxed">
+                  <span class="font-semibold text-blue-900 mr-1">${escapeHtml(item.label)}</span>${escapeHtml(item.text)}
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button
+                    type="button"
+                    ${isGraded ? 'disabled' : ''}
+                    onclick="selectTf('${topic.id}', ${gIdx}, ${iIdx}, true)"
+                    class="tf-btn px-3.5 py-1.5 rounded-lg border text-xs font-semibold min-w-[68px] ${trueBtnClass}"
+                  >
+                    Đúng
+                  </button>
+                  <button
+                    type="button"
+                    ${isGraded ? 'disabled' : ''}
+                    onclick="selectTf('${topic.id}', ${gIdx}, ${iIdx}, false)"
+                    class="tf-btn px-3.5 py-1.5 rounded-lg border text-xs font-semibold min-w-[68px] ${falseBtnClass}"
+                  >
+                    Sai
+                  </button>
+                </div>
+              </div>
+              ${itemExplain}
+            </div>
+          `;
+        }).join('');
 
-        function checkTf(id) {
-            tfChecked[id] = true;
-            renderQuiz();
-            updateStats();
-        }
+        return `
+          <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-white shadow-sm">
+            <div class="text-sm text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-3 leading-relaxed whitespace-pre-line font-normal">
+              <span class="font-semibold text-blue-900">Câu ${gIdx + 1} (Tình huống):</span> ${escapeHtml(group.context)}
+            </div>
+            <div>${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
 
-        function resetSingleTf(id) {
-            delete tfSelections[id];
-            delete tfChecked[id];
-            renderQuiz();
-            updateStats();
-        }
+      const scoreBanner = isGraded ? `
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold text-blue-900">
+              Kết quả ${topic.shortTitle}: Đúng ${gradedInfo.correct} / ${gradedInfo.total} ý
+              (${Math.round((gradedInfo.correct / gradedInfo.total) * 100)}%)
+            </div>
+            <div class="text-xs text-blue-700 mt-0.5">
+              Các ý đúng được đánh dấu màu xanh lá, ý sai màu đỏ kèm giải thích chi tiết bên dưới mỗi câu.
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="resetTopic('${topic.id}')"
+            class="px-4 py-2 bg-white border border-blue-300 text-blue-900 hover:bg-blue-100 rounded-xl text-sm font-medium transition-colors flex-shrink-0"
+          >
+            Làm lại chủ đề
+          </button>
+        </div>
+      ` : '';
 
-        function shuffleCurrent() {
-            if (currentMode === 'mcq') {
-                mcqList = shuffleArray(mcqList);
-            } else {
-                tfList = shuffleArray(tfList);
-            }
-            renderQuiz();
-            showToast('Đã xáo trộn thứ tự câu hỏi!');
-        }
+      document.getElementById('topic-content').innerHTML = `
+        <article class="space-y-6">
+          <!-- Tiêu đề chủ đề -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
+                ${escapeHtml(topic.lessons)}
+              </span>
+              ${isGraded ? `
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  Đã chấm: ${gradedInfo.correct}/${gradedInfo.total}
+                </span>
+              ` : ''}
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">${escapeHtml(topic.title)}</h2>
+            <p class="text-sm text-slate-600 mt-1.5">${escapeHtml(topic.description)}</p>
+          </div>
 
-        function resetProgress() {
-            if (currentMode === 'mcq') {
-                for (const key in mcqAnswers) delete mcqAnswers[key];
-                showToast('Đã làm mới toàn bộ câu hỏi Phần I.');
-            } else {
-                for (const key in tfSelections) delete tfSelections[key];
-                for (const key in tfChecked) delete tfChecked[key];
-                showToast('Đã làm mới toàn bộ câu hỏi Phần II.');
-            }
-            renderQuiz();
-            updateStats();
-        }
+          ${scoreBanner}
 
-        // Khởi chạy ứng dụng
-        renderLessonFilters();
-        renderQuiz();
-        updateStats();
-    </script>
+          <!-- Lý thuyết trọng tâm -->
+          <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <span class="w-1.5 h-5 bg-blue-800 rounded-full inline-block"></span>
+              Tóm tắt lý thuyết trọng tâm
+            </h3>
+            <div class="space-y-2.5">
+              ${theoryHtml}
+            </div>
+          </section>
+
+          <!-- Phần I: Trắc nghiệm -->
+          <section class="space-y-3">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-1.5 h-5 bg-blue-800 rounded-full inline-block"></span>
+              Phần I: Trắc nghiệm nhiều lựa chọn (${topic.mcq.length} câu)
+            </h3>
+            <div class="space-y-3">
+              ${mcqHtml}
+            </div>
+          </section>
+
+          <!-- Phần II: Đúng / Sai -->
+          <section class="space-y-3">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-1.5 h-5 bg-blue-800 rounded-full inline-block"></span>
+              Phần II: Câu hỏi Đúng / Sai (${topic.tf.length} câu × 4 ý a, b, c, d)
+            </h3>
+            <div class="space-y-3">
+              ${tfHtml}
+            </div>
+          </section>
+
+          <!-- Nút hành động -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="text-xs sm:text-sm text-slate-500">
+              Chọn xong đáp án ở Phần I và Phần II rồi nhấn <strong class="text-slate-800">Chấm điểm</strong> để xem kết quả & giải thích.
+            </div>
+            <div class="flex items-center gap-2.5 ml-auto">
+              <button
+                type="button"
+                onclick="resetTopic('${topic.id}')"
+                class="px-4 py-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl text-sm font-medium transition-colors"
+              >
+                Làm lại
+              </button>
+              <button
+                type="button"
+                ${isGraded ? 'disabled' : ''}
+                onclick="gradeTopic('${topic.id}')"
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                  isGraded
+                    ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                    : 'bg-blue-900 hover:bg-blue-800 text-white'
+                }"
+              >
+                ${isGraded ? 'Đã chấm điểm' : 'Chấm điểm'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Khởi chạy ứng dụng khi tải xong
+    window.addEventListener('DOMContentLoaded', () => {
+      updateOverallProgress();
+      renderNav();
+      renderTopicContent();
+    });
+  </script>
 </body>
 </html>
