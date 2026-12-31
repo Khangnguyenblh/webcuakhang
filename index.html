@@ -7,9 +7,9 @@
   <!-- Tải Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Thiết lập font hệ thống dễ đọc và nền sáng dịu mắt #f8fafc */
+    /* Nền sáng dịu mắt #f8fafc và font sans-serif rõ ràng */
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
       background-color: #f8fafc;
       color: #1e293b;
     }
@@ -59,7 +59,7 @@
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
 
-    <!-- 1. Banner lưu ý tham khảo bắt buộc ngay đầu trang (#fef3c7 / #f59e0b / #92400e) -->
+    <!-- Banner lưu ý tham khảo bắt buộc ngay đầu trang -->
     <div style="background-color: #fef3c7; border-color: #f59e0b; color: #92400e;" class="border rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 mb-5 flex items-start gap-3 shadow-sm">
       <svg class="w-5 h-5 flex-shrink-0 mt-0.5" style="color: #d97706;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
@@ -69,35 +69,45 @@
       </p>
     </div>
 
-    <!-- Header & Thanh tiến độ tổng thể -->
-    <header class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-sm">
-      <div>
-        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-800 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full mb-2">
-          Kết nối tri thức · Bài 1 – Bài 16
-        </div>
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
-          Ôn tập cuối HK1 – Tin học 12
-        </h1>
-        <p class="text-sm text-slate-500 mt-1">
-          5 chủ đề trọng tâm: AI, Mạng máy tính &amp; Internet, Đạo đức &amp; pháp luật số, HTML và CSS.
-        </p>
-      </div>
-
-      <!-- Khối tiến độ tổng thể -->
-      <div class="md:text-right min-w-[280px] bg-slate-50 border border-slate-200 rounded-xl p-4">
-        <div class="flex items-center justify-between md:justify-end gap-3 text-sm mb-1.5">
-          <span class="text-slate-600 font-medium">Đã trả lời:</span>
-          <span id="overall-done-text" class="font-bold text-blue-900">0 / 70 ý</span>
-        </div>
-        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mb-2">
-          <div id="overall-progress-bar" class="bg-blue-800 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div id="overall-score-text" class="text-xs text-slate-600 space-y-0.5">
-          <div>Trắc nghiệm (A–D): <strong class="text-blue-800">0 / 26</strong></div>
-          <div>Đúng/Sai (a–d): <strong class="text-emerald-700">0 / 44</strong></div>
+    <!-- Header chính -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 mb-4 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-800 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full mb-2">
+            Kết nối tri thức · Bài 1 – Bài 16
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Ôn tập cuối HK1 – Tin học 12
+          </h1>
+          <p class="text-sm text-slate-500 mt-1">
+            5 chủ đề: AI, Mạng máy tính &amp; Internet, Đạo đức &amp; pháp luật số, HTML và CSS · 120 câu trắc nghiệm + 20 câu Đúng/Sai (200 mục hỏi).
+          </p>
         </div>
       </div>
     </header>
+
+    <!-- Thanh tiến độ tổng thể dính gọn (sticky) -->
+    <div class="sticky top-2 z-30 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl px-4 py-3 mb-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <div class="text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap">
+            Đã trả lời: <span id="overall-done-text" class="text-blue-900 font-bold">0 / 200</span>
+          </div>
+          <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden min-w-[100px]">
+            <div id="overall-progress-bar" class="bg-blue-800 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="overall-percent-text" class="text-xs font-semibold text-slate-500 w-9 text-right">0%</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <span class="bg-blue-50 text-blue-900 border border-blue-100 px-2.5 py-1 rounded-lg font-medium">
+            Trắc nghiệm: <strong id="overall-mcq-score">0 / 120</strong>
+          </span>
+          <span class="bg-emerald-50 text-emerald-800 border border-emerald-100 px-2.5 py-1 rounded-lg font-medium">
+            Đúng/Sai: <strong id="overall-tf-score">0 / 80</strong>
+          </span>
+        </div>
+      </div>
+    </div>
 
     <!-- Thanh tab điều hướng 5 chủ đề -->
     <nav aria-label="Điều hướng chủ đề" class="mb-6">
@@ -112,7 +122,7 @@
     </main>
 
     <footer class="mt-10 pt-6 border-t border-slate-200 text-center text-xs text-slate-400">
-      Ôn tập Tin học 12 (Kết nối tri thức, Bài 1–16) · Chúc bạn ôn thi thật tốt!
+      Ôn tập Tin học 12 (Kết nối tri thức, Bài 1–16) · Chúc bạn ôn thi cuối HK1 thật tốt!
     </footer>
   </div>
 
@@ -124,188 +134,333 @@
   <script>
     /**
      * Dữ liệu 5 chủ đề Tin học 12 (Kết nối tri thức, Bài 1–16).
-     * Số lượng câu hỏi:
-     * - Chủ đề 1 (AI): 5 MCQ + 2 TF
-     * - Chủ đề 2 (Mạng & Internet): 6 MCQ (có Modem & DNS) + 3 TF (có 1 câu chuyên về Modem)
-     * - Chủ đề 3 (Đạo đức & Pháp luật): 5 MCQ + 2 TF
-     * - Chủ đề 4 (HTML): 5 MCQ + 2 TF
-     * - Chủ đề 5 (CSS): 5 MCQ + 2 TF (có 1 câu Box Model đầy đủ)
-     * Tổng cộng: 26 MCQ + 44 ý TF = 70 ý.
+     * Mỗi chủ đề có đủ: 24 câu MCQ + 4 câu Đúng/Sai (4 ý a, b, c, d).
+     * Tổng cộng: 120 MCQ + 80 ý Đúng/Sai = 200 mục hỏi.
      */
     const TOPICS = [
-      // ===================== CHỦ ĐỀ 1: AI =====================
+      // ===================== TAB 1: AI (BÀI 1–2) =====================
       {
         id: 'topic-ai',
-        shortTitle: '1. Trí tuệ nhân tạo',
+        shortTitle: '1. AI (Bài 1–2)',
         title: 'Chủ đề 1: Trí tuệ nhân tạo (AI)',
         lessons: 'Bài 1 – Bài 2',
-        description: 'Khái niệm AI, học máy (Machine Learning), xử lý ngôn ngữ tự nhiên (NLP), thị giác máy tính (Computer Vision), AI hẹp (ANI) và AI tổng quát (AGI), lợi ích và rủi ro.',
+        description: 'Khái niệm AI, học máy (Machine Learning), xử lý ngôn ngữ tự nhiên (NLP), thị giác máy tính (Computer Vision), AI hẹp (ANI) & AI tổng quát (AGI), ứng dụng thực tiễn và rủi ro đạo đức.',
         theory: [
           {
-            heading: 'Khái niệm & các lĩnh vực cốt lõi của AI',
+            heading: 'Khái niệm & đặc trưng cốt lõi của AI',
             points: [
-              'AI là khả năng của máy tính thực hiện các tác vụ gắn với trí tuệ con người như học tập, suy luận, nhận thức, giải quyết vấn đề và ra quyết định.',
-              'Học máy (Machine Learning): máy tính tự học quy luật từ dữ liệu để cải thiện hiệu quả mà không cần lập trình cứng từng trường hợp.',
-              'Xử lý ngôn ngữ tự nhiên (NLP): giúp máy hiểu, phân tích, dịch và tạo ngôn ngữ con người.',
-              'Thị giác máy tính (Computer Vision): giúp máy nhận diện và phân tích hình ảnh, video (nhận diện khuôn mặt, đọc ảnh X-quang, biển số xe).'
+              'AI (Artificial Intelligence) là khả năng của máy tính thực hiện các công việc thường gắn với trí tuệ con người: học tập, nhận thức, suy luận, giải quyết vấn đề và ra quyết định.',
+              'Học máy (Machine Learning): hệ thống tự học quy luật từ dữ liệu mẫu để dự đoán/phân loại thay vì lập trình cứng từng quy tắc.',
+              'Xử lý ngôn ngữ tự nhiên (NLP): giúp máy hiểu, phân tích, dịch và sinh văn bản hoặc giọng nói con người.',
+              'Thị giác máy tính (Computer Vision): giúp máy nhận diện và phân tích hình ảnh, video (khuôn mặt, ảnh X-quang, biển số xe, sản phẩm lỗi).'
             ]
           },
           {
-            heading: 'Phân loại: AI hẹp (ANI) và AI tổng quát (AGI)',
+            heading: 'Phân loại & ứng dụng trong đời sống',
             points: [
-              'AI hẹp (ANI): chuyên biệt cho một hoặc một nhóm nhỏ nhiệm vụ cụ thể (phổ biến nhất hiện nay).',
-              'AI tổng quát (AGI): mục tiêu nghiên cứu về hệ thống có khả năng tư duy, học hỏi linh hoạt trên nhiều lĩnh vực giống con người.'
+              'AI hẹp (ANI): chuyên biệt cho một hoặc một nhóm nhỏ nhiệm vụ cụ thể (đang phổ biến nhất hiện nay).',
+              'AI tổng quát (AGI): mục tiêu nghiên cứu về hệ thống có trí tuệ linh hoạt đa lĩnh vực như con người.',
+              'Ứng dụng: y tế (đọc ảnh X-quang, sàng lọc bệnh), giáo dục (gia sư ảo, cá nhân hóa), giao thông (xe tự lái, nhận diện biển số), sản xuất và tài chính.'
             ]
           },
           {
-            heading: 'Lợi ích và rủi ro cần lưu ý',
+            heading: 'Rủi ro & lưu ý khi sử dụng AI',
             points: [
-              'Lợi ích: hỗ trợ chẩn đoán y tế, cá nhân hóa học tập, tự động hóa sản xuất, nâng cao năng suất.',
-              'Rủi ro: thiên lệch dữ liệu (bias), xâm phạm quyền riêng tư, tin giả (deepfake), ảo giác thông tin và vấn đề bản quyền.'
+              'Thiên lệch dữ liệu (bias), xâm phạm quyền riêng tư, lừa đảo bằng deepfake, ảo giác thông tin (AI bịa chi tiết) và tranh chấp bản quyền.',
+              'Con người cần giữ vai trò kiểm chứng, giám sát và chịu trách nhiệm cuối cùng với quyết định có sử dụng AI.'
             ]
           }
         ],
         mcq: [
           {
             question: 'Một ứng dụng đọc ảnh X-quang phổi để hỗ trợ bác sĩ phát hiện sớm tổn thương thuộc nhóm ứng dụng nào của AI?',
-            options: [
-              'Xử lý ngôn ngữ tự nhiên (NLP)',
-              'Thị giác máy tính (Computer Vision)',
-              'Giao thức định tuyến',
-              'Hệ điều hành nhúng'
-            ],
+            options: ['Xử lý ngôn ngữ tự nhiên (NLP)', 'Thị giác máy tính (Computer Vision)', 'Giao thức định tuyến', 'Hệ điều hành nhúng'],
             answer: 1,
             explanation: 'Phân tích ảnh y khoa và nhận diện dấu hiệu bất thường trên hình ảnh là bài toán của Thị giác máy tính (Computer Vision).'
           },
           {
-            question: 'Khả năng nào sau đây phản ánh đúng bản chất của Trí tuệ nhân tạo (AI)?',
+            question: 'Khả năng nào phản ánh đúng bản chất của Trí tuệ nhân tạo (AI)?',
             options: [
               'Chỉ thực hiện phép tính số học cố định theo công thức lập sẵn.',
               'Thực hiện các tác vụ đòi hỏi trí tuệ như học tập, suy luận, nhận thức và ra quyết định.',
-              'Lưu trữ dữ liệu dung lượng lớn hơn bộ nhớ con người.',
-              'Tự động sửa chữa phần cứng máy tính khi bị hỏng.'
+              'Tự động tăng dung lượng ổ cứng khi đầy.',
+              'Thay thế hoàn toàn phần cứng mạng LAN.'
             ],
             answer: 1,
-            explanation: 'AI mô phỏng các khả năng trí tuệ của con người như học từ dữ liệu, nhận thức, suy luận và hỗ trợ ra quyết định.'
+            explanation: 'AI mô phỏng các khả năng trí tuệ của con người như học từ dữ liệu, nhận thức, suy luận và ra quyết định.'
           },
           {
-            question: 'Một hệ thống AI chỉ chuyên làm nhiệm vụ nhận diện biển số xe tại bãi đỗ xe thuộc loại nào?',
-            options: ['AI tổng quát (AGI)', 'Siêu trí tuệ nhân tạo', 'AI hẹp (ANI)', 'Hệ điều hành mạng'],
-            answer: 2,
-            explanation: 'Hệ thống chuyên biệt cho một nhiệm vụ cụ thể được gọi là AI hẹp (Artificial Narrow Intelligence – ANI).'
-          },
-          {
-            question: 'Lĩnh vực nào của AI giúp máy tính hiểu, dịch và tạo ra văn bản bằng tiếng Việt?',
-            options: ['Thị giác máy tính (Computer Vision)', 'Xử lý ngôn ngữ tự nhiên (NLP)', 'Định tuyến mạng (Routing)', 'Định dạng văn bản (CSS)'],
+            question: 'Hệ thống AI chỉ chuyên làm nhiệm vụ nhận diện biển số xe tại bãi đỗ xe thuộc loại nào?',
+            options: ['AI tổng quát (AGI)', 'AI hẹp (ANI)', 'Siêu trí tuệ nhân tạo', 'Hệ điều hành thời gian thực'],
             answer: 1,
-            explanation: 'Xử lý ngôn ngữ tự nhiên (NLP) chuyên về phân tích, hiểu và sinh văn bản ngôn ngữ con người.'
+            explanation: 'Hệ thống chuyên biệt cho một tác vụ cụ thể gọi là AI hẹp (Artificial Narrow Intelligence – ANI).'
           },
           {
-            question: 'Đâu là một rủi ro quan trọng cần lưu ý khi triển khai các hệ thống AI trong thực tế?',
+            question: 'Lĩnh vực nào của AI giúp máy tính dịch tự động một đoạn văn từ tiếng Anh sang tiếng Việt?',
+            options: ['Thị giác máy tính', 'Xử lý ngôn ngữ tự nhiên (NLP)', 'Định tuyến gói tin', 'Thiết kế đồ họa vector'],
+            answer: 1,
+            explanation: 'Dịch máy, phân tích và tạo văn bản thuộc lĩnh vực Xử lý ngôn ngữ tự nhiên (NLP).'
+          },
+          {
+            question: 'Trong Học máy (Machine Learning), máy tính cải thiện hiệu quả bằng cách nào?',
             options: [
-              'Máy tính luôn không thể kết nối Internet khi chạy AI.',
-              'AI làm giảm dung lượng bộ nhớ RAM của thiết bị.',
-              'Thiên lệch dữ liệu (bias) dẫn đến kết quả đánh giá thiếu công bằng.',
-              'AI không thể sử dụng trong lĩnh vực giáo dục.'
+              'Lập trình thủ công mọi trường hợp có thể xảy ra.',
+              'Học quy luật từ tập dữ liệu huấn luyện.',
+              'Ngắt kết nối Internet để tăng tốc CPU.',
+              'Xóa bớt các tệp hệ điều hành.'
+            ],
+            answer: 1,
+            explanation: 'Machine Learning cho phép mô hình tự tìm ra quy luật và đặc trưng từ dữ liệu mẫu.'
+          },
+          {
+            question: 'Đâu là một ví dụ điển hình về AI tổng quát (AGI)?',
+            options: [
+              'Bộ lọc thư rác trong email.',
+              'Phần mềm cờ vua chuyên biệt.',
+              'Hệ thống giả định có khả năng tư duy, học hỏi linh hoạt trên mọi lĩnh vực như con người.',
+              'Camera nhận diện khuôn mặt mở khóa điện thoại.'
             ],
             answer: 2,
-            explanation: 'Nếu dữ liệu huấn luyện thiếu đa dạng hoặc có định kiến, mô hình AI có thể đưa ra kết quả thiên lệch.'
+            explanation: 'AGI là khái niệm về AI đa nhiệm, linh hoạt như con người trên nhiều lĩnh vực khác nhau.'
+          },
+          {
+            question: 'Rủi ro nào xảy ra khi dữ liệu huấn luyện AI thiếu sự đa dạng và chứa định kiến?',
+            options: ['Tăng dung lượng RAM', 'Thiên lệch dữ liệu (bias) dẫn đến kết quả thiếu công bằng', 'Hỏng màn hình máy tính', 'Mất địa chỉ MAC'],
+            answer: 1,
+            explanation: 'Dữ liệu huấn luyện thiên lệch sẽ khiến mô hình AI đưa ra các dự đoán hoặc đánh giá thiếu công bằng.'
+          },
+          {
+            question: 'Công nghệ giả mạo khuôn mặt và giọng nói người khác bằng AI gọi là gì?',
+            options: ['Firewall', 'Deepfake', 'Ethernet', 'Stylesheet'],
+            answer: 1,
+            explanation: 'Deepfake sử dụng học sâu để ghép hoặc giả mạo khuôn mặt, giọng nói trong video/âm thanh.'
+          },
+          {
+            question: 'Hiện tượng chatbot AI tự tin đưa ra thông tin bịa đặt nhưng nghe rất hợp lý được gọi là gì?',
+            options: ['Ảo giác thông tin (hallucination)', 'Chuyển mạch (switching)', 'Định dạng khung (box model)', 'Nén tệp (compression)'],
+            answer: 0,
+            explanation: 'Ảo giác thông tin (hallucination) xảy ra khi mô hình ngôn ngữ sinh ra nội dung sai sự thật.'
+          },
+          {
+            question: 'Trong nhà máy sản xuất linh kiện, camera AI tự động phát hiện mạch điện bị lỗi nhờ công nghệ nào?',
+            options: ['Thị giác máy tính (Computer Vision)', 'Xử lý bảng tính', 'Phân giải DNS', 'Giao thức HTTP'],
+            answer: 0,
+            explanation: 'Phát hiện lỗi sản phẩm qua hình ảnh từ camera là ứng dụng của Thị giác máy tính.'
+          },
+          {
+            question: 'Trợ lý ảo trên điện thoại có thể nghe câu lệnh "Đặt báo thức 6 giờ sáng" và thực hiện được là nhờ kết hợp:',
+            options: [
+              'Nhận dạng giọng nói và xử lý ngôn ngữ tự nhiên (NLP).',
+              'Cáp quang và thẻ HTML.',
+              'Switch và Router.',
+              'CSS Box Model.'
+            ],
+            answer: 0,
+            explanation: 'Hệ thống cần chuyển giọng nói thành văn bản và dùng NLP để hiểu ý định người dùng.'
+          },
+          {
+            question: 'Lợi ích nổi bật của AI trong lĩnh vực giáo dục là gì?',
+            options: [
+              'Thay thế hoàn toàn vai trò định hướng đạo đức của giáo viên.',
+              'Hỗ trợ cá nhân hóa lộ trình học tập và gợi ý bài tập phù hợp từng học sinh.',
+              'Đảm bảo mọi học sinh đều có kết quả giống hệt nhau mà không cần học.',
+              'Loại bỏ nhu cầu kiểm chứng kiến thức.'
+            ],
+            answer: 1,
+            explanation: 'AI giúp phân tích điểm mạnh/yếu của từng học sinh để cá nhân hóa nội dung ôn tập.'
+          },
+          {
+            question: 'Tại sao con người vẫn phải giữ quyền quyết định cuối cùng trong các ứng dụng AI quan trọng như y tế hay pháp lý?',
+            options: [
+              'Vì AI luôn chạy chậm hơn con người ở mọi phép tính.',
+              'Vì AI không có khả năng chịu trách nhiệm pháp lý và đạo đức khi xảy ra sai sót.',
+              'Vì máy tính không lưu được dữ liệu số.',
+              'Vì AI chỉ hoạt động khi có thẻ HTML.'
+            ],
+            answer: 1,
+            explanation: 'AI là công cụ hỗ trợ; trách nhiệm đạo đức và pháp lý cuối cùng thuộc về con người.'
+          },
+          {
+            question: 'Ứng dụng gợi ý video hoặc bài hát phù hợp sở thích người dùng trên nền tảng trực tuyến là ứng dụng của:',
+            options: ['Hệ thống gợi ý dựa trên Học máy (Machine Learning)', 'Cáp xoắn đôi', 'Giao thức DNS', 'Thuộc tính alt của HTML'],
+            answer: 0,
+            explanation: 'Hệ gợi ý (Recommendation System) dùng Học máy để phân tích hành vi và đề xuất nội dung phù hợp.'
+          },
+          {
+            question: 'Khi sử dụng công cụ AI tạo sinh để hỗ trợ viết bài thuyết trình, học sinh nên làm gì?',
+            options: [
+              'Sao chép nguyên văn mà không đọc lại.',
+              'Kiểm chứng lại số liệu, nguồn tin và chỉnh sửa theo ý hiểu của bản thân.',
+              'Xóa toàn bộ tên tác giả tài liệu gốc.',
+              'Coi mọi thông tin AI đưa ra đều đúng tuyệt đối.'
+            ],
+            answer: 1,
+            explanation: 'Cần kiểm chứng tính chính xác, tránh ảo giác thông tin và giữ sự trung thực trong học tập.'
+          },
+          {
+            question: 'Trong giao thông thông minh, AI hỗ trợ giảm ùn tắc chủ yếu bằng cách:',
+            options: [
+              'Tắt toàn bộ đèn tín hiệu vào giờ cao điểm.',
+              'Phân tích mật độ xe theo thời gian thực để điều chỉnh chu kỳ đèn tín hiệu hợp lý.',
+              'Chỉ cho phép một loại xe duy nhất lưu thông.',
+              'In hóa đơn phạt thủ công bằng tay.'
+            ],
+            answer: 1,
+            explanation: 'AI phân tích dữ liệu camera/cảm biến giao thông để tối ưu hóa thời gian đèn xanh/đỏ.'
+          },
+          {
+            question: 'Điểm khác nhau cơ bản giữa phần mềm truyền thống và mô hình Học máy (Machine Learning) là:',
+            options: [
+              'Học máy không cần chạy trên máy tính.',
+              'Phần mềm truyền thống chạy theo quy tắc lập sẵn, còn Học máy tự rút ra quy luật từ dữ liệu.',
+              'Phần mềm truyền thống không dùng được trong giáo dục.',
+              'Học máy không bao giờ mắc lỗi dự đoán.'
+            ],
+            answer: 1,
+            explanation: 'Học máy học mẫu từ dữ liệu thay vì chỉ tuân theo tập lệnh rẽ nhánh cố định do lập trình viên viết.'
+          },
+          {
+            question: 'Để phân biệt email bình thường và email rác (spam), hộp thư điện tử thường dùng:',
+            options: ['AI phân loại văn bản (NLP & Machine Learning)', 'Modem cáp quang', 'Access Point', 'Thẻ <table> trong HTML'],
+            answer: 0,
+            explanation: 'Bộ lọc spam học từ đặc trưng của thư rác để tự động phân loại email mới đến.'
+          },
+          {
+            question: 'Vấn đề nào liên quan trực tiếp đến bản quyền khi phát triển mô hình AI tạo sinh?',
+            options: [
+              'Sử dụng tác phẩm, hình ảnh, bài viết có bản quyền để huấn luyện mô hình mà chưa được phép.',
+              'Cài đặt màn hình có độ phân giải cao.',
+              'Sử dụng bàn phím cơ.',
+              'Kết nối máy tính qua Switch.'
+            ],
+            answer: 0,
+            explanation: 'Việc thu thập và dùng dữ liệu có bản quyền làm dữ liệu huấn luyện đặt ra nhiều tranh cãi pháp lý.'
+          },
+          {
+            question: 'Yếu tố nào giúp hệ thống nhận diện khuôn mặt chấm công hoạt động chính xác hơn?',
+            options: [
+              'Chỉ chụp 1 ảnh duy nhất trong phòng tối.',
+              'Tập dữ liệu ảnh khuôn mặt đa dạng về góc độ và điều kiện ánh sáng.',
+              'Tắt camera khi nhân viên đi qua.',
+              'Giảm độ phân giải màn hình.'
+            ],
+            answer: 1,
+            explanation: 'Dữ liệu huấn luyện phong phú về ánh sáng, góc mặt giúp mô hình nhận diện ổn định hơn.'
+          },
+          {
+            question: 'Xe tự lái sử dụng cảm biến và camera kết hợp AI để:',
+            options: [
+              'Phát hiện làn đường, biển báo, người đi bộ và chướng ngại vật để đưa ra quyết định điều khiển.',
+              'Chỉ dùng để phát nhạc qua Bluetooth.',
+              'Tự động sửa lốp xe khi bị thủng.',
+              'Tăng dung lượng pin gấp 10 lần bằng phần mềm.'
+            ],
+            answer: 0,
+            explanation: 'Thị giác máy tính và thuật toán ra quyết định giúp xe tự lái nhận biết môi trường xung quanh.'
+          },
+          {
+            question: 'Trong ngân hàng, AI phát hiện giao dịch bất thường nhằm mục đích chính là gì?',
+            options: [
+              'Cảnh báo sớm nguy cơ gian lận hoặc bị chiếm đoạt tài khoản.',
+              'Tự động xóa lịch sử giao dịch của khách hàng.',
+              'Công khai số dư tài khoản lên mạng xã hội.',
+              'Thay thế giao thức HTTPS.'
+            ],
+            answer: 0,
+            explanation: 'Mô hình AI phát hiện bất thường (anomaly detection) giúp ngăn chặn giao dịch gian lận kịp thời.'
+          },
+          {
+            question: 'Hành vi nào sau đây là sử dụng AI KHÔNG có trách nhiệm?',
+            options: [
+              'Dùng AI để tóm tắt tài liệu tham khảo rồi đọc kiểm chứng lại.',
+              'Dùng AI tạo video deepfake mạo danh người khác để lừa vay tiền.',
+              'Dùng AI để luyện phát âm ngoại ngữ.',
+              'Dùng AI để gợi ý cấu trúc dàn ý bài thuyết trình.'
+            ],
+            answer: 1,
+            explanation: 'Tạo deepfake mạo danh để lừa đảo là hành vi phi đạo đức và vi phạm pháp luật.'
+          },
+          {
+            question: 'Khả năng nào giúp máy tính tự động trích xuất chữ viết từ một tờ giấy chụp ảnh (OCR)?',
+            options: ['Thị giác máy tính (Computer Vision)', 'Giao thức IP', 'Bộ chọn #id', 'Modem ADSL'],
+            answer: 0,
+            explanation: 'OCR (Optical Character Recognition) là một bài toán kinh điển của Thị giác máy tính.'
           }
         ],
         tf: [
           {
             context: 'Một trường THPT triển khai trợ lý ảo AI để hỗ trợ học sinh giải đáp thắc mắc về lịch học, nội quy và gợi ý tài liệu ôn tập môn Tin học.',
             items: [
-              {
-                label: 'a)',
-                text: 'Trợ lý ảo có thể hiểu câu hỏi tiếng Việt của học sinh nhờ công nghệ xử lý ngôn ngữ tự nhiên (NLP).',
-                answer: true,
-                explanation: 'Đúng. NLP là công nghệ cốt lõi giúp hệ thống hiểu và phản hồi ngôn ngữ tự nhiên.'
-              },
-              {
-                label: 'b)',
-                text: 'Trợ lý ảo này là một ví dụ về AI tổng quát (AGI) vì nó trả lời được nhiều câu hỏi khác nhau.',
-                answer: false,
-                explanation: 'Sai. Nó vẫn chỉ hoạt động trong phạm vi hẹp (hỗ trợ hỏi đáp học đường), nên là AI hẹp (ANI).'
-              },
-              {
-                label: 'c)',
-                text: 'Nhà trường nên kiểm chứng định kỳ câu trả lời của AI để hạn chế thông tin sai lệch.',
-                answer: true,
-                explanation: 'Đúng. Mô hình AI vẫn có thể đưa ra thông tin chưa chính xác nên cần sự giám sát của con người.'
-              },
-              {
-                label: 'd)',
-                text: 'Có thể thu thập toàn bộ tin nhắn cá nhân của học sinh mà không cần thông báo hay xin phép.',
-                answer: false,
-                explanation: 'Sai. Việc thu thập dữ liệu cá nhân phải minh bạch và tuân thủ quy định về quyền riêng tư.'
-              }
+              { label: 'a)', text: 'Trợ lý ảo có thể hiểu câu hỏi tiếng Việt của học sinh nhờ công nghệ xử lý ngôn ngữ tự nhiên (NLP).', answer: true, explanation: 'Đúng. NLP là công nghệ cốt lõi giúp hệ thống hiểu và sinh ngôn ngữ tự nhiên.' },
+              { label: 'b)', text: 'Trợ lý ảo này là một ví dụ về AI tổng quát (AGI) vì nó trả lời được nhiều câu hỏi khác nhau.', answer: false, explanation: 'Sai. Nó vẫn chỉ chuyên biệt cho tác vụ hỏi đáp học đường nên là AI hẹp (ANI).' },
+              { label: 'c)', text: 'Nhà trường nên kiểm chứng định kỳ câu trả lời của AI để hạn chế thông tin sai lệch.', answer: true, explanation: 'Đúng. Mô hình AI có thể gặp hiện tượng ảo giác thông tin nên cần giám sát.' },
+              { label: 'd)', text: 'Có thể thu thập toàn bộ tin nhắn cá nhân của học sinh mà không cần thông báo hay xin phép.', answer: false, explanation: 'Sai. Phải tuân thủ nguyên tắc minh bạch và bảo vệ quyền riêng tư dữ liệu cá nhân.' }
             ]
           },
           {
-            context: 'Trong lĩnh vực y tế, hệ thống học máy (Machine Learning) được dùng để phân tích ảnh X-quang phổi nhằm hỗ trợ bác sĩ phát hiện sớm dấu hiệu bất thường.',
+            context: 'Trong bệnh viện, hệ thống Học máy (Machine Learning) được dùng để phân tích ảnh X-quang phổi nhằm hỗ trợ bác sĩ phát hiện sớm dấu hiệu bất thường.',
             items: [
-              {
-                label: 'a)',
-                text: 'Việc phân tích hình ảnh X-quang ứng dụng lĩnh vực Thị giác máy tính (Computer Vision).',
-                answer: true,
-                explanation: 'Đúng. Computer Vision giúp máy tính nhận diện mẫu và dấu hiệu bất thường trên hình ảnh y khoa.'
-              },
-              {
-                label: 'b)',
-                text: 'Hệ thống AI có thể thay thế hoàn toàn bác sĩ trong việc đưa ra kết luận và chịu trách nhiệm pháp lý.',
-                answer: false,
-                explanation: 'Sai. AI chỉ là công cụ hỗ trợ; bác sĩ vẫn là người quyết định chuyên môn cuối cùng.'
-              },
-              {
-                label: 'c)',
-                text: 'Chất lượng và độ đa dạng của tập ảnh huấn luyện ảnh hưởng trực tiếp đến độ chính xác của mô hình.',
-                answer: true,
-                explanation: 'Đúng. Dữ liệu huấn luyện chất lượng cao giúp mô hình học chính xác và giảm thiên lệch.'
-              },
-              {
-                label: 'd)',
-                text: 'Ảnh y tế có gắn thông tin bệnh nhân không cần bảo mật khi đưa vào hệ thống AI.',
-                answer: false,
-                explanation: 'Sai. Dữ liệu y tế là dữ liệu nhạy cảm, cần được ẩn danh và bảo mật nghiêm ngặt.'
-              }
+              { label: 'a)', text: 'Phân tích hình ảnh X-quang là ứng dụng của lĩnh vực Thị giác máy tính (Computer Vision).', answer: true, explanation: 'Đúng. Computer Vision giúp nhận diện dấu hiệu bất thường trên ảnh y khoa.' },
+              { label: 'b)', text: 'Hệ thống AI có thể thay thế hoàn toàn bác sĩ trong việc đưa ra kết luận và chịu trách nhiệm pháp lý.', answer: false, explanation: 'Sai. AI chỉ là công cụ hỗ trợ; bác sĩ mới là người chịu trách nhiệm chuyên môn.' },
+              { label: 'c)', text: 'Chất lượng và độ đa dạng của tập ảnh huấn luyện ảnh hưởng trực tiếp đến độ chính xác của mô hình.', answer: true, explanation: 'Đúng. Dữ liệu chất lượng tốt giúp mô hình học chính xác và giảm thiên lệch.' },
+              { label: 'd)', text: 'Ảnh y tế có gắn thông tin bệnh nhân không cần ẩn danh hay bảo mật khi đưa vào huấn luyện AI.', answer: false, explanation: 'Sai. Dữ liệu y tế là dữ liệu nhạy cảm, cần bảo mật nghiêm ngặt.' }
+            ]
+          },
+          {
+            context: 'Một doanh nghiệp bán lẻ dùng AI để dự báo nhu cầu hàng hóa và triển khai hệ thống gợi ý sản phẩm trên trang web bán hàng.',
+            items: [
+              { label: 'a)', text: 'Hệ thống gợi ý sản phẩm dựa trên lịch sử xem và mua hàng ứng dụng Học máy (Machine Learning).', answer: true, explanation: 'Đúng. Mô hình học sở thích người dùng từ dữ liệu tương tác.' },
+              { label: 'b)', text: 'Dự báo của AI luôn chính xác 100% bất kể có biến động thị trường đột ngột hay không.', answer: false, explanation: 'Sai. Mọi mô hình dự báo đều có sai số, nhất là khi có biến động ngoài dữ liệu lịch sử.' },
+              { label: 'c)', text: 'Nếu dữ liệu bán hàng lịch sử bị lỗi hoặc thiếu sót nhiều, chất lượng dự báo của AI sẽ giảm.', answer: true, explanation: 'Đúng. Dữ liệu đầu vào kém chất lượng làm sai lệch mô hình.' },
+              { label: 'd)', text: 'Doanh nghiệp được phép bán công khai số điện thoại và địa chỉ khách hàng thu thập được cho bên thứ ba mà không cần đồng ý.', answer: false, explanation: 'Sai. Điều này vi phạm quyền riêng tư và quy định bảo vệ dữ liệu cá nhân.' }
+            ]
+          },
+          {
+            context: 'Nhóm học sinh lớp 12 dùng công cụ AI tạo sinh để hỗ trợ tìm ý tưởng và vẽ minh họa cho dự án báo tường cuối kì.',
+            items: [
+              { label: 'a)', text: 'Công cụ AI tạo sinh có thể tạo văn bản hoặc hình ảnh dựa trên mô tả (prompt) của người dùng.', answer: true, explanation: 'Đúng. Generative AI sinh nội dung mới từ chỉ dẫn đầu vào.' },
+              { label: 'b)', text: 'Nhóm nên kiểm tra lại tính xác thực của mọi số liệu lịch sử hoặc trích dẫn mà AI đưa ra.', answer: true, explanation: 'Đúng. Cần tránh ảo giác thông tin do AI tự bịa.' },
+              { label: 'c)', text: 'Học sinh có thể dùng AI để giả mạo chữ ký giáo viên trên bài thu hoạch mà không vi phạm đạo đức.', answer: false, explanation: 'Sai. Giả mạo chữ ký là hành vi gian lận và vi phạm pháp luật.' },
+              { label: 'd)', text: 'Nên ghi chú minh bạch những phần có sử dụng công cụ AI hỗ trợ theo yêu cầu của giáo viên.', answer: true, explanation: 'Đúng. Minh bạch khi dùng AI thể hiện sự trung thực trong học thuật.' }
             ]
           }
         ]
       },
 
-      // ===================== CHỦ ĐỀ 2: MẠNG & INTERNET =====================
+      // ===================== TAB 2: MẠNG & INTERNET (BÀI 3–5) =====================
       {
         id: 'topic-network',
-        shortTitle: '2. Mạng & Internet',
+        shortTitle: '2. Mạng & Internet (Bài 3–5)',
         title: 'Chủ đề 2: Mạng máy tính & Internet',
         lessons: 'Bài 3 – Bài 5',
-        description: 'Mạng LAN/WAN, thiết bị mạng (NIC, Switch, Router, Access Point, Modem), giao thức TCP/IP, địa chỉ IP, DNS và HTTP/HTTPS.',
+        description: 'Phân loại mạng LAN/WAN, thiết bị mạng thông dụng (NIC, Switch, Router, Access Point, Modem), giao thức TCP/IP, địa chỉ IP, DNS, HTTP/HTTPS và chia sẻ tài nguyên an toàn.',
         theory: [
           {
-            heading: 'Thiết bị mạng thông dụng (NIC, Switch, Router, AP, Modem)',
+            heading: 'Thiết bị mạng thông dụng (NIC, Switch, Router, Access Point, Modem)',
             points: [
-              'NIC (Card mạng): giúp thiết bị kết nối vật lý vào mạng.',
-              'Switch (Bộ chuyển mạch): kết nối và chuyển tiếp khung dữ liệu giữa các thiết bị trong cùng mạng LAN theo địa chỉ MAC.',
+              'NIC (Card mạng): giúp máy tính/thiết bị kết nối vật lý vào mạng.',
+              'Switch (Bộ chuyển mạch): kết nối và chuyển tiếp khung dữ liệu giữa các thiết bị trong cùng mạng LAN dựa trên địa chỉ MAC.',
               'Router (Bộ định tuyến): kết nối và định tuyến gói tin giữa các mạng khác nhau dựa trên địa chỉ IP.',
-              'Access Point (AP): phát sóng Wi-Fi cho thiết bị không dây truy cập vào mạng LAN.',
-              'Modem (Modulator and Demodulator): bộ điều chế và giải điều chế, chuyển đổi tín hiệu giữa mạng nội bộ và đường truyền Internet của nhà mạng ISP (Dial-up, ADSL, cáp quang ONT). Lưu ý thực tế nhiều thiết bị nhà mạng là dạng combo tích hợp Modem + Router + Switch + AP.'
+              'Access Point (AP): phát sóng Wi-Fi cho các thiết bị không dây truy cập vào mạng LAN.',
+              'Modem (Modulator and Demodulator): bộ điều chế và giải điều chế, chuyển đổi tín hiệu giữa mạng nội bộ và đường truyền Internet của nhà mạng ISP (Dial-up, ADSL, cáp quang ONT). Lưu ý thực tế nhiều thiết bị Wi-Fi nhà mạng cấp là dạng tích hợp (combo) gồm Modem + Router + Switch + Access Point.'
             ]
           },
           {
-            heading: 'Phân loại mạng máy tính',
+            heading: 'Phân loại mạng & chia sẻ tài nguyên',
             points: [
-              'LAN (mạng cục bộ): phạm vi hẹp như phòng máy, gia đình, trường học.',
-              'WAN (mạng diện rộng): phạm vi địa lý lớn; Internet là liên mạng toàn cầu.'
+              'LAN (mạng cục bộ): phạm vi hẹp (phòng máy, gia đình, trường học).',
+              'WAN (mạng diện rộng): phạm vi địa lý lớn; Internet là liên mạng toàn cầu.',
+              'Chia sẻ tài nguyên (thư mục, máy in) trong LAN cần phân quyền phù hợp (Chỉ đọc / Đọc và ghi) để bảo vệ dữ liệu gốc.'
             ]
           },
           {
             heading: 'Giao thức TCP/IP, DNS & HTTP/HTTPS',
             points: [
-              'IP: định địa chỉ (IPv4 dài 32 bit, IPv6 dài 128 bit) và định tuyến gói tin.',
+              'IP: đánh địa chỉ (IPv4 32 bit, IPv6 128 bit) và định tuyến gói tin giữa các mạng.',
               'TCP: đảm bảo truyền dữ liệu tin cậy, đúng thứ tự và có kiểm soát lỗi.',
               'DNS: phân giải tên miền dễ nhớ sang địa chỉ IP tương ứng.',
-              'HTTP/HTTPS: giao thức truyền tải web; HTTPS bổ sung lớp mã hóa (TLS/SSL) bảo vệ dữ liệu trên đường truyền.'
+              'HTTP/HTTPS: giao thức truyền tải web; HTTPS bổ sung lớp mã hóa TLS/SSL để bảo vệ dữ liệu trên đường truyền.',
+              'Lưu ý: Giao thức đóng vai trò nền tảng để truyền dữ liệu trên Internet là IP/TCP.'
             ]
           }
         ],
@@ -314,169 +469,276 @@
             question: 'Modem (Modulator and Demodulator) có chức năng chính là gì trong hệ thống mạng?',
             options: [
               'Điều chế và giải điều chế để chuyển đổi tín hiệu giữa mạng nội bộ và đường truyền Internet của nhà mạng (ISP).',
-              'Chỉ lưu trữ mật khẩu và tài khoản mạng xã hội của người dùng.',
-              'Thay thế hoàn toàn card mạng (NIC) trong mọi máy tính bàn.',
-              'Chỉ dùng để chia sẻ máy in trong cùng phòng học mà không cần Internet.'
+              'Chỉ lưu trữ mật khẩu tài khoản mạng xã hội.',
+              'Thay thế hoàn toàn card mạng (NIC) trong máy tính.',
+              'Chỉ dùng để chia sẻ máy in trong LAN mà không kết nối ra ngoài.'
             ],
             answer: 0,
-            explanation: 'Modem làm nhiệm vụ chuyển đổi tín hiệu (điều chế và giải điều chế) giữa mạng nội bộ và đường truyền của nhà cung cấp dịch vụ Internet (ISP).'
+            explanation: 'Modem chuyển đổi tín hiệu (điều chế/giải điều chế) giữa mạng nội bộ và đường truyền của nhà cung cấp Internet (ISP).'
           },
           {
             question: 'Giao thức nào chịu trách nhiệm chuyển đổi tên miền như thpt.edu.vn sang địa chỉ IP tương ứng?',
             options: ['HTTP', 'TCP', 'DNS', 'SMTP'],
             answer: 2,
-            explanation: 'DNS (Domain Name System) là hệ thống phân giải tên miền sang địa chỉ IP tương ứng.'
+            explanation: 'DNS (Domain Name System) là hệ thống phân giải tên miền sang địa chỉ IP.'
           },
           {
             question: 'Thiết bị nào có chức năng chính là định tuyến gói tin giữa các mạng khác nhau dựa trên địa chỉ IP?',
             options: ['Switch', 'Router', 'Card mạng (NIC)', 'Cáp xoắn đôi'],
             answer: 1,
-            explanation: 'Router sử dụng địa chỉ IP để định tuyến gói tin giữa các mạng khác nhau (ví dụ giữa mạng LAN và Internet).'
+            explanation: 'Router sử dụng địa chỉ IP để định tuyến gói tin giữa các mạng khác nhau.'
           },
           {
-            question: 'Thiết bị nào dùng để kết nối các máy tính trong cùng mạng LAN và chuyển tiếp dữ liệu theo địa chỉ MAC?',
+            question: 'Thiết bị nào kết nối các máy tính trong cùng mạng LAN và chuyển tiếp dữ liệu theo địa chỉ MAC?',
             options: ['Switch', 'Modem quay số', 'DNS Server', 'Access Point'],
             answer: 0,
-            explanation: 'Switch (bộ chuyển mạch) kết nối các thiết bị trong cùng mạng LAN và chuyển tiếp khung dữ liệu dựa trên địa chỉ MAC.'
+            explanation: 'Switch chuyển tiếp khung dữ liệu giữa các thiết bị trong cùng LAN dựa trên địa chỉ MAC.'
           },
           {
-            question: 'Trong bộ giao thức TCP/IP, điểm khác biệt cơ bản của HTTPS so với HTTP là gì?',
+            question: 'Điểm khác biệt cơ bản giữa HTTPS và HTTP là gì?',
             options: [
-              'HTTPS không cần địa chỉ IP để hoạt động.',
-              'HTTPS bổ sung lớp mã hóa (TLS/SSL) giúp bảo vệ dữ liệu trên đường truyền.',
-              'HTTPS chỉ hoạt động trong mạng LAN không dây.',
-              'HTTPS chỉ dùng để gửi thư điện tử (email).'
+              'HTTPS không cần địa chỉ IP.',
+              'HTTPS bổ sung lớp mã hóa (TLS/SSL) bảo vệ dữ liệu trên đường truyền.',
+              'HTTPS chỉ chạy trong mạng nội bộ không dây.',
+              'HTTPS chỉ dùng để gửi email.'
             ],
             answer: 1,
-            explanation: 'HTTPS là phiên bản bảo mật của HTTP, mã hóa dữ liệu trao đổi giữa trình duyệt và máy chủ.'
+            explanation: 'HTTPS mã hóa dữ liệu trao đổi giữa trình duyệt và máy chủ web.'
           },
           {
-            question: 'Thiết bị nào giúp máy tính bảng và điện thoại kết nối không dây (Wi-Fi) vào mạng cục bộ?',
+            question: 'Thiết bị nào giúp điện thoại và laptop kết nối không dây (Wi-Fi) vào mạng cục bộ?',
             options: ['Access Point (AP)', 'Card mạng có dây', 'Modem Dial-up', 'Cáp đồng trục'],
             answer: 0,
-            explanation: 'Access Point (AP) là điểm truy cập không dây phát sóng Wi-Fi cho các thiết bị di động.'
+            explanation: 'Access Point phát sóng Wi-Fi để thiết bị di động truy cập mạng LAN.'
+          },
+          {
+            question: 'Trong bộ giao thức TCP/IP, giao thức TCP đảm nhận vai trò chính nào?',
+            options: [
+              'Đảm bảo truyền dữ liệu tin cậy, đúng thứ tự và có kiểm soát lỗi.',
+              'Chuyển đổi tín hiệu quang thành tín hiệu điện.',
+              'Phát sóng Wi-Fi.',
+              'Định dạng màu chữ cho trang web.'
+            ],
+            answer: 0,
+            explanation: 'TCP kiểm soát việc truyền nhận gói tin đầy đủ, đúng thứ tự và không lỗi.'
+          },
+          {
+            question: 'Mạng máy tính trong phạm vi một phòng thực hành Tin học được gọi là gì?',
+            options: ['LAN', 'WAN', 'Internet toàn cầu', 'MAN liên lục địa'],
+            answer: 0,
+            explanation: 'Mạng cục bộ trong phạm vi hẹp như phòng máy, gia đình gọi là LAN (Local Area Network).'
+          },
+          {
+            question: 'Địa chỉ IPv4 có độ dài bao nhiêu bit?',
+            options: ['16 bit', '32 bit', '64 bit', '128 bit'],
+            answer: 1,
+            explanation: 'IPv4 dài 32 bit (thường viết dạng 4 số thập phân cách nhau bởi dấu chấm), còn IPv6 dài 128 bit.'
+          },
+          {
+            question: 'Địa chỉ IPv6 được tạo ra nhằm khắc phục hạn chế lớn nhất nào của IPv4?',
+            options: [
+              'Cạn kiệt không gian địa chỉ IP.',
+              'Không thể dùng với Switch.',
+              'Không hỗ trợ cáp quang.',
+              'Làm hỏng trình duyệt web.'
+            ],
+            answer: 0,
+            explanation: 'IPv6 dài 128 bit nên cung cấp số lượng địa chỉ khổng lồ, giải quyết tình trạng cạn kiệt IPv4.'
+          },
+          {
+            question: 'Thiết bị ONT (Optical Network Terminal) mà nhà mạng cáp quang lắp ở hộ gia đình thực chất là loại thiết bị gì?',
+            options: ['Modem cáp quang', 'Máy in mạng', 'Card âm thanh', 'Ổ cứng di động'],
+            answer: 0,
+            explanation: 'ONT là Modem cáp quang giúp chuyển đổi giữa tín hiệu quang và tín hiệu điện/số.'
+          },
+          {
+            question: 'Card mạng (NIC – Network Interface Card) có chức năng gì?',
+            options: [
+              'Giúp máy tính kết nối vật lý vào mạng (qua cáp Ethernet hoặc Wi-Fi).',
+              'Tạo tên miền cho website.',
+              'Thay thế hệ điều hành.',
+              'Tạo bảng HTML.'
+            ],
+            answer: 0,
+            explanation: 'NIC là giao diện phần cứng cho phép thiết bị giao tiếp trong mạng máy tính.'
+          },
+          {
+            question: 'Trong mạng LAN, khi giáo viên chia sẻ thư mục đề cương ôn tập cho học sinh xem mà không muốn ai xóa nhầm, nên đặt quyền gì?',
+            options: ['Toàn quyền (Full Control)', 'Chỉ đọc (Read-only)', 'Xóa công khai', 'Ghi đè tự do'],
+            answer: 1,
+            explanation: 'Quyền Chỉ đọc (Read-only) cho phép xem/sao chép nhưng ngăn chặn sửa hoặc xóa tệp gốc.'
+          },
+          {
+            question: 'Thiết bị nào sau đây dùng để kết nối giữa một mạng LAN ở trường học và mạng Internet của nhà cung cấp dịch vụ?',
+            options: ['Router (kết hợp Modem)', 'Chuột không dây', 'Bàn phím cơ', 'Loa Bluetooth'],
+            answer: 0,
+            explanation: 'Router định tuyến giữa các mạng khác nhau, còn Modem chuyển đổi tín hiệu đường truyền ISP.'
+          },
+          {
+            question: 'Phát biểu nào đúng về địa chỉ MAC của thiết bị mạng?',
+            options: [
+              'Là địa chỉ vật lý gắn liền với card mạng (NIC) dùng trong mạng nội bộ.',
+              'Là tên miền của trang web.',
+              'Là mật khẩu Wi-Fi.',
+              'Do người dùng tự đặt bằng thẻ HTML.'
+            ],
+            answer: 0,
+            explanation: 'Địa chỉ MAC là địa chỉ vật lý định danh duy nhất cho giao diện mạng ở tầng liên kết dữ liệu.'
+          },
+          {
+            question: 'Trong thực tế, cục Wi-Fi do nhà mạng lắp đặt cho gia đình thường tích hợp (combo) những thiết bị nào?',
+            options: [
+              'Modem + Router + Switch + Access Point.',
+              'CPU + RAM + Ổ cứng SSD.',
+              'Máy in + Máy quét + Loa.',
+              'Trình duyệt + HTML + CSS.'
+            ],
+            answer: 0,
+            explanation: 'Thiết bị combo hiện đại gộp cả 4 chức năng mạng vào một hộp duy nhất cho gọn nhẹ.'
+          },
+          {
+            question: 'Địa chỉ nào sau đây là một địa chỉ IPv4 hợp lệ?',
+            options: ['192.168.1.10', '300.168.1.1', '192.168.1', '192.168.1.999'],
+            answer: 0,
+            explanation: 'Mỗi octet của IPv4 có giá trị từ 0 đến 255; chỉ có 192.168.1.10 là hợp lệ.'
+          },
+          {
+            question: 'Khi bạn gõ "https://vi.wikipedia.org" vào trình duyệt nhưng quên bật mạng hoặc máy chủ DNS lỗi, điều gì xảy ra?',
+            options: [
+              'Trình duyệt không phân giải được tên miền sang địa chỉ IP nên không tải được trang.',
+              'Máy tính tự động đổi tên miền thành CSS.',
+              'Switch tự động tạo trang web mới.',
+              'Modem tự in nội dung ra giấy.'
+            ],
+            answer: 0,
+            explanation: 'Nếu DNS không phản hồi, trình duyệt không tìm ra địa chỉ IP của máy chủ web.'
+          },
+          {
+            question: 'Loại cáp mạng phổ biến nhất dùng để nối máy tính bàn vào cổng RJ45 của Switch trong phòng máy là:',
+            options: ['Cáp xoắn đôi (UTP/Ethernet)', 'Dây điện gia dụng 220V', 'Dây loa 3.5mm', 'Cáp HDMI'],
+            answer: 0,
+            explanation: 'Cáp xoắn đôi bấm đầu RJ45 là chuẩn kết nối phổ biến cho mạng LAN có dây.'
+          },
+          {
+            question: 'So với Switch, Router khác ở điểm cốt lõi nào?',
+            options: [
+              'Router kết nối và định tuyến giữa các mạng khác nhau theo IP; Switch nối thiết bị trong cùng LAN theo MAC.',
+              'Router chỉ dùng trong 1 phòng máy không ra Internet.',
+              'Switch định tuyến gói tin giữa các quốc gia.',
+              'Hai thiết bị này hoàn toàn giống hệt nhau.'
+            ],
+            answer: 0,
+            explanation: 'Đây là cặp phân biệt trọng tâm nhất giữa Switch và Router.'
+          },
+          {
+            question: 'Mục đích chính của việc chia sẻ máy in trong mạng LAN là gì?',
+            options: [
+              'Cho phép nhiều máy tính trong cùng mạng dùng chung một máy in, tiết kiệm chi phí.',
+              'Tăng tốc độ Internet gấp đôi.',
+              'Thay thế Router.',
+              'Mã hóa trang web.'
+            ],
+            answer: 0,
+            explanation: 'Chia sẻ tài nguyên phần cứng giúp tối ưu chi phí và tiện lợi trong làm việc nhóm.'
+          },
+          {
+            question: 'Trong giao thức truyền thông mạng, "gói tin" (packet) là gì?',
+            options: [
+              'Đơn vị dữ liệu nhỏ được chia ra từ dữ liệu lớn để truyền đi qua mạng.',
+              'Một thiết bị phần cứng gắn vào cổng USB.',
+              'Tên miền của website.',
+              'Mật khẩu đăng nhập email.'
+            ],
+            answer: 0,
+            explanation: 'Dữ liệu truyền qua mạng được chia thành các gói tin để dễ định tuyến và kiểm soát lỗi.'
+          },
+          {
+            question: 'Đâu là một ví dụ về mạng diện rộng (WAN)?',
+            options: [
+              'Hệ thống mạng kết nối các chi nhánh ngân hàng trên nhiều tỉnh thành.',
+              '2 máy tính nối trực tiếp trong phòng ngủ.',
+              'Điện thoại kết nối tai nghe Bluetooth.',
+              'Một phòng máy tính độc lập không nối ra ngoài.'
+            ],
+            answer: 0,
+            explanation: 'WAN kết nối các mạng LAN ở phạm vi địa lý rộng (liên tỉnh, liên quốc gia).'
+          },
+          {
+            question: 'Để kiểm tra sơ bộ xem máy tính có đang nhận địa chỉ IP hay không trên Windows, lệnh dòng lệnh thường dùng là:',
+            options: ['ipconfig', 'mkdir', 'calc', 'notepad'],
+            answer: 0,
+            explanation: 'Lệnh ipconfig hiển thị cấu hình địa chỉ IP, Subnet Mask và Default Gateway của máy tính.'
           }
         ],
         tf: [
           {
-            context: 'Một hộ gia đình đăng ký gói Internet cáp quang và được nhà mạng lắp đặt một thiết bị ONT (Modem cáp quang) tích hợp Wi-Fi để sử dụng cho TV, điện thoại và máy tính bàn.',
+            context: 'Một hộ gia đình lắp đặt Internet cáp quang với thiết bị nhà mạng cấp (ONT tích hợp Wi-Fi) để dùng chung cho máy tính bàn, laptop và điện thoại.',
             items: [
-              {
-                label: 'a)',
-                text: 'Modem (Modulator and Demodulator) có vai trò chuyển đổi tín hiệu giữa mạng nội bộ và đường truyền của nhà mạng (ISP).',
-                answer: true,
-                explanation: 'Đúng. Modem điều chế và giải điều chế tín hiệu (với ONT là chuyển đổi giữa tín hiệu quang và tín hiệu điện/số).'
-              },
-              {
-                label: 'b)',
-                text: 'Switch là thiết bị dùng để chuyển đổi tín hiệu quang của nhà mạng thành tín hiệu điện và thay thế hoàn toàn Modem cáp quang.',
-                answer: false,
-                explanation: 'Sai. Switch chỉ kết nối các thiết bị trong cùng mạng LAN theo địa chỉ MAC, không thay thế Modem.'
-              },
-              {
-                label: 'c)',
-                text: 'Modem quay số (Dial-up), Modem ADSL và Modem cáp quang (ONT) là các loại Modem phân biệt theo công nghệ đường truyền.',
-                answer: true,
-                explanation: 'Đúng. Mỗi loại Modem được thiết kế để chuyển đổi tín hiệu phù hợp với đường truyền tương ứng.'
-              },
-              {
-                label: 'd)',
-                text: 'Thiết bị do nhà mạng cấp hiện nay có thể là thiết bị tích hợp (combo) gồm cả Modem, Router, Switch và Access Point trong cùng một hộp.',
-                answer: true,
-                explanation: 'Đúng. Nhiều thiết bị Wi-Fi gia đình ngày nay tích hợp cả 4 chức năng trên để tiện lắp đặt và sử dụng.'
-              }
+              { label: 'a)', text: 'Modem (Modulator and Demodulator) có vai trò chuyển đổi tín hiệu giữa mạng nội bộ và đường truyền của nhà mạng (ISP).', answer: true, explanation: 'Đúng. Với cáp quang ONT, Modem chuyển đổi giữa tín hiệu quang và tín hiệu điện/số.' },
+              { label: 'b)', text: 'Switch là thiết bị dùng để chuyển đổi tín hiệu quang của nhà mạng và thay thế hoàn toàn Modem cáp quang.', answer: false, explanation: 'Sai. Switch chỉ nối các thiết bị trong cùng LAN theo địa chỉ MAC.' },
+              { label: 'c)', text: 'Modem quay số (Dial-up), Modem ADSL và Modem cáp quang (ONT) khác nhau theo công nghệ đường truyền.', answer: true, explanation: 'Đúng. Mỗi loại Modem tương ứng với một chuẩn đường truyền riêng.' },
+              { label: 'd)', text: 'Thiết bị Wi-Fi nhà mạng cấp hiện nay có thể tích hợp (combo) cả Modem, Router, Switch và Access Point trong một hộp.', answer: true, explanation: 'Đúng. Thiết bị combo rất phổ biến ở hộ gia đình.' }
             ]
           },
           {
-            context: 'Một phòng máy tin học ở trường có 30 máy tính kết nối với nhau bằng Switch, sau đó nối qua Router để truy cập Internet.',
+            context: 'Một phòng máy Tin học có 30 máy tính kết nối bằng cáp xoắn đôi vào Switch, sau đó nối qua Router để truy cập Internet.',
             items: [
-              {
-                label: 'a)',
-                text: '30 máy tính trong phòng máy kết nối với nhau tạo thành một mạng cục bộ (LAN).',
-                answer: true,
-                explanation: 'Đúng. Mạng trong phạm vi một phòng máy là mạng LAN.'
-              },
-              {
-                label: 'b)',
-                text: 'Router sử dụng địa chỉ IP để định tuyến gói tin giữa mạng LAN của phòng máy và Internet.',
-                answer: true,
-                explanation: 'Đúng. Định tuyến theo địa chỉ IP là vai trò chính của Router.'
-              },
-              {
-                label: 'c)',
-                text: 'Trong mạng máy tính, Switch chỉ dùng để phát sóng Wi-Fi cho điện thoại.',
-                answer: false,
-                explanation: 'Sai. Phát sóng Wi-Fi là nhiệm vụ của Access Point (AP); Switch dùng để kết nối có dây trong LAN.'
-              },
-              {
-                label: 'd)',
-                text: 'Khi chia sẻ thư mục bài tập trong mạng LAN, giáo viên nên phân quyền "Chỉ đọc" nếu không muốn học sinh xóa hoặc sửa tệp gốc.',
-                answer: true,
-                explanation: 'Đúng. Phân quyền Chỉ đọc (Read-only) giúp bảo vệ dữ liệu gốc.'
-              }
+              { label: 'a)', text: '30 máy tính trong phòng máy kết nối với nhau tạo thành một mạng cục bộ (LAN).', answer: true, explanation: 'Đúng. Phạm vi một phòng máy là mạng LAN.' },
+              { label: 'b)', text: 'Router sử dụng địa chỉ IP để định tuyến gói tin giữa mạng LAN của phòng máy và Internet.', answer: true, explanation: 'Đúng. Định tuyến theo IP là chức năng chính của Router.' },
+              { label: 'c)', text: 'Switch chỉ có chức năng phát sóng Wi-Fi cho điện thoại di động.', answer: false, explanation: 'Sai. Access Point mới có chức năng phát sóng Wi-Fi.' },
+              { label: 'd)', text: 'Khi chia sẻ thư mục đề cương, giáo viên nên phân quyền "Chỉ đọc" để tránh học sinh xóa nhầm tệp gốc.', answer: true, explanation: 'Đúng. Quyền Chỉ đọc bảo vệ dữ liệu gốc an toàn.' }
             ]
           },
           {
-            context: 'Khi học sinh mở trình duyệt và truy cập một trang web ngân hàng trực tuyến có địa chỉ bắt đầu bằng "https://".',
+            context: 'Học sinh mở trình duyệt truy cập một trang web học tập trực tuyến có địa chỉ bắt đầu bằng "https://".',
             items: [
-              {
-                label: 'a)',
-                text: 'Hệ thống DNS sẽ hỗ trợ phân giải tên miền trang web thành địa chỉ IP để máy tính kết nối tới máy chủ.',
-                answer: true,
-                explanation: 'Đúng. DNS chuyển đổi tên miền dễ nhớ thành địa chỉ IP.'
-              },
-              {
-                label: 'b)',
-                text: 'Giao thức HTTPS giúp mã hóa dữ liệu trao đổi giữa trình duyệt và máy chủ web.',
-                answer: true,
-                explanation: 'Đúng. HTTPS bổ sung lớp mã hóa TLS/SSL giúp bảo vệ thông tin nhạy cảm.'
-              },
-              {
-                label: 'c)',
-                text: 'Giao thức IP chịu trách nhiệm kiểm tra lỗi và sắp xếp lại thứ tự gói tin đáng tin cậy như TCP.',
-                answer: false,
-                explanation: 'Sai. Đảm bảo truyền tin cậy và đúng thứ tự là nhiệm vụ của TCP, còn IP lo định địa chỉ và định tuyến.'
-              },
-              {
-                label: 'd)',
-                text: 'Vì trang web dùng HTTPS nên người dùng có thể yên tâm bấm vào mọi đường link lạ gửi qua tin nhắn.',
-                answer: false,
-                explanation: 'Sai. Trang lừa đảo giả mạo vẫn có thể dùng HTTPS; luôn phải kiểm tra kỹ tên miền chính thức.'
-              }
+              { label: 'a)', text: 'Hệ thống DNS giúp phân giải tên miền trang web thành địa chỉ IP để trình duyệt kết nối tới máy chủ.', answer: true, explanation: 'Đúng. DNS chuyển đổi tên miền dễ nhớ thành địa chỉ IP.' },
+              { label: 'b)', text: 'HTTPS giúp mã hóa dữ liệu trao đổi giữa trình duyệt và máy chủ web.', answer: true, explanation: 'Đúng. HTTPS bổ sung lớp mã hóa TLS/SSL.' },
+              { label: 'c)', text: 'Giao thức IP chịu trách nhiệm đảm bảo truyền dữ liệu đúng thứ tự và kiểm tra lỗi như TCP.', answer: false, explanation: 'Sai. Nhiệm vụ truyền tin cậy, đúng thứ tự là của TCP.' },
+              { label: 'd)', text: 'Mọi trang web có HTTPS đều đảm bảo chắc chắn 100% không phải trang lừa đảo.', answer: false, explanation: 'Sai. Kẻ xấu vẫn có thể đăng ký chứng chỉ HTTPS cho trang giả mạo; cần kiểm tra kỹ tên miền.' }
+            ]
+          },
+          {
+            context: 'Một nhóm học sinh thiết lập mạng nội bộ tại nhà để cùng làm dự án và chia sẻ tệp thiết kế qua thư mục dùng chung.',
+            items: [
+              { label: 'a)', text: 'Card mạng (NIC) là thành phần giúp mỗi máy tính kết nối vật lý vào mạng.', answer: true, explanation: 'Đúng. NIC là giao tiếp mạng bắt buộc trên thiết bị.' },
+              { label: 'b)', text: 'Địa chỉ IPv4 gồm 128 bit nên không bao giờ bị cạn kiệt.', answer: false, explanation: 'Sai. IPv4 chỉ dài 32 bit; IPv6 mới dài 128 bit.' },
+              { label: 'c)', text: 'Nên đặt mật khẩu mạnh cho Wi-Fi và chỉ chia sẻ thư mục cho đúng thành viên trong nhóm.', answer: true, explanation: 'Đúng. Giúp tăng cường an toàn dữ liệu trong mạng nội bộ.' },
+              { label: 'd)', text: 'Hai máy tính khác nhau trong cùng một mạng LAN có thể dùng trùng địa chỉ IPv4 với nhau để tăng tốc độ mạng.', answer: false, explanation: 'Sai. Trùng địa chỉ IP sẽ gây xung đột mạng làm mất kết nối.' }
             ]
           }
         ]
       },
 
-      // ===================== CHỦ ĐỀ 3: ĐẠO ĐỨC & PHÁP LUẬT =====================
+      // ===================== TAB 3: ĐẠO ĐỨC & PHÁP LUẬT (BÀI 6) =====================
       {
         id: 'topic-ethics',
-        shortTitle: '3. Đạo đức & Pháp luật',
+        shortTitle: '3. Đạo đức & Pháp luật (Bài 6)',
         title: 'Chủ đề 3: Đạo đức, pháp luật & văn hóa số',
         lessons: 'Bài 6',
         description: 'Giao tiếp và ứng xử nhân văn trong không gian mạng, bản quyền & sở hữu trí tuệ, bảo vệ dữ liệu cá nhân, kiểm chứng nguồn tin và trách nhiệm pháp lý.',
         theory: [
           {
-            heading: 'Tính nhân văn & quy tắc ứng xử trên mạng',
+            heading: 'Tính nhân văn & quy tắc ứng xử trên không gian mạng',
             points: [
-              'Tôn trọng người khác trong giao tiếp trực tuyến; không xúc phạm, bôi nhọ, bắt nạt mạng hay kỳ thị.',
+              'Tôn trọng người khác khi giao tiếp trực tuyến; không xúc phạm, bôi nhọ, bắt nạt mạng hay kỳ thị.',
               'Giữ thái độ lịch sự, ngôn từ chuẩn mực, lắng nghe và phản hồi mang tính xây dựng.',
-              'Chú ý "dấu chân số" (digital footprint): những gì đăng tải có thể lưu lại lâu dài và ảnh hưởng tới bản thân lẫn người khác.'
+              'Lưu ý "dấu chân số" (digital footprint): những nội dung đăng tải có thể lưu lại lâu dài.'
             ]
           },
           {
             heading: 'Bản quyền, sở hữu trí tuệ & dữ liệu cá nhân',
             points: [
               'Tôn trọng quyền tác giả đối với văn bản, hình ảnh, âm thanh, video và phần mềm; ghi rõ nguồn khi trích dẫn hợp lệ.',
-              'Không sử dụng phần mềm bẻ khóa (crack), không phát tán tác phẩm có bản quyền trái phép.',
-              'Bảo vệ dữ liệu cá nhân (họ tên, số điện thoại, địa chỉ, CCCD, ảnh riêng tư) và không công khai thông tin người khác khi chưa được phép.'
+              'Không sử dụng phần mềm bẻ khóa (crack), không phát tán tài liệu có bản quyền trái phép.',
+              'Bảo vệ dữ liệu cá nhân (họ tên, số điện thoại, địa chỉ, CCCD, ảnh riêng tư) và không công khai thông tin của người khác khi chưa được phép.'
             ]
           },
           {
             heading: 'Kiểm chứng thông tin & trách nhiệm pháp lý',
             points: [
               'Kiểm chứng nguồn tin chính thống trước khi chia sẻ; cảnh giác với đường link lạ và yêu cầu cung cấp mã OTP.',
-              'Mọi hành vi phát tán tin giả, xâm phạm đời tư hay lừa đảo trên mạng đều chịu trách nhiệm trước pháp luật.'
+              'Phát tán tin giả, xâm phạm đời tư hay lừa đảo trên mạng đều chịu trách nhiệm trước pháp luật.'
             ]
           }
         ],
@@ -493,141 +755,319 @@
             explanation: 'Kiểm chứng nguồn tin chính thống là nguyên tắc cơ bản để tránh phát tán tin giả.'
           },
           {
-            question: 'Hành vi nào sau đây thể hiện tính nhân văn và văn hóa khi giao tiếp trong không gian mạng?',
+            question: 'Hành vi nào thể hiện tính nhân văn và văn hóa khi giao tiếp trong không gian mạng?',
             options: [
-              'Dùng tài khoản ẩn danh để chê bai ngoại hình người khác.',
-              'Tôn trọng quan điểm khác biệt, sử dụng ngôn từ lịch sự và góp ý mang tính xây dựng.',
+              'Dùng tài khoản ẩn danh để chê bai người khác.',
+              'Tôn trọng quan điểm khác biệt, dùng ngôn từ lịch sự và góp ý xây dựng.',
               'Chụp lén ảnh bạn học trong tình huống nhạy cảm rồi đăng lên mạng.',
-              'Chia sẻ tin đồn chưa được kiểm chứng để thu hút lượt tương tác.'
+              'Chia sẻ tin đồn chưa kiểm chứng để câu tương tác.'
             ],
             answer: 1,
-            explanation: 'Giao tiếp nhân văn luôn tôn trọng danh dự, nhân phẩm của người khác và dùng ngôn từ văn minh.'
+            explanation: 'Giao tiếp nhân văn luôn tôn trọng danh dự, nhân phẩm và dùng ngôn từ văn minh.'
           },
           {
-            question: 'Khi muốn sử dụng một hình ảnh tìm thấy trên Internet cho bài thuyết trình, cách làm nào tôn trọng bản quyền nhất?',
+            question: 'Khi muốn dùng một hình ảnh trên Internet cho bài thuyết trình, cách làm nào tôn trọng bản quyền nhất?',
             options: [
-              'Xóa logo của tác giả rồi tự nhận là ảnh mình chụp.',
+              'Xóa logo tác giả rồi nhận là mình tự chụp.',
               'Chọn ảnh có giấy phép cho phép sử dụng lại (như Creative Commons) và ghi rõ nguồn trích dẫn.',
-              'Dùng bất kỳ ảnh nào miễn là không bán lấy tiền.',
-              'Gửi ảnh cho nhiều nhóm chat khác nhau để khỏi phải ghi nguồn.'
+              'Dùng bất kỳ ảnh nào miễn không bán lấy tiền.',
+              'Đăng lại ở nhóm kín để khỏi ghi nguồn.'
             ],
             answer: 1,
-            explanation: 'Tuân thủ giấy phép sử dụng và ghi rõ nguồn tác giả là nguyên tắc quan trọng của sở hữu trí tuệ.'
+            explanation: 'Tuân thủ giấy phép và ghi rõ nguồn tác giả là tôn trọng sở hữu trí tuệ.'
           },
           {
-            question: 'Bạn nhận được tin nhắn lạ tự xưng là nhân viên ngân hàng yêu cầu cung cấp mã OTP. Cách xử lý an toàn nhất là gì?',
+            question: 'Nhận được tin nhắn lạ tự xưng nhân viên ngân hàng yêu cầu cung cấp mã OTP, cách xử lý an toàn nhất là:',
             options: [
-              'Gửi ngay mã OTP để được hỗ trợ kịp thời.',
-              'Bấm vào đường link lạ trong tin nhắn để nhập mật khẩu.',
-              'Tuyệt đối không cung cấp mã OTP, kiểm tra lại qua số tổng đài chính thức của ngân hàng.',
-              'Chuyển tiếp đường link đó cho bạn bè cùng bấm thử.'
+              'Gửi ngay mã OTP để được hỗ trợ.',
+              'Bấm vào đường link trong tin nhắn để nhập mật khẩu.',
+              'Tuyệt đối không cung cấp OTP, kiểm tra lại qua tổng đài chính thức của ngân hàng.',
+              'Chuyển tiếp tin nhắn cho bạn bè bấm thử.'
             ],
             answer: 2,
-            explanation: 'Mã OTP là thông tin bảo mật tuyệt đối không cung cấp cho bất kỳ ai để phòng tránh lừa đảo.'
+            explanation: 'Mã OTP tuyệt đối không chia sẻ cho bất kỳ ai để phòng tránh lừa đảo chiếm đoạt tài sản.'
           },
           {
-            question: 'Biện pháp nào giúp tăng cường bảo mật cho các tài khoản mạng xã hội và email cá nhân?',
+            question: 'Biện pháp nào giúp tăng cường bảo mật cho tài khoản mạng xã hội và email cá nhân?',
             options: [
-              'Dùng cùng một mật khẩu đơn giản như "123456" cho mọi tài khoản.',
+              'Dùng mật khẩu "123456" cho mọi tài khoản.',
               'Bật xác thực hai lớp (2FA) và dùng mật khẩu mạnh, riêng biệt.',
-              'Ghi công khai mật khẩu lên trang cá nhân để khỏi quên.',
-              'Chia sẻ mật khẩu với mọi thành viên trong nhóm chat lớp.'
+              'Ghi công khai mật khẩu lên trang cá nhân.',
+              'Chia sẻ mật khẩu cho cả lớp.'
             ],
             answer: 1,
-            explanation: 'Xác thực hai lớp (2FA) kết hợp mật khẩu mạnh giúp giảm mạnh nguy cơ bị chiếm đoạt tài khoản.'
+            explanation: 'Xác thực hai lớp (2FA) kết hợp mật khẩu mạnh giúp bảo vệ tài khoản hiệu quả hơn nhiều.'
+          },
+          {
+            question: 'Khái niệm "dấu chân số" (digital footprint) chỉ điều gì?',
+            options: [
+              'Kích thước bàn chân đo bằng máy quét.',
+              'Những dữ liệu, bài đăng, bình luận và lịch sử hoạt động để lại trên môi trường số.',
+              'Độ phân giải của màn hình.',
+              'Tốc độ đường truyền Internet.'
+            ],
+            answer: 1,
+            explanation: 'Mọi hành động trực tuyến đều có thể để lại dấu vết lâu dài gọi là dấu chân số.'
+          },
+          {
+            question: 'Hành vi nào sau đây vi phạm bản quyền phần mềm?',
+            options: [
+              'Cài đặt và sử dụng phần mềm mã nguồn mở miễn phí.',
+              'Tải và sử dụng phần mềm thương mại đã bị bẻ khóa (crack).',
+              'Mua giấy phép sử dụng chính hãng.',
+              'Dùng phiên bản dùng thử hợp lệ do nhà sản xuất cung cấp.'
+            ],
+            answer: 1,
+            explanation: 'Sử dụng phần mềm bẻ khóa (crack) là xâm phạm quyền sở hữu trí tuệ của nhà phát triển.'
+          },
+          {
+            question: 'Khi thấy một bạn trong lớp bị bắt nạt qua mạng (cyberbullying) trong nhóm chat, em nên làm gì?',
+            options: [
+              'Tham gia bình luận trêu chọc cho vui.',
+              'Lưu bằng chứng, động viên bạn bị hại và báo cho giáo viên hoặc người lớn tin cậy.',
+              'Chụp màn hình gửi đi khắp nơi để câu lượt thích.',
+              'Tạo thêm tài khoản ảo để chửi lại.'
+            ],
+            answer: 1,
+            explanation: 'Hỗ trợ nạn nhân, giữ bằng chứng và nhờ người lớn/nhà trường can thiệp là cách xử lý văn minh và an toàn.'
+          },
+          {
+            question: 'Thông tin nào sau đây thuộc nhóm dữ liệu cá nhân nhạy cảm cần bảo vệ chặt chẽ?',
+            options: ['Số CCCD, mật khẩu ngân hàng, hồ sơ y tế', 'Tên một quyển sách giáo khoa công khai', 'Lịch nghỉ lễ quốc gia', 'Màu sắc mặc định của thẻ h1'],
+            answer: 0,
+            explanation: 'CCCD, mật khẩu, tài khoản ngân hàng và hồ sơ y tế là dữ liệu cần bảo mật nghiêm ngặt.'
+          },
+          {
+            question: 'Khi tranh luận một vấn đề học tập trên diễn đàn trực tuyến, thái độ nào là đúng chuẩn mực?',
+            options: [
+              'Phản biện vào nội dung ý kiến, không công kích cá nhân.',
+              'Dùng từ ngữ thô tục khi người khác không đồng ý.',
+              'Đe dọa tìm địa chỉ nhà người phản đối.',
+              'Spam bình luận giống nhau liên tục.'
+            ],
+            answer: 0,
+            explanation: 'Tranh luận văn minh là tập trung vào luận điểm, tôn trọng người đối thoại.'
+          },
+          {
+            question: 'Thế nào là phần mềm nguồn mở (Open Source)?',
+            options: [
+              'Phần mềm cho phép người dùng xem, sửa đổi và chia sẻ mã nguồn theo điều khoản giấy phép.',
+              'Phần mềm hoàn toàn không có bản quyền hay giấy phép.',
+              'Phần mềm chỉ dùng để hack máy tính.',
+              'Phần mềm luôn phải trả phí hàng tháng mới được xem mã.'
+            ],
+            answer: 0,
+            explanation: 'Phần mềm nguồn mở vẫn có giấy phép quy định rõ quyền và nghĩa vụ khi sử dụng/phân phối lại.'
+          },
+          {
+            question: 'Việc đăng công khai số điện thoại và địa chỉ nhà riêng của bạn học khi chưa được đồng ý là:',
+            options: [
+              'Hành vi xâm phạm quyền riêng tư cá nhân.',
+              'Hành vi thể hiện sự quan tâm đúng mực.',
+              'Việc bắt buộc khi lập nhóm học tập.',
+              'Cách bảo mật dữ liệu hiệu quả.'
+            ],
+            answer: 0,
+            explanation: 'Công khai thông tin riêng tư của người khác không phép là vi phạm quyền riêng tư.'
+          },
+          {
+            question: 'Đâu là dấu hiệu thường gặp của một tin giả (fake news) trên mạng xã hội?',
+            options: [
+              'Tiêu đề giật gân câu view, không ghi nguồn chính thống, sai chính tả nhiều.',
+              'Có trích dẫn rõ ràng từ cơ quan chức năng chính thức.',
+              'Đăng trên trang thông tin điện tử chính thức của trường học/bộ ngành.',
+              'Có ngày giờ và tác giả xác thực rõ ràng.'
+            ],
+            answer: 0,
+            explanation: 'Tin giả thường đánh vào tâm lý hoảng loạn hoặc tò mò bằng tiêu đề giật gân, thiếu nguồn kiểm chứng.'
+          },
+          {
+            question: 'Khi sử dụng máy tính công cộng ở quán net hoặc thư viện, thói quen nào giúp bảo vệ tài khoản?',
+            options: [
+              'Đăng xuất hoàn toàn khỏi mọi tài khoản và không lưu mật khẩu trên trình duyệt.',
+              'Bấm "Lưu mật khẩu" để lần sau khỏi gõ.',
+              'Mở tài khoản ngân hàng và để nguyên rồi ra về.',
+              'Tắt tường lửa của máy.'
+            ],
+            answer: 0,
+            explanation: 'Đăng xuất và không lưu mật khẩu trên máy công cộng tránh bị người sau truy cập trái phép.'
+          },
+          {
+            question: 'Hành vi phát tán tin đồn bịa đặt gây ảnh hưởng nghiêm trọng đến uy tín người khác trên mạng xã hội có thể bị:',
+            options: [
+              'Xử phạt hành chính hoặc truy cứu trách nhiệm hình sự tùy mức độ.',
+              'Khen thưởng vì tạo tương tác cao.',
+              'Không sao cả nếu sau đó tắt điện thoại.',
+              'Chỉ bị nhắc nhở nếu dùng ẩn danh.'
+            ],
+            answer: 0,
+            explanation: 'Không gian mạng không phải nơi vô pháp; mọi hành vi bịa đặt, vu khống đều chịu trách nhiệm pháp lý.'
+          },
+          {
+            question: 'Trước khi bấm vào một đường link trúng thưởng gửi qua tin nhắn từ người lạ, em nên làm gì?',
+            options: [
+              'Cảnh giác bỏ qua hoặc xóa tin nhắn vì khả năng rất cao là lừa đảo (phishing).',
+              'Bấm ngay để kiểm tra giải thưởng.',
+              'Nhập tài khoản email và mật khẩu để xác nhận.',
+              'Gửi cho 10 người bạn để nhận thưởng gấp đôi.'
+            ],
+            answer: 0,
+            explanation: 'Các chiêu trò "trúng thưởng qua link lạ" là hình thức lừa đảo phishing rất phổ biến.'
+          },
+          {
+            question: 'Trong hoạt động học tập, hành vi nào là đạo văn (plagiarism)?',
+            options: [
+              'Sao chép bài viết của người khác và nộp như sản phẩm của mình mà không trích dẫn nguồn.',
+              'Tóm tắt ý chính từ sách và ghi rõ tên tác giả.',
+              'Tự viết bài bằng ngôn ngữ của mình.',
+              'Thảo luận nhóm rồi ghi tên đầy đủ thành viên.'
+            ],
+            answer: 0,
+            explanation: 'Đạo văn là chiếm dụng ý tưởng/văn bản của người khác mà không ghi nhận nguồn.'
+          },
+          {
+            question: 'Khi viết bình luận hoặc email gửi thầy cô, cách mở đầu và kết thúc nào thể hiện văn hóa số?',
+            options: [
+              'Có lời chào, xưng hô lễ phép, nội dung rõ ràng và lời cảm ơn.',
+              'Viết tắt toàn bộ, không dấu và dùng toàn chữ in hoa.',
+              'Chỉ gửi mỗi ảnh meme không có chữ.',
+              'Dùng ngôn từ cộc lốc như ra lệnh.'
+            ],
+            answer: 0,
+            explanation: 'Văn hóa số đòi hỏi sự tôn trọng và giao tiếp chuẩn mực theo ngữ cảnh.'
+          },
+          {
+            question: 'Mục đích chính của Luật An ninh mạng là gì?',
+            options: [
+              'Bảo vệ an ninh quốc gia, trật tự an toàn xã hội và quyền lợi hợp pháp của tổ chức, cá nhân trên không gian mạng.',
+              'Cấm mọi người dân truy cập Internet.',
+              'Bắt buộc mọi trang web chỉ được dùng màu đen trắng.',
+              'Xóa bỏ toàn bộ mạng xã hội.'
+            ],
+            answer: 0,
+            explanation: 'Luật An ninh mạng thiết lập hành lang pháp lý bảo vệ an toàn trên không gian mạng.'
+          },
+          {
+            question: 'Hành vi quay lén hoặc phát tán nội dung riêng tư nhạy cảm của người khác là:',
+            options: [
+              'Vi phạm nghiêm trọng đạo đức và pháp luật.',
+              'Quyền tự do ngôn luận hợp pháp.',
+              'Trò đùa vô hại trên mạng xã hội.',
+              'Được phép nếu không ghi tên người đó.'
+            ],
+            answer: 0,
+            explanation: 'Pháp luật nghiêm cấm xâm phạm đời sống riêng tư, bí mật cá nhân của người khác.'
+          },
+          {
+            question: 'Khi tải một tệp đính kèm từ email lạ có đuôi ".exe", điều nguy hiểm nhất có thể xảy ra là gì?',
+            options: [
+              'Máy tính bị nhiễm mã độc, virus hoặc phần mềm tống tiền (ransomware).',
+              'Màn hình tự sáng hơn.',
+              'Tốc độ mạng nhanh hơn.',
+              'Tự động sửa lỗi CSS.'
+            ],
+            answer: 0,
+            explanation: 'Tệp thực thi (.exe) từ nguồn không rõ rất dễ chứa mã độc.'
+          },
+          {
+            question: 'Mật khẩu nào sau đây được đánh giá là mạnh và an toàn nhất?',
+            options: ['12345678', 'matkhaucuatoi', 'Tn@9k!Lp#24mZ', 'ngaysinh2008'],
+            answer: 2,
+            explanation: 'Mật khẩu mạnh nên dài, kết hợp chữ hoa, chữ thường, chữ số và ký tự đặc biệt, không dễ đoán.'
+          },
+          {
+            question: 'Nếu lỡ tay chia sẻ một thông tin sai sự thật lên trang cá nhân, cách ứng xử có trách nhiệm nhất là:',
+            options: [
+              'Xóa bài viết và đăng đính chính, xin lỗi rõ ràng nếu thông tin gây ảnh hưởng.',
+              'Khóa bình luận và giữ nguyên bài sai.',
+              'Cãi cố cho rằng mình đúng.',
+              'Đổ lỗi cho người khác đã đăng trước.'
+            ],
+            answer: 0,
+            explanation: 'Thẳng thắn gỡ bỏ và đính chính thể hiện trách nhiệm của công dân số.'
+          },
+          {
+            question: 'Cách nào giúp em kiểm chứng một bức ảnh đang lan truyền có phải ảnh cắt ghép/cũ hay không?',
+            options: [
+              'Dùng công cụ tìm kiếm ngược hình ảnh và đối chiếu báo chí chính thống.',
+              'Đếm số lượt thích (like) của bài viết.',
+              'Xem có nhiều bình luận cảm xúc hay không.',
+              'Chia sẻ lên trang cá nhân hỏi mọi người đoán thử.'
+            ],
+            answer: 0,
+            explanation: 'Tìm kiếm ngược hình ảnh giúp truy tìm nguồn gốc và thời điểm xuất hiện đầu tiên của bức ảnh.'
           }
         ],
         tf: [
           {
             context: 'Một nhóm học sinh làm video giới thiệu hoạt động ngoại khóa của lớp để đăng lên mạng xã hội, có sử dụng nhạc nền, hình ảnh từ Internet và hình ảnh các bạn trong lớp.',
             items: [
-              {
-                label: 'a)',
-                text: 'Nhóm nên xin phép hoặc chọn nhạc nền miễn phí bản quyền (hoặc giấy phép phù hợp) và ghi nguồn đầy đủ.',
-                answer: true,
-                explanation: 'Đúng. Sử dụng tài nguyên có phép và ghi nhận tác giả giúp tránh vi phạm bản quyền.'
-              },
-              {
-                label: 'b)',
-                text: 'Mọi hình ảnh xuất hiện trên công cụ tìm kiếm đều tự động được phép dùng tự do mà không cần quan tâm bản quyền.',
-                answer: false,
-                explanation: 'Sai. Công cụ tìm kiếm chỉ lập chỉ mục; phần lớn ảnh vẫn thuộc bản quyền của tác giả.'
-              },
-              {
-                label: 'c)',
-                text: 'Trước khi đăng công khai thông tin cá nhân (số điện thoại, địa chỉ nhà) của thành viên trong lớp cần có sự đồng ý của bạn đó.',
-                answer: true,
-                explanation: 'Đúng. Bảo vệ dữ liệu cá nhân của người khác là yêu cầu bắt buộc cả về đạo đức lẫn pháp luật.'
-              },
-              {
-                label: 'd)',
-                text: 'Nhóm có thể đăng ảnh chế giễu một bạn học khác trong video nếu tắt chế độ bình luận.',
-                answer: false,
-                explanation: 'Sai. Hành vi chế giễu, xúc phạm danh dự người khác là vi phạm văn hóa ứng xử và có thể vi phạm pháp luật.'
-              }
+              { label: 'a)', text: 'Nhóm nên chọn nhạc nền miễn phí bản quyền (hoặc xin phép) và ghi nguồn đầy đủ.', answer: true, explanation: 'Đúng. Sử dụng tài nguyên hợp lệ giúp tránh vi phạm bản quyền.' },
+              { label: 'b)', text: 'Mọi hình ảnh tìm thấy trên công cụ tìm kiếm đều tự động được dùng tự do không cần quan tâm bản quyền.', answer: false, explanation: 'Sai. Phần lớn ảnh trên Internet vẫn thuộc bản quyền của tác giả.' },
+              { label: 'c)', text: 'Trước khi công khai số điện thoại hoặc địa chỉ nhà của thành viên cần có sự đồng ý của bạn đó.', answer: true, explanation: 'Đúng. Bảo vệ dữ liệu cá nhân là nguyên tắc bắt buộc.' },
+              { label: 'd)', text: 'Nhóm có thể chèn ảnh chế giễu bạn học nếu tắt chế độ bình luận.', answer: false, explanation: 'Sai. Xúc phạm danh dự người khác là vi phạm văn hóa ứng xử và pháp luật.' }
             ]
           },
           {
-            context: 'Minh thấy một bài đăng lan truyền nhanh trên mạng xã hội có nội dung giật gân về việc trường học sắp thay đổi đột ngột lịch thi cuối học kì 1 nhưng không ghi rõ nguồn.',
+            context: 'Minh thấy một bài đăng lan truyền nhanh trên mạng xã hội có nội dung giật gân về việc trường học sắp thay đổi đột ngột lịch thi HK1 nhưng không ghi rõ nguồn.',
             items: [
-              {
-                label: 'a)',
-                text: 'Minh nên kiểm chứng thông tin qua website, thông báo chính thức của nhà trường hoặc giáo viên chủ nhiệm.',
-                answer: true,
-                explanation: 'Đúng. Kiểm chứng từ nguồn chính thống là bước quan trọng nhất để nhận diện tin giả.'
-              },
-              {
-                label: 'b)',
-                text: 'Minh nên chia sẻ ngay vào nhóm lớp để "phòng hờ", nếu sai thì xóa đi cũng không ảnh hưởng gì.',
-                answer: false,
-                explanation: 'Sai. Tin chưa kiểm chứng dễ gây hoang mang và có thể tiếp tục bị lan truyền.'
-              },
-              {
-                label: 'c)',
-                text: 'Nếu xác định đó là tin giả gây ảnh hưởng xấu, Minh có thể báo cáo (report) bài viết cho quản trị nền tảng.',
-                answer: true,
-                explanation: 'Đúng. Báo cáo nội dung sai lệch góp phần giữ gìn không gian mạng lành mạnh.'
-              },
-              {
-                label: 'd)',
-                text: 'Người dùng mạng xã hội không có nghĩa vụ kiểm tra độ tin cậy của thông tin trước khi chia sẻ.',
-                answer: false,
-                explanation: 'Sai. Mỗi công dân số đều có trách nhiệm kiểm chứng thông tin mình lan truyền.'
-              }
+              { label: 'a)', text: 'Minh nên kiểm chứng thông tin qua website chính thức của nhà trường hoặc giáo viên chủ nhiệm.', answer: true, explanation: 'Đúng. Luôn kiểm chứng từ nguồn chính thống.' },
+              { label: 'b)', text: 'Minh nên chia sẻ ngay vào nhóm lớp để "phòng hờ", nếu sai thì xóa đi cũng không sao.', answer: false, explanation: 'Sai. Tin sai lệch dễ gây hoang mang và tiếp tục lan rộng.' },
+              { label: 'c)', text: 'Nếu xác định đó là tin giả, Minh có thể báo cáo (report) bài viết cho quản trị nền tảng.', answer: true, explanation: 'Đúng. Giúp giữ gìn môi trường mạng lành mạnh.' },
+              { label: 'd)', text: 'Người dùng mạng xã hội không có trách nhiệm gì đối với thông tin mình chia sẻ lại.', answer: false, explanation: 'Sai. Mỗi người đều chịu trách nhiệm với nội dung mình đăng hoặc chia sẻ.' }
+            ]
+          },
+          {
+            context: 'Lan sử dụng email cá nhân và mạng xã hội trên cả điện thoại riêng lẫn máy tính ở phòng máy của trường.',
+            items: [
+              { label: 'a)', text: 'Bật xác thực hai lớp (2FA) giúp giảm mạnh nguy cơ bị chiếm đoạt tài khoản.', answer: true, explanation: 'Đúng. 2FA bổ sung lớp bảo vệ thứ hai ngoài mật khẩu.' },
+              { label: 'b)', text: 'Dùng chung một mật khẩu ngắn giống nhau cho tất cả các tài khoản giúp tăng tính bảo mật.', answer: false, explanation: 'Sai. Nếu lộ một tài khoản sẽ mất toàn bộ các tài khoản khác.' },
+              { label: 'c)', text: 'Sau khi dùng xong máy tính công cộng ở trường, Lan cần đăng xuất khỏi tài khoản.', answer: true, explanation: 'Đúng. Tránh để người dùng sau truy cập trái phép.' },
+              { label: 'd)', text: 'Có thể thoải mái cung cấp mã OTP qua tin nhắn nếu người nhắn tự xưng là kỹ thuật viên.', answer: false, explanation: 'Sai. Không bao giờ cung cấp mã OTP cho người lạ.' }
+            ]
+          },
+          {
+            context: 'Trong cuộc thảo luận về quy chế lớp học trên nhóm chat, hai bạn trong lớp xảy ra bất đồng quan điểm gay gắt.',
+            items: [
+              { label: 'a)', text: 'Nên giữ bình tĩnh, góp ý vào nội dung vấn đề và tránh công kích cá nhân.', answer: true, explanation: 'Đúng. Đó là nguyên tắc giao tiếp nhân văn.' },
+              { label: 'b)', text: 'Việc chụp ảnh màn hình lời nói nóng giận của bạn đăng công khai lên trang khác để bêu xấu là cách giải quyết hợp lý.', answer: false, explanation: 'Sai. Hành vi bêu xấu công khai làm leo thang mâu thuẫn và có thể vi phạm pháp luật.' },
+              { label: 'c)', text: 'Nếu cuộc tranh luận mất kiểm soát, trưởng nhóm hoặc giáo viên nên nhắc nhở và định hướng lại.', answer: true, explanation: 'Đúng. Điều phối kịp thời giúp giữ không khí tích cực.' },
+              { label: 'd)', text: 'Những bình luận xúc phạm trên nhóm chat sẽ biến mất hoàn toàn và không để lại "dấu chân số".', answer: false, explanation: 'Sai. Tin nhắn vẫn có thể bị chụp lại, lưu trữ và để lại hậu quả lâu dài.' }
             ]
           }
         ]
       },
 
-      // ===================== CHỦ ĐỀ 4: HTML =====================
+      // ===================== TAB 4: HTML (BÀI 7–12) =====================
       {
         id: 'topic-html',
-        shortTitle: '4. HTML – Tạo web',
+        shortTitle: '4. HTML (Bài 7–12)',
         title: 'Chủ đề 4: HTML – Tạo trang web',
         lessons: 'Bài 7 – Bài 12',
-        description: 'Cấu trúc cơ bản của trang HTML, các thẻ tiêu đề, đoạn văn, liên kết, hình ảnh (alt), danh sách, bảng (colspan/rowspan) và biểu mẫu (form).',
+        description: 'Cấu trúc tệp HTML, thẻ tiêu đề, đoạn văn, danh sách, siêu liên kết, hình ảnh (thuộc tính alt), bảng (table, tr, th, td, colspan/rowspan) và biểu mẫu (form).',
         theory: [
           {
             heading: 'Cấu trúc cơ bản của tệp HTML',
             points: [
               'Khai báo <!DOCTYPE html> đặt ở đầu tài liệu.',
-              'Thẻ gốc <html> chứa hai phần chính: <head> (tiêu đề <title>, mã hóa <meta charset="UTF-8">, liên kết CSS) và <body> (nội dung hiển thị).'
+              'Thẻ gốc <html> chứa hai phần: <head> (siêu dữ liệu, <title>, <meta charset="UTF-8">, liên kết CSS) và <body> (toàn bộ nội dung hiển thị trên trình duyệt).'
             ]
           },
           {
-            heading: 'Thẻ văn bản, liên kết, hình ảnh & danh sách',
+            heading: 'Thẻ văn bản, danh sách, liên kết & hình ảnh',
             points: [
-              'Tiêu đề: <h1> đến <h6>; đoạn văn: <p>; xuống dòng: <br>; in đậm ngữ nghĩa: <strong>; in nghiêng ngữ nghĩa: <em>.',
+              'Tiêu đề: <h1> đến <h6>; đoạn văn: <p>; xuống dòng: <br>; đường kẻ ngang: <hr>.',
+              'Nhấn mạnh ngữ nghĩa: <strong> (đậm), <em> (nghiêng).',
+              'Danh sách: <ul> (không thứ tự), <ol> (có thứ tự), mỗi mục dùng <li>.',
               'Liên kết: <a href="duong-dan">Nội dung</a>.',
-              'Hình ảnh: <img src="duong-dan" alt="mô tả"> (thẻ rỗng, không có thẻ đóng; alt mô tả thay thế khi ảnh lỗi).',
-              'Danh sách: <ul> (không thứ tự), <ol> (có thứ tự), mỗi mục đặt trong thẻ <li>.'
+              'Hình ảnh: <img src="duong-dan" alt="mô tả"> (thẻ rỗng, không có thẻ đóng; alt hiển thị thay thế khi ảnh lỗi).'
             ]
           },
           {
             heading: 'Bảng (table) & Biểu mẫu (form)',
             points: [
               'Bảng: <table>, hàng <tr>, ô tiêu đề <th>, ô dữ liệu <td>; gộp cột dùng colspan, gộp hàng dùng rowspan.',
-              'Biểu mẫu: <form> chứa các điều khiển như <input>, <label>, <textarea>, <select>, <button>.'
+              'Biểu mẫu: <form> chứa <label>, <input type="text|password|email|radio|checkbox">, <textarea>, <select>, <button>.'
             ]
           }
         ],
@@ -639,18 +1079,18 @@
             explanation: 'Thuộc tính alt cung cấp văn bản thay thế khi ảnh không tải được và hỗ trợ trình đọc màn hình.'
           },
           {
-            question: 'Trong tài liệu HTML, phần nào chứa toàn bộ nội dung chính sẽ được hiển thị trực tiếp lên cửa sổ trình duyệt?',
+            question: 'Trong tài liệu HTML, phần nào chứa toàn bộ nội dung chính hiển thị trực tiếp lên cửa sổ trình duyệt?',
             options: ['<head>...</head>', '<body>...</body>', '<title>...</title>', '<meta>'],
             answer: 1,
-            explanation: 'Thẻ <body> chứa tất cả nội dung hiển thị cho người dùng như văn bản, hình ảnh, liên kết, bảng và biểu mẫu.'
+            explanation: 'Thẻ <body> chứa tất cả nội dung hiển thị cho người dùng.'
           },
           {
             question: 'Cú pháp nào đúng để tạo một siêu liên kết mở trang tin học?',
             options: [
-              '<a src="https://example.com">Trang Tin học</a>',
-              '<a href="https://example.com">Trang Tin học</a>',
-              '<link href="https://example.com">Trang Tin học</link>',
-              '<href="https://example.com">Trang Tin học</href>'
+              '<a src="https://example.com">Tin học</a>',
+              '<a href="https://example.com">Tin học</a>',
+              '<link href="https://example.com">Tin học</link>',
+              '<href="https://example.com">Tin học</href>'
             ],
             answer: 1,
             explanation: 'Thẻ tạo liên kết là <a> và thuộc tính chỉ địa chỉ đích là href.'
@@ -659,135 +1099,251 @@
             question: 'Cặp thẻ nào dùng để tạo một danh sách có đánh số thứ tự (1, 2, 3...)?',
             options: ['<ul> và <li>', '<ol> và <li>', '<table> và <tr>', '<dl> và <br>'],
             answer: 1,
-            explanation: '<ol> là Ordered List (danh sách có thứ tự), bên trong chứa các mục <li>.'
+            explanation: '<ol> là Ordered List (danh sách có thứ tự), chứa các mục <li>.'
           },
           {
-            question: 'Để gộp 2 ô liên tiếp trên cùng một hàng trong bảng HTML, ta sử dụng thuộc tính nào trên thẻ <td> hoặc <th>?',
+            question: 'Để gộp 2 ô liên tiếp trên cùng một hàng trong bảng HTML, ta dùng thuộc tính nào?',
             options: ['rowspan="2"', 'colspan="2"', 'merge="2"', 'span-row="2"'],
             answer: 1,
-            explanation: 'colspan dùng để gộp theo cột (cùng hàng), còn rowspan dùng để gộp theo hàng (cùng cột).'
+            explanation: 'colspan gộp theo cột (cùng hàng), còn rowspan gộp theo hàng (cùng cột).'
+          },
+          {
+            question: 'Thẻ nào tạo tiêu đề có cấp độ lớn nhất và quan trọng nhất trong HTML?',
+            options: ['<h6>', '<h1>', '<head>', '<title>'],
+            answer: 1,
+            explanation: 'Thẻ tiêu đề đi từ <h1> (lớn nhất/quan trọng nhất) đến <h6> (nhỏ nhất).'
+          },
+          {
+            question: 'Thuộc tính nào của thẻ <img> chỉ định đường dẫn tới tệp hình ảnh?',
+            options: ['src', 'alt', 'href', 'link'],
+            answer: 0,
+            explanation: 'src (source) chỉ định URL hoặc đường dẫn tệp ảnh cần hiển thị.'
+          },
+          {
+            question: 'Để tạo một dấu ngắt xuống dòng trong cùng một đoạn văn HTML, ta dùng thẻ nào?',
+            options: ['<br>', '<hr>', '<p>', '<li>'],
+            answer: 0,
+            explanation: '<br> (line break) là thẻ rỗng dùng để xuống dòng.'
+          },
+          {
+            question: 'Thẻ nào dùng để tạo một đường kẻ ngang phân tách nội dung trong HTML?',
+            options: ['<hr>', '<br>', '<line>', '<border>'],
+            answer: 0,
+            explanation: '<hr> (horizontal rule) vẽ đường kẻ ngang.'
+          },
+          {
+            question: 'Để hiển thị tiêu đề trên thanh tab của trình duyệt web, ta đặt nội dung vào thẻ nào?',
+            options: ['<title> bên trong <head>', '<h1> bên trong <body>', '<meta> bên trong <body>', '<p> bên trong <head>'],
+            answer: 0,
+            explanation: '<title> trong phần <head> quy định tiêu đề trên tab trình duyệt.'
+          },
+          {
+            question: 'Trong bảng HTML, thẻ nào dùng để khai báo một hàng (dòng) mới?',
+            options: ['<tr>', '<td>', '<th>', '<table>'],
+            answer: 0,
+            explanation: '<tr> (table row) tạo một hàng trong bảng.'
+          },
+          {
+            question: 'Trong bảng HTML, thẻ <th> khác gì so với thẻ <td>?',
+            options: [
+              '<th> là ô tiêu đề (mặc định in đậm và căn giữa); <td> là ô dữ liệu thông thường.',
+              '<th> chỉ dùng để chèn ảnh.',
+              '<td> không thể đặt bên trong <tr>.',
+              'Hai thẻ hoàn toàn không có sự khác biệt nào.'
+            ],
+            answer: 0,
+            explanation: '<th> biểu diễn ô tiêu đề (table header), giúp cấu trúc bảng rõ ràng hơn.'
+          },
+          {
+            question: 'Để gộp 3 ô theo chiều dọc (cùng một cột qua 3 hàng liên tiếp), ta dùng thuộc tính nào?',
+            options: ['rowspan="3"', 'colspan="3"', 'height="3"', 'width="3"'],
+            answer: 0,
+            explanation: 'rowspan="3" gộp 3 hàng theo chiều dọc.'
+          },
+          {
+            question: 'Cú pháp nào đúng để tạo một ô nhập mật khẩu (ẩn ký tự thành dấu chấm/sao) trong biểu mẫu HTML?',
+            options: [
+              '<input type="password">',
+              '<input type="text">',
+              '<input type="secret">',
+              '<password></password>'
+            ],
+            answer: 0,
+            explanation: 'Thuộc tính type="password" ẩn các ký tự khi người dùng nhập.'
+          },
+          {
+            question: 'Trong biểu mẫu đăng ký, để cho phép người dùng chọn DUY NHẤT một giới tính (Nam hoặc Nữ), nên dùng:',
+            options: [
+              'Hai thẻ <input type="radio"> có cùng thuộc tính name.',
+              'Hai thẻ <input type="checkbox"> khác name.',
+              'Hai thẻ <input type="text">.',
+              'Thẻ <ul> và <li>.'
+            ],
+            answer: 0,
+            explanation: 'Các nút radio cùng name sẽ cho phép chọn duy nhất 1 phương án.'
+          },
+          {
+            question: 'Trong biểu mẫu, để cho phép người dùng chọn NHIỀU sở thích cùng lúc (Thể thao, Âm nhạc, Tin học), nên dùng:',
+            options: ['<input type="checkbox">', '<input type="radio">', '<input type="password">', '<input type="submit">'],
+            answer: 0,
+            explanation: 'checkbox cho phép đánh dấu nhiều lựa chọn đồng thời.'
+          },
+          {
+            question: 'Thẻ nào tạo ô nhập văn bản nhiều dòng (ví dụ ô "Góp ý / Nhận xét")?',
+            options: ['<textarea>', '<input type="line">', '<p>', '<label>'],
+            answer: 0,
+            explanation: '<textarea> hỗ trợ nhập văn bản dài trên nhiều dòng.'
+          },
+          {
+            question: 'Khai báo chuẩn đầu tệp HTML5 là gì?',
+            options: ['<!DOCTYPE html>', '<html5>', '<DOCTYPE="html">', '<head html>'],
+            answer: 0,
+            explanation: '<!DOCTYPE html> giúp trình duyệt hiểu và hiển thị trang theo chuẩn HTML5.'
+          },
+          {
+            question: 'Thẻ <meta charset="UTF-8"> đặt trong <head> có tác dụng chính là gì?',
+            options: [
+              'Giúp hiển thị đúng tiếng Việt có dấu và các ký tự quốc tế.',
+              'Tạo màu nền xanh cho trang web.',
+              'Chèn âm thanh nền.',
+              'Tạo bảng tự động.'
+            ],
+            answer: 0,
+            explanation: 'Mã hóa UTF-8 đảm bảo hiển thị chính xác tiếng Việt có dấu.'
+          },
+          {
+            question: 'Thẻ nào dùng để tạo một danh sách không có thứ tự (dấu chấm đầu dòng)?',
+            options: ['<ul>', '<ol>', '<li>', '<list>'],
+            answer: 0,
+            explanation: '<ul> là Unordered List (danh sách dấu đầu dòng).'
+          },
+          {
+            question: 'Để tạo liên kết mở trang đích trong một tab trình duyệt mới, ta thêm thuộc tính nào vào thẻ <a>?',
+            options: ['target="_blank"', 'newtab="true"', 'open="new"', 'href="_new"'],
+            answer: 0,
+            explanation: 'target="_blank" yêu cầu trình duyệt mở liên kết trong tab/cửa sổ mới.'
+          },
+          {
+            question: 'Thẻ HTML nào dưới đây là thẻ rỗng (không có thẻ đóng)?',
+            options: ['<img>, <br>, <hr>', '<p>, <h1>, <div>', '<table>, <tr>, <td>', '<form>, <label>, <button>'],
+            answer: 0,
+            explanation: 'Các thẻ <img>, <br>, <hr>, <input>, <meta> là thẻ rỗng không cần thẻ đóng.'
+          },
+          {
+            question: 'Để tạo một đoạn văn bản được in đậm và nhấn mạnh về mặt ngữ nghĩa trong HTML, nên dùng cặp thẻ nào?',
+            options: ['<strong>...</strong>', '<em>...</em>', '<u>...</u>', '<p>...</p>'],
+            answer: 0,
+            explanation: '<strong> nhấn mạnh ngữ nghĩa quan trọng và mặc định hiển thị in đậm.'
+          },
+          {
+            question: 'Cú pháp ghi chú (comment) hợp lệ trong HTML là:',
+            options: ['<!-- Nội dung ghi chú -->', '// Nội dung ghi chú', '/* Nội dung ghi chú */', '# Nội dung ghi chú'],
+            answer: 0,
+            explanation: 'Ghi chú trong HTML bắt đầu bằng <!-- và kết thúc bằng -->.'
           }
         ],
         tf: [
           {
-            context: 'Cho đoạn mã HTML sau:\n<h1>Chào mừng đến với lớp 12A</h1>\n<p>Tham khảo tài liệu tại <a href="https://example.com">đây</a>.</p>\n<img src="lop12a.jpg" alt="Ảnh tập thể lớp 12A">',
+            context: 'Cho đoạn mã HTML sau:\n<h1>Chào mừng đến với lớp 12A</h1>\n<p>Xem tài liệu tại <a href="https://example.com" target="_blank">đây</a>.</p>\n<img src="lop12a.jpg" alt="Ảnh tập thể lớp 12A">',
             items: [
-              {
-                label: 'a)',
-                text: 'Thẻ <h1> tạo tiêu đề có cấp độ quan trọng và cỡ chữ mặc định lớn nhất trong các thẻ tiêu đề.',
-                answer: true,
-                explanation: 'Đúng. Các thẻ tiêu đề đi từ <h1> (lớn nhất) đến <h6> (nhỏ nhất).'
-              },
-              {
-                label: 'b)',
-                text: 'Khi người dùng nhấp vào chữ "đây", trình duyệt sẽ chuyển hướng tới địa chỉ https://example.com.',
-                answer: true,
-                explanation: 'Đúng. Chữ "đây" nằm trong cặp thẻ <a href="https://example.com">...</a>.'
-              },
-              {
-                label: 'c)',
-                text: 'Thẻ <img> bắt buộc phải có thẻ đóng </img> ở cuối để HTML hợp lệ.',
-                answer: false,
-                explanation: 'Sai. <img> là thẻ rỗng, không có thẻ đóng.'
-              },
-              {
-                label: 'd)',
-                text: 'Nếu tệp lop12a.jpg bị thiếu hoặc sai đường dẫn, trình duyệt sẽ hiển thị nội dung "Ảnh tập thể lớp 12A".',
-                answer: true,
-                explanation: 'Đúng. Nội dung của thuộc tính alt được hiển thị thay thế khi không tải được ảnh.'
-              }
+              { label: 'a)', text: 'Thẻ <h1> tạo tiêu đề có cấp độ quan trọng và cỡ chữ mặc định lớn nhất.', answer: true, explanation: 'Đúng. <h1> là tiêu đề cấp 1 lớn nhất.' },
+              { label: 'b)', text: 'Nhấp vào chữ "đây" sẽ mở trang https://example.com ở một tab mới.', answer: true, explanation: 'Đúng. Do có thuộc tính target="_blank".' },
+              { label: 'c)', text: 'Thẻ <img> bắt buộc phải có thẻ đóng </img> để hợp lệ.', answer: false, explanation: 'Sai. <img> là thẻ rỗng.' },
+              { label: 'd)', text: 'Nếu tệp lop12a.jpg bị lỗi không tải được, trình duyệt sẽ hiện chữ "Ảnh tập thể lớp 12A".', answer: true, explanation: 'Đúng. Nhờ nội dung của thuộc tính alt.' }
             ]
           },
           {
-            context: 'Một học sinh thiết kế bảng thời khóa biểu bằng thẻ <table> và tạo biểu mẫu đăng ký câu lạc bộ bằng thẻ <form>.',
+            context: 'Một học sinh thiết kế bảng thời khóa biểu bằng thẻ <table>, <tr>, <th>, <td>.',
             items: [
-              {
-                label: 'a)',
-                text: 'Trong thẻ <table>, mỗi hàng của bảng được khai báo bằng cặp thẻ <tr>...</tr>.',
-                answer: true,
-                explanation: 'Đúng. <tr> (table row) tạo hàng, bên trong chứa <th> hoặc <td>.'
-              },
-              {
-                label: 'b)',
-                text: 'Thẻ <th> thường được dùng cho ô tiêu đề (mặc định in đậm và căn giữa).',
-                answer: true,
-                explanation: 'Đúng. <th> là table header, giúp phân biệt ô tiêu đề với ô dữ liệu <td>.'
-              },
-              {
-                label: 'c)',
-                text: 'Để nhập mật khẩu ẩn ký tự trong biểu mẫu, ta dùng thẻ <input type="text">.',
-                answer: false,
-                explanation: 'Sai. Muốn ẩn ký tự mật khẩu phải dùng <input type="password">.'
-              },
-              {
-                label: 'd)',
-                text: 'Trong biểu mẫu, thẻ <label> giúp mô tả rõ ràng nhãn cho các ô nhập liệu.',
-                answer: true,
-                explanation: 'Đúng. <label> tăng tính dễ dùng và khả năng truy cập cho biểu mẫu.'
-              }
+              { label: 'a)', text: 'Mỗi hàng của bảng được khai báo bằng cặp thẻ <tr>...</tr>.', answer: true, explanation: 'Đúng. <tr> đại diện cho table row.' },
+              { label: 'b)', text: 'Thẻ <th> thường dùng cho ô tiêu đề (mặc định in đậm và căn giữa).', answer: true, explanation: 'Đúng. <th> là ô tiêu đề.' },
+              { label: 'c)', text: 'Để gộp 2 ô liền kề trên cùng một hàng, ta dùng thuộc tính rowspan="2".', answer: false, explanation: 'Sai. Gộp ngang trên cùng một hàng phải dùng colspan="2".' },
+              { label: 'd)', text: 'Ô dữ liệu thông thường trong bảng được đặt trong cặp thẻ <td>...</td>.', answer: true, explanation: 'Đúng. <td> là table data.' }
+            ]
+          },
+          {
+            context: 'Trang đăng ký câu lạc bộ Tin học có biểu mẫu <form> gồm ô nhập họ tên, mật khẩu, chọn lớp và nút gửi.',
+            items: [
+              { label: 'a)', text: 'Ô nhập mật khẩu nên dùng <input type="password"> để ẩn ký tự.', answer: true, explanation: 'Đúng. Bảo vệ mật khẩu khỏi người nhìn trộm.' },
+              { label: 'b)', text: 'Thẻ <label> giúp gắn nhãn mô tả rõ ràng cho từng ô nhập liệu.', answer: true, explanation: 'Đúng. Tăng tính dễ dùng và khả năng truy cập.' },
+              { label: 'c)', text: 'Để chọn đồng thời nhiều sở thích, nên dùng các nút <input type="radio"> cùng name.', answer: false, explanation: 'Sai. Radio cùng name chỉ chọn được 1; muốn chọn nhiều phải dùng checkbox.' },
+              { label: 'd)', text: 'Thẻ <textarea> phù hợp để học sinh nhập đoạn giới thiệu bản thân nhiều dòng.', answer: true, explanation: 'Đúng. <textarea> hỗ trợ văn bản nhiều dòng.' }
+            ]
+          },
+          {
+            context: 'Một học sinh tạo danh sách các môn thi tốt nghiệp bằng thẻ <ul>, <ol> và <li>.',
+            items: [
+              { label: 'a)', text: 'Thẻ <ol> tạo danh sách có đánh số thứ tự tự động (1, 2, 3...).', answer: true, explanation: 'Đúng. <ol> là Ordered List.' },
+              { label: 'b)', text: 'Thẻ <ul> tạo danh sách không thứ tự với dấu đầu dòng.', answer: true, explanation: 'Đúng. <ul> là Unordered List.' },
+              { label: 'c)', text: 'Mỗi mục con trong cả <ul> và <ol> đều dùng thẻ <li>.', answer: true, explanation: 'Đúng. <li> là List Item.' },
+              { label: 'd)', text: 'Thẻ <meta charset="UTF-8"> phải đặt bên trong thẻ <ul> để hiển thị tiếng Việt.', answer: false, explanation: 'Sai. <meta charset="UTF-8"> phải đặt bên trong thẻ <head>.' }
             ]
           }
         ]
       },
 
-      // ===================== CHỦ ĐỀ 5: CSS =====================
+      // ===================== TAB 5: CSS (BÀI 13–16) =====================
       {
         id: 'topic-css',
-        shortTitle: '5. CSS – Định dạng',
+        shortTitle: '5. CSS (Bài 13–16)',
         title: 'Chủ đề 5: CSS – Định dạng văn bản, màu sắc & khung',
         lessons: 'Bài 13 – Bài 16',
-        description: 'Khái niệm và vai trò CSS, 3 cách nhúng CSS, bộ chọn (tag, .class, #id) & độ ưu tiên, định dạng văn bản, màu chữ/nền và mô hình hộp (Box Model).',
+        description: 'Khái niệm và vai trò CSS, 3 cách nhúng CSS, định dạng văn bản, màu chữ/nền, mô hình hộp (Box Model), block/inline, bộ chọn (tag, .class, #id) và độ ưu tiên CSS.',
         theory: [
           {
             heading: 'Khái niệm, cú pháp & 3 cách nhúng CSS',
             points: [
-              'CSS tách biệt phần trình bày khỏi nội dung HTML, giúp dễ bảo trì và đồng bộ giao diện.',
-              'Cú pháp chuẩn: bo_chon { thuoc_tinh: gia_tri; }',
-              '3 cách nhúng: Inline (thuộc tính style trên thẻ), Internal (thẻ <style> trong <head>), External (tệp .css riêng qua <link rel="stylesheet" href="...">).'
+              'CSS tách biệt định dạng trình bày khỏi nội dung HTML, giúp website đồng bộ và dễ bảo trì.',
+              'Cú pháp: bo_chon { thuoc_tinh: gia_tri; }',
+              '3 cách nhúng: Inline (thuộc tính style trên thẻ), Internal (thẻ <style> trong <head>), External (tệp .css riêng qua <link rel="stylesheet" href="..."> — khuyến khích nhất cho web nhiều trang).'
             ]
           },
           {
-            heading: 'Bộ chọn (Selectors) & độ ưu tiên cơ bản',
+            heading: 'Định dạng văn bản & màu sắc (Bài 14–15)',
             points: [
-              'Bộ chọn thẻ (tag): p, h1, div — áp dụng cho mọi phần tử cùng tên thẻ.',
-              'Bộ chọn lớp (.class): .card — tái sử dụng cho nhiều phần tử có class="card".',
-              'Bộ chọn định danh (#id): #header — áp dụng cho một phần tử duy nhất có id="header".',
-              'Độ ưu tiên chuẩn: Inline > #id > .class > thẻ (nếu cùng độ ưu tiên thì quy tắc viết sau đè quy tắc viết trước).'
+              'Văn bản: font-family, font-size, font-weight, line-height, text-align, text-indent, text-decoration.',
+              'Màu sắc: color (màu chữ), background-color (màu nền). Cần chọn độ tương phản tốt giữa chữ và nền.'
             ]
           },
           {
-            heading: 'Văn bản, màu sắc & mô hình hộp (Box Model)',
+            heading: 'Bộ chọn, độ ưu tiên & Mô hình hộp Box Model (Bài 16)',
             points: [
-              'Văn bản & màu: color (màu chữ), background-color (màu nền), font-family, font-size, text-align, line-height, text-indent.',
-              'Phần tử block (div, p, h1...) chiếm toàn bộ chiều rộng và xuống dòng; inline (span, a, strong...) chỉ chiếm vừa nội dung và nằm cùng dòng.',
-              'Box Model từ trong ra ngoài: content → padding (đệm trong) → border (viền) → margin (lề ngoài).',
-              'Thuộc tính box-sizing: border-box; giúp width/height tính bao gồm cả padding và border. Màu nền (background-color) phủ content và padding, không phủ margin.'
+              'Bộ chọn: thẻ (p, h1), lớp (.class — dùng lặp lại cho nhiều phần tử), định danh (#id — duy nhất cho 1 phần tử).',
+              'Độ ưu tiên chuẩn: Inline > #id > .class > thẻ (cùng độ ưu tiên thì quy tắc viết sau đè viết trước).',
+              'Mô hình hộp từ trong ra ngoài: content → padding (đệm trong) → border (viền) → margin (lề ngoài).',
+              'box-sizing: border-box; giúp width/height tính gộp cả padding và border. Màu nền (background-color) phủ content và padding, không phủ margin.'
             ]
           }
         ],
         mcq: [
           {
-            question: 'Khi một phần tử <p class="note" id="vip"> cùng nhận quy tắc màu chữ từ cả thẻ p, .note và #vip (không có inline style hay !important), màu nào sẽ được áp dụng?',
+            question: 'Khi một phần tử <p class="note" id="vip"> cùng nhận quy tắc màu chữ từ cả thẻ p, .note và #vip (không có inline style hay !important), màu nào được áp dụng?',
             options: ['Màu của thẻ p', 'Màu của .note', 'Màu của #vip', 'Trình duyệt báo lỗi xung đột'],
             answer: 2,
-            explanation: 'Thứ tự ưu tiên chuẩn trong CSS là Inline > #id > .class > thẻ, nên #vip thắng.'
+            explanation: 'Thứ tự ưu tiên chuẩn là Inline > #id > .class > thẻ, nên #vip thắng.'
           },
           {
-            question: 'Cách nhúng CSS nào được khuyến khích dùng nhất cho website nhiều trang để dễ quản lý và đồng bộ giao diện?',
+            question: 'Cách nhúng CSS nào được khuyến khích nhất cho website có nhiều trang để dễ bảo trì và đồng bộ giao diện?',
             options: [
-              'Inline CSS (viết trực tiếp trong thuộc tính style của từng thẻ).',
-              'Internal CSS (đặt trong thẻ <style> ở từng trang).',
-              'External CSS (viết trong tệp .css riêng và liên kết bằng thẻ <link>).',
-              'Viết trực tiếp vào bên trong thẻ <img>.'
+              'Inline CSS (trong thuộc tính style của từng thẻ).',
+              'Internal CSS (trong thẻ <style> ở từng trang).',
+              'External CSS (tệp .css riêng liên kết bằng <link>).',
+              'Viết trực tiếp vào trong thẻ <img>.'
             ],
             answer: 2,
-            explanation: 'External CSS giúp tách riêng mã định dạng, chỉ cần sửa một tệp .css là cập nhật được nhiều trang HTML.'
+            explanation: 'External CSS giúp chỉnh sửa một tệp .css là áp dụng đồng bộ cho nhiều trang HTML.'
           },
           {
             question: 'Trong CSS, ký hiệu nào đặt trước tên khi khai báo bộ chọn lớp (class)?',
             options: ['Dấu thăng (#)', 'Dấu chấm (.)', 'Dấu sao (*)', 'Dấu đô la ($)'],
             answer: 1,
             explanation: 'Dấu chấm (.) dùng cho .class, còn dấu thăng (#) dùng cho #id.'
+          },
+          {
+            question: 'Trong CSS, ký hiệu nào đặt trước tên khi khai báo bộ chọn định danh (id)?',
+            options: ['Dấu thăng (#)', 'Dấu chấm (.)', 'Dấu hai chấm (:)', 'Dấu chấm phẩy (;)'],
+            answer: 0,
+            explanation: 'Bộ chọn #id bắt đầu bằng dấu thăng (#).'
           },
           {
             question: 'Thứ tự đúng của 4 lớp trong mô hình hộp (Box Model) từ trong ra ngoài là gì?',
@@ -801,69 +1357,165 @@
             explanation: 'Từ trong ra ngoài: content → padding → border → margin.'
           },
           {
-            question: 'Thuộc tính CSS nào giúp giá trị width và height tính gộp cả padding và border để tránh vỡ bố cục?',
+            question: 'Thuộc tính CSS nào giúp width và height tính gộp cả padding và border để tránh vỡ bố cục?',
             options: ['box-sizing: border-box;', 'display: inline;', 'text-align: center;', 'margin: 0;'],
             answer: 0,
-            explanation: 'box-sizing: border-box; khiến trình duyệt tính padding và border nằm gọn bên trong width/height đã khai báo.'
+            explanation: 'box-sizing: border-box; giúp padding và border nằm gọn bên trong kích thước width/height đã đặt.'
+          },
+          {
+            question: 'Thuộc tính CSS nào dùng để thay đổi màu chữ của một đoạn văn?',
+            options: ['color', 'background-color', 'font-color', 'text-color'],
+            answer: 0,
+            explanation: 'color đổi màu chữ, còn background-color đổi màu nền.'
+          },
+          {
+            question: 'Thuộc tính CSS nào dùng để thay đổi màu nền phía sau phần tử?',
+            options: ['background-color', 'color', 'border-color', 'text-align'],
+            answer: 0,
+            explanation: 'background-color quy định màu nền cho vùng content và padding.'
+          },
+          {
+            question: 'Thuộc tính CSS nào dùng để căn đều hai bên cho đoạn văn bản?',
+            options: ['text-align: justify;', 'text-align: center;', 'font-style: italic;', 'margin: auto;'],
+            answer: 0,
+            explanation: 'justify giúp căn đều hai lề trái và phải của đoạn văn.'
+          },
+          {
+            question: 'Thuộc tính CSS nào dùng để thụt đầu dòng cho dòng đầu tiên của đoạn văn?',
+            options: ['text-indent', 'text-align', 'line-height', 'letter-spacing'],
+            answer: 0,
+            explanation: 'text-indent tạo khoảng thụt vào cho dòng đầu tiên của khối văn bản.'
+          },
+          {
+            question: 'Thuộc tính CSS nào dùng để điều chỉnh khoảng cách giữa các dòng chữ (chiều cao dòng)?',
+            options: ['line-height', 'font-size', 'padding', 'border'],
+            answer: 0,
+            explanation: 'line-height kiểm soát khoảng cách dọc giữa các dòng văn bản.'
+          },
+          {
+            question: 'Để bỏ dấu gạch chân mặc định dưới các siêu liên kết <a>, ta viết:',
+            options: ['a { text-decoration: none; }', 'a { font-style: none; }', 'a { underline: off; }', 'a { color: none; }'],
+            answer: 0,
+            explanation: 'text-decoration: none; xóa đường gạch chân mặc định của thẻ <a>.'
+          },
+          {
+            question: 'Thuộc tính nào tạo khoảng trống BÊN TRONG đường viền (giữa content và border)?',
+            options: ['padding', 'margin', 'outline', 'float'],
+            answer: 0,
+            explanation: 'padding là vùng đệm bên trong viền border.'
+          },
+          {
+            question: 'Thuộc tính nào tạo khoảng trống BÊN NGOÀI đường viền để tách phần tử này với phần tử khác?',
+            options: ['margin', 'padding', 'border', 'content'],
+            answer: 0,
+            explanation: 'margin tạo khoảng cách bên ngoài đường viền border.'
+          },
+          {
+            question: 'Nếu <div> có width: 200px; padding: 10px; border: 2px solid #333; (mặc định content-box), tổng chiều rộng hiển thị là bao nhiêu?',
+            options: ['200px', '212px', '224px', '240px'],
+            answer: 2,
+            explanation: 'Tổng chiều rộng = 200 + (10 × 2) + (2 × 2) = 224px.'
+          },
+          {
+            question: 'Cú pháp nào đúng để liên kết tệp CSS ngoài có tên style.css vào trang HTML?',
+            options: [
+              '<link rel="stylesheet" href="style.css">',
+              '<style src="style.css">',
+              '<css href="style.css">',
+              '<a rel="css" href="style.css">'
+            ],
+            answer: 0,
+            explanation: 'Dùng thẻ <link rel="stylesheet" href="..."> đặt trong <head>.'
+          },
+          {
+            question: 'Thẻ nào sau đây mặc định là phần tử dạng khối (block)?',
+            options: ['<div>, <p>, <h1>', '<span>, <a>, <strong>', '<img>, <br>', '<em>, <span>'],
+            answer: 0,
+            explanation: 'Phần tử block chiếm toàn bộ chiều rộng hàng và tự xuống dòng.'
+          },
+          {
+            question: 'Thẻ nào sau đây mặc định là phần tử nội tuyến (inline)?',
+            options: ['<span>, <a>, <strong>', '<div>, <p>, <h2>', '<ul>, <ol>', '<table>, <form>'],
+            answer: 0,
+            explanation: 'Phần tử inline chỉ chiếm vừa nội dung và nằm trên cùng một dòng.'
+          },
+          {
+            question: 'Thuộc tính CSS nào giúp bo tròn 4 góc của một thẻ hộp hoặc nút bấm?',
+            options: ['border-radius', 'border-style', 'box-sizing', 'padding-radius'],
+            answer: 0,
+            explanation: 'border-radius tạo góc bo tròn cho khung.'
+          },
+          {
+            question: 'Nếu cùng một bộ chọn p được khai báo hai lần trong CSS: lần 1 color: blue;, lần 2 color: green;, kết quả chữ sẽ có màu gì?',
+            options: ['Màu xanh lá (green)', 'Màu xanh dương (blue)', 'Màu đen mặc định', 'Bị lỗi không hiển thị'],
+            answer: 0,
+            explanation: 'Khi cùng độ ưu tiên, quy tắc khai báo sau sẽ ghi đè quy tắc trước.'
+          },
+          {
+            question: 'Thuộc tính CSS nào quy định phông chữ hiển thị cho văn bản?',
+            options: ['font-family', 'font-weight', 'text-align', 'color'],
+            answer: 0,
+            explanation: 'font-family xác định danh sách phông chữ ưu tiên.'
+          },
+          {
+            question: 'Thuộc tính CSS nào làm chữ in đậm (ví dụ bold hoặc 700)?',
+            options: ['font-weight', 'font-style', 'font-size', 'text-decoration'],
+            answer: 0,
+            explanation: 'font-weight điều chỉnh độ đậm nhạt của nét chữ.'
+          },
+          {
+            question: 'Khi viết margin: 10px 20px;, ý nghĩa của hai giá trị lần lượt là:',
+            options: [
+              'Trên & dưới = 10px; Trái & phải = 20px.',
+              'Trái & phải = 10px; Trên & dưới = 20px.',
+              'Trên = 10px; 3 cạnh còn lại = 20px.',
+              'Tất cả 4 cạnh = 30px.'
+            ],
+            answer: 0,
+            explanation: 'Viết tắt 2 giá trị: giá trị 1 cho top/bottom, giá trị 2 cho left/right.'
+          },
+          {
+            question: 'Cú pháp ghi chú (comment) hợp lệ trong CSS là:',
+            options: ['/* Nội dung ghi chú */', '<!-- Nội dung ghi chú -->', '// Nội dung ghi chú', '# Nội dung ghi chú'],
+            answer: 0,
+            explanation: 'Ghi chú CSS đặt trong cặp /* ... */.'
           }
         ],
         tf: [
           {
             context: 'Một thẻ <div> có CSS: width: 200px; padding: 10px; border: 2px solid #333; margin: 15px;.',
             items: [
-              {
-                label: 'a)',
-                text: 'padding là khoảng trống nằm giữa nội dung (content) và đường viền (border).',
-                answer: true,
-                explanation: 'Đúng. Padding là lớp đệm bên trong viền border.'
-              },
-              {
-                label: 'b)',
-                text: 'Nếu KHÔNG dùng box-sizing: border-box;, tổng chiều rộng hiển thị của hộp (tính cả viền) là 200px.',
-                answer: false,
-                explanation: 'Sai. Theo mặc định (content-box), tổng chiều rộng = 200 + 10×2 + 2×2 = 224px.'
-              },
-              {
-                label: 'c)',
-                text: 'margin dùng để tạo khoảng cách bên ngoài đường viền giữa hộp này với các phần tử xung quanh.',
-                answer: true,
-                explanation: 'Đúng. Margin nằm phía ngoài border để tách các phần tử với nhau.'
-              },
-              {
-                label: 'd)',
-                text: 'Màu nền (background-color) của phần tử sẽ tô lan ra cả vùng margin.',
-                answer: false,
-                explanation: 'Sai. Màu nền chỉ phủ content và padding, không phủ margin.'
-              }
+              { label: 'a)', text: 'padding là khoảng trống nằm giữa nội dung (content) và đường viền (border).', answer: true, explanation: 'Đúng. padding là lớp đệm nằm bên trong border.' },
+              { label: 'b)', text: 'Nếu KHÔNG dùng box-sizing: border-box;, tổng chiều rộng hiển thị của hộp (tính cả viền) là 200px.', answer: false, explanation: 'Sai. Mặc định (content-box), tổng = 200 + 10×2 + 2×2 = 224px.' },
+              { label: 'c)', text: 'margin dùng để tạo khoảng cách bên ngoài đường viền giữa hộp này với các phần tử xung quanh.', answer: true, explanation: 'Đúng. margin nằm ngoài border.' },
+              { label: 'd)', text: 'Màu nền (background-color) của phần tử sẽ tô lan ra cả vùng margin.', answer: false, explanation: 'Sai. Màu nền chỉ phủ content và padding, không phủ margin.' }
             ]
           },
           {
-            context: 'Cho đoạn mã CSS và HTML sau:\np { color: blue; }\n.noi-bat { color: green; }\n#tieu-de { color: red; }\n\n<p id="tieu-de" class="noi-bat">Nội dung mẫu</p>',
+            context: 'Cho đoạn mã CSS và HTML sau:\np { color: blue; }\n.noi-bat { color: green; }\n#tieu-de { color: red; }\n<p id="tieu-de" class="noi-bat">Nội dung mẫu</p>',
             items: [
-              {
-                label: 'a)',
-                text: 'Văn bản "Nội dung mẫu" sẽ hiển thị màu đỏ vì bộ chọn #id có độ ưu tiên cao hơn .class và thẻ p.',
-                answer: true,
-                explanation: 'Đúng. Thứ tự ưu tiên: thẻ (p) < lớp (.noi-bat) < định danh (#tieu-de).'
-              },
-              {
-                label: 'b)',
-                text: 'Nếu thêm style="color: orange;" trực tiếp vào thẻ <p> đó, chữ sẽ chuyển sang màu cam.',
-                answer: true,
-                explanation: 'Đúng. Inline CSS có độ ưu tiên cao hơn cả bộ chọn #id.'
-              },
-              {
-                label: 'c)',
-                text: 'Thuộc tính color: red; sẽ làm đổi màu nền phía sau dòng chữ thành màu đỏ.',
-                answer: false,
-                explanation: 'Sai. color chỉ đổi màu chữ; muốn đổi màu nền phải dùng background-color.'
-              },
-              {
-                label: 'd)',
-                text: 'Một thuộc tính class="noi-bat" chỉ được phép dùng cho duy nhất một thẻ trong toàn bộ trang HTML.',
-                answer: false,
-                explanation: 'Sai. class có thể tái sử dụng cho nhiều phần tử khác nhau.'
-              }
+              { label: 'a)', text: 'Chữ "Nội dung mẫu" hiển thị màu đỏ vì #id ưu tiên cao hơn .class và thẻ p.', answer: true, explanation: 'Đúng. Thứ tự ưu tiên: thẻ < .class < #id.' },
+              { label: 'b)', text: 'Nếu thêm style="color: orange;" trực tiếp trên thẻ <p>, chữ sẽ chuyển sang màu cam.', answer: true, explanation: 'Đúng. Inline CSS ưu tiên cao hơn #id.' },
+              { label: 'c)', text: 'Thuộc tính color: red; làm đổi màu nền phía sau dòng chữ thành đỏ.', answer: false, explanation: 'Sai. color chỉ đổi màu chữ; đổi màu nền phải dùng background-color.' },
+              { label: 'd)', text: 'Thuộc tính class="noi-bat" chỉ được dùng cho duy nhất một phần tử trên trang.', answer: false, explanation: 'Sai. class có thể tái sử dụng cho nhiều phần tử.' }
+            ]
+          },
+          {
+            context: 'Một trang tin tức trường học gồm 10 trang HTML con và dùng chung một tệp style.css để định dạng.',
+            items: [
+              { label: 'a)', text: 'Liên kết tệp style.css bằng thẻ <link rel="stylesheet" href="style.css"> trong <head>.', answer: true, explanation: 'Đúng. Đây là cách nhúng External CSS chuẩn.' },
+              { label: 'b)', text: 'Khi muốn đổi màu nền toàn bộ 10 trang, chỉ cần sửa một chỗ trong style.css.', answer: true, explanation: 'Đúng. Ưu điểm lớn nhất của External CSS là dễ bảo trì và đồng bộ.' },
+              { label: 'c)', text: 'CSS làm cho tệp HTML không thể chứa các thẻ <h1> hay <p> được nữa.', answer: false, explanation: 'Sai. CSS chỉ tách phần định dạng, HTML vẫn chứa đầy đủ nội dung.' },
+              { label: 'd)', text: 'Nên chọn màu chữ và màu nền có độ tương phản tốt để người đọc dễ theo dõi.', answer: true, explanation: 'Đúng. Độ tương phản cao giúp tăng khả năng đọc.' }
+            ]
+          },
+          {
+            context: 'So sánh hành vi hiển thị mặc định của thẻ <div> (block) và thẻ <span> (inline).',
+            items: [
+              { label: 'a)', text: 'Thẻ <div> mặc định bắt đầu trên một dòng mới và chiếm toàn bộ chiều rộng có thể.', answer: true, explanation: 'Đúng. Đặc trưng của phần tử block.' },
+              { label: 'b)', text: 'Thẻ <span> mặc định nằm trên cùng dòng và chỉ chiếm vừa nội dung bên trong.', answer: true, explanation: 'Đúng. Đặc trưng của phần tử inline.' },
+              { label: 'c)', text: 'Dùng text-decoration: none; sẽ làm chữ in đậm hơn.', answer: false, explanation: 'Sai. text-decoration: none; dùng để bỏ gạch chân; in đậm dùng font-weight.' },
+              { label: 'd)', text: 'Có thể thay đổi kiểu hiển thị của phần tử bằng thuộc tính display trong CSS.', answer: true, explanation: 'Đúng. Ví dụ display: block; inline; inline-block; flex; grid.' }
             ]
           }
         ]
@@ -871,7 +1523,7 @@
     ];
 
     /**
-     * Trạng thái ứng dụng (giữ nguyên đáp án khi chuyển qua lại giữa các tab)
+     * Trạng thái ứng dụng (giữ nguyên khi chuyển tab)
      */
     const state = {
       activeTopicId: TOPICS[0].id,
@@ -880,10 +1532,10 @@
     };
 
     TOPICS.forEach(topic => {
-      const totalItems = topic.mcq.length + topic.tf.reduce((sum, g) => sum + g.items.length, 0);
+      const totalItems = topic.mcq.length + topic.tf.reduce((s, g) => s + g.items.length, 0);
       state.answers[topic.id] = {
         mcq: Array(topic.mcq.length).fill(null),
-        tf: topic.tf.map(group => Array(group.items.length).fill(null))
+        tf: topic.tf.map(g => Array(g.items.length).fill(null))
       };
       state.graded[topic.id] = {
         isGraded: false,
@@ -895,7 +1547,7 @@
     });
 
     /**
-     * Hiện thông báo toast ngắn (không dùng alert)
+     * Toast thông báo ngắn (thay alert)
      */
     let toastTimer = null;
     function showToast(message) {
@@ -911,45 +1563,45 @@
     }
 
     /**
-     * Cập nhật thanh tiến độ tổng thể ở đầu trang
+     * Cập nhật thanh tiến độ tổng thể thời gian thực
      */
     function updateOverallProgress() {
-      let totalAllItems = 0;
-      let totalDoneItems = 0;
-      let totalMcqItems = 0;
+      let totalAll = 0;
+      let totalDone = 0;
+      let totalMcq = 0;
       let totalMcqCorrect = 0;
-      let totalTfItems = 0;
+      let totalTf = 0;
       let totalTfCorrect = 0;
 
       TOPICS.forEach(topic => {
         const ans = state.answers[topic.id];
-        totalAllItems += state.graded[topic.id].total;
+        totalAll += state.graded[topic.id].total;
 
         topic.mcq.forEach((q, idx) => {
-          totalMcqItems++;
+          totalMcq++;
           if (ans.mcq[idx] !== null) {
-            totalDoneItems++;
+            totalDone++;
             if (ans.mcq[idx] === q.answer) totalMcqCorrect++;
           }
         });
 
         topic.tf.forEach((group, gIdx) => {
           group.items.forEach((item, iIdx) => {
-            totalTfItems++;
+            totalTf++;
             if (ans.tf[gIdx][iIdx] !== null) {
-              totalDoneItems++;
+              totalDone++;
               if (ans.tf[gIdx][iIdx] === item.answer) totalTfCorrect++;
             }
           });
         });
       });
 
-      const pct = totalAllItems > 0 ? Math.round((totalDoneItems / totalAllItems) * 100) : 0;
-      document.getElementById('overall-done-text').textContent = `${totalDoneItems} / ${totalAllItems} ý`;
+      const pct = totalAll > 0 ? Math.round((totalDone / totalAll) * 100) : 0;
+      document.getElementById('overall-done-text').textContent = `${totalDone} / ${totalAll}`;
       document.getElementById('overall-progress-bar').style.width = `${pct}%`;
-      document.getElementById('overall-score-text').innerHTML =
-        `<div>Trắc nghiệm (A–D): <strong class="text-blue-800">${totalMcqCorrect} / ${totalMcqItems}</strong></div>` +
-        `<div>Đúng/Sai (a–d): <strong class="text-emerald-700">${totalTfCorrect} / ${totalTfItems}</strong></div>`;
+      document.getElementById('overall-percent-text').textContent = `${pct}%`;
+      document.getElementById('overall-mcq-score').textContent = `${totalMcqCorrect} / ${totalMcq}`;
+      document.getElementById('overall-tf-score').textContent = `${totalTfCorrect} / ${totalTf}`;
     }
 
     /**
@@ -1028,32 +1680,26 @@
       renderNav();
       renderTopicContent();
 
-      const percent = Math.round((correct / total) * 100);
-      showToast(`Đã chấm ${topic.shortTitle}: đúng ${correct}/${total} ý (${percent}%).`);
+      const pct = Math.round((correct / total) * 100);
+      showToast(`Đã chấm ${topic.shortTitle}: đúng ${correct}/${total} ý (${pct}%).`);
     }
 
     function resetTopic(topicId) {
       const topic = TOPICS.find(t => t.id === topicId);
-      const total = topic.mcq.length + topic.tf.reduce((sum, g) => sum + g.items.length, 0);
+      const total = topic.mcq.length + topic.tf.reduce((s, g) => s + g.items.length, 0);
       state.answers[topicId] = {
         mcq: Array(topic.mcq.length).fill(null),
-        tf: topic.tf.map(group => Array(group.items.length).fill(null))
+        tf: topic.tf.map(g => Array(g.items.length).fill(null))
       };
-      state.graded[topicId] = {
-        isGraded: false,
-        correct: 0,
-        mcqCorrect: 0,
-        tfCorrect: 0,
-        total
-      };
+      state.graded[topicId] = { isGraded: false, correct: 0, mcqCorrect: 0, tfCorrect: 0, total };
       updateOverallProgress();
       renderNav();
       renderTopicContent();
-      showToast(`Đã đặt lại câu trả lời cho ${topic.shortTitle}.`);
+      showToast(`Đã làm lại ${topic.shortTitle}.`);
     }
 
     /**
-     * Render nội dung chủ đề đang chọn
+     * Render nội dung chủ đề hiện tại
      */
     function renderTopicContent() {
       const topic = TOPICS.find(t => t.id === state.activeTopicId);
@@ -1067,7 +1713,7 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 
-      // 1. Thẻ lý thuyết thu gọn / mở rộng
+      // 1. Thẻ lý thuyết thu gọn / mở rộng (mặc định mở gọn mục đầu tiên)
       const theoryHtml = topic.theory.map((section, idx) => `
         <details ${idx === 0 ? 'open' : ''} class="border border-slate-200 rounded-xl bg-slate-50/70">
           <summary class="flex items-center justify-between cursor-pointer px-4 py-3 text-sm font-semibold text-slate-800 select-none">
@@ -1084,7 +1730,7 @@
         </details>
       `).join('');
 
-      // 2. Phần A: Trắc nghiệm nhiều lựa chọn (A, B, C, D)
+      // 2. Phần A: 24 câu trắc nghiệm (A, B, C, D)
       const mcqHtml = topic.mcq.map((q, qIdx) => {
         const userChoice = ans.mcq[qIdx];
         const optionsHtml = q.options.map((opt, optIdx) => {
@@ -1138,7 +1784,7 @@
         `;
       }).join('');
 
-      // 3. Phần B: Trắc nghiệm Đúng / Sai (4 ý a, b, c, d)
+      // 3. Phần B: 4 câu Đúng / Sai (mỗi câu 4 ý a, b, c, d)
       const tfHtml = topic.tf.map((group, gIdx) => {
         const itemsHtml = group.items.map((item, iIdx) => {
           const userVal = ans.tf[gIdx][iIdx];
@@ -1239,6 +1885,9 @@
               <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
                 ${escapeHtml(topic.lessons)}
               </span>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                24 câu trắc nghiệm · 4 câu Đúng/Sai (16 ý)
+              </span>
               ${isGraded ? `
                 <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                   Đã chấm: ${gradedInfo.correct}/${gradedInfo.total}
@@ -1287,7 +1936,7 @@
           <!-- Nút chấm điểm & làm lại -->
           <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
             <div class="text-xs sm:text-sm text-slate-500">
-              Chọn xong đáp án rồi nhấn <strong class="text-slate-800">Chấm điểm chủ đề này</strong>.
+              Hoàn thành xong hãy nhấn <strong class="text-slate-800">Chấm điểm chủ đề này</strong> để xem đáp án và giải thích.
             </div>
             <div class="flex items-center gap-2.5 ml-auto">
               <button
